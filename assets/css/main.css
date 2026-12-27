@@ -1422,16 +1422,16 @@ html { scroll-padding-top: 0; }
     width: 48vw; height: 48vw;
     max-width: 620px; max-height: 620px;
     border-radius: 50%;
-    filter: blur(90px);
+    /* Paint a soft falloff directly instead of filtering every moving frame. */
     opacity: 0.4;
     will-change: transform;
 }
 .hero-aurora::before {
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 62%);
+    background: radial-gradient(circle, #38bdf853, #38bdf843 20%, #38bdf820 44%, #38bdf809 63%, transparent 72%);
     top: 4%; left: 10%;
 }
 .hero-aurora::after {
-    background: radial-gradient(circle, rgba(167, 139, 250, 0.5), transparent 62%);
+    background: radial-gradient(circle, #a78bfa4c, #a78bfa3d 20%, #a78bfa1d 44%, #a78bfa08 63%, transparent 72%);
     bottom: 2%; right: 8%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2380,4 +2380,35 @@ body.drawer-open {
     .doc-container a { border: 0 !important; }
 
     .doc-container :is(p, a, span, i) { color: #000 !important; }
+}
+
+/* Decorative only. The original aurora, text, and controls stay independent. */
+.hero-orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.86;
+    will-change: transform;
+    mask-image: radial-gradient(ellipse 50% 43% at 50% 50%, transparent 32%, #0005 57%, #000 85%);
+    animation: orbit-arrive 1.8s ease-out both;
+}
+@keyframes orbit-arrive {
+    from { opacity: 0; transform: perspective(1200px) rotateX(16deg) scale(0.94); }
+}
+@media (max-width: 699px) {
+    .hero-orbit {
+        mask-image: radial-gradient(ellipse 65% 37% at 50% 51%, transparent 36%, #0005 58%, #000 90%);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .about-image.reveal:not(.visible) { transform: perspective(1050px) rotateY(14deg) translateY(30px); }
+    .tilt.skill-card:hover i { transform: translateZ(36px) translateY(-3px) scale(1.06); }
+    .tilt .network-avatar { transition: transform 0.35s var(--ease); }
+    .tilt:hover .network-avatar { transform: translateZ(26px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit { display: none; animation: none; }
+    .tilt { transform: none !important; }
 }
