@@ -2382,26 +2382,6 @@ body.drawer-open {
     .doc-container :is(p, a, span, i) { color: #000 !important; }
 }
 
-/* Decorative only. The original aurora, text, and controls stay independent. */
-.hero-orbit {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.86;
-    will-change: transform;
-    mask-image: radial-gradient(ellipse 50% 43% at 50% 50%, transparent 32%, #0005 57%, #000 85%);
-    animation: orbit-arrive 1.8s ease-out both;
-}
-@keyframes orbit-arrive {
-    from { opacity: 0; transform: perspective(1200px) rotateX(16deg) scale(0.94); }
-}
-@media (max-width: 699px) {
-    .hero-orbit {
-        mask-image: radial-gradient(ellipse 65% 37% at 50% 51%, transparent 36%, #0005 58%, #000 90%);
-    }
-}
 @media (prefers-reduced-motion: no-preference) {
     .about-image.reveal:not(.visible) { transform: perspective(1050px) rotateY(14deg) translateY(30px); }
     .tilt.skill-card:hover i { transform: translateZ(36px) translateY(-3px) scale(1.06); }
@@ -2409,6 +2389,5 @@ body.drawer-open {
     .tilt:hover .network-avatar { transform: translateZ(26px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .hero-orbit { display: none; animation: none; }
     .tilt { transform: none !important; }
 }
