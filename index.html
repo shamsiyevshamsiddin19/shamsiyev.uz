@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="stylesheet" href="assets/css/main.min.css?v=22">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=23">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Onest:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
@@ -60,22 +60,22 @@
     <div class="preloader" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;background:#0a0a0a;display:flex;align-items:center;justify-content:center">
         <span class="preloader-logo">SH</span>
     </div>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header">
         <a href="#home" class="logo">SH</a>
-        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav-toggle" aria-controls="site-nav" data-i18n-label="menu" aria-label="Toggle menu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
-        <nav class="nav">
+        <nav class="nav" id="site-nav">
             <a href="#about" class="nav-link" data-i18n="nav_about">ABOUT</a>
             <a href="#skills" class="nav-link" data-i18n="nav_skills">SKILLS</a>
             <a href="#projects" class="nav-link" data-i18n="nav_projects">PROJECTS</a>
             <a href="#certificates" class="nav-link" data-i18n="nav_certs">CERTIFICATES</a>
             <a href="#contact" class="nav-link" data-i18n="nav_contact">CONTACT</a>
-            <div class="site-lang" role="group" aria-label="Language">
+            <div class="site-lang" role="group" data-i18n-label="language" aria-label="Language">
                 <button type="button" class="site-lang-btn" data-lang="en">EN</button>
                 <button type="button" class="site-lang-btn" data-lang="ru">RU</button>
                 <button type="button" class="site-lang-btn" data-lang="uz">UZ</button>
@@ -189,9 +189,9 @@
             <div class="pdeck" id="projectDeck">
                 <div class="pdeck-stage" id="projectGrid"></div>
                 <div class="pdeck-controls">
-                    <button class="pdeck-arrow prev" type="button" aria-label="Previous project"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
+                    <button class="pdeck-arrow prev" type="button" data-i18n-label="previous_project" aria-label="Previous project"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
                     <div class="spot-dots" id="projectDots"></div>
-                    <button class="pdeck-arrow next" type="button" aria-label="Next project"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                    <button class="pdeck-arrow next" type="button" data-i18n-label="next_project" aria-label="Next project"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
                 </div>
             </div>
         </section>
@@ -210,8 +210,8 @@
                     <h3 data-i18n="name_nurulloh">Nurulloh Muhammadov</h3>
                     <p data-i18n="role_backend_mentor">Backend Mentor</p>
                     <div style="display: flex; gap: 15px; justify-content: center;">
-                        <a href="https://t.me/Halqa35" class="network-link" target="_blank" style="text-decoration: none;"><i class="ri-telegram-fill"></i> Telegram</a>
-                        <a href="https://github.com/NurulloMahmud" class="network-link" target="_blank" style="text-decoration: none;"><i class="ri-github-fill"></i> GitHub</a>
+                        <a href="https://t.me/Halqa35" class="network-link" target="_blank" rel="noopener" style="text-decoration: none;"><i class="ri-telegram-fill"></i> Telegram</a>
+                        <a href="https://github.com/NurulloMahmud" class="network-link" target="_blank" rel="noopener" style="text-decoration: none;"><i class="ri-github-fill"></i> GitHub</a>
                     </div>
                 </div>
                 <div class="network-card">
@@ -221,15 +221,15 @@
                     <h3 data-i18n="name_daler">Daler Badiyev</h3>
                     <p data-i18n="role_frontend_mentor">Frontend Mentor</p>
                     <div style="display: flex; gap: 15px; justify-content: center;">
-                        <a href="https://t.me/DalerBadiyev" class="network-link" target="_blank" style="text-decoration: none;"><i class="ri-telegram-fill"></i> Telegram</a>
+                        <a href="https://t.me/DalerBadiyev" class="network-link" target="_blank" rel="noopener" style="text-decoration: none;"><i class="ri-telegram-fill"></i> Telegram</a>
                     </div>
                 </div>
             </div>
 
             <!-- Friends Carousel -->
             <div class="portfolio-info" style="margin-top: 80px; margin-bottom: 40px;">
-                <h2 data-i18n="friends_h">MY FRIENDS</h2>
-                <p data-i18n="friends_sub">AWESOME PEOPLE I KNOW</p>
+                <h2 data-i18n="friends_h">DEVELOPERS</h2>
+                <p data-i18n="friends_sub">OPEN SOURCE CONTRIBUTORS</p>
             </div>
             <div class="carousel-wrapper">
                 <div class="friends-carousel">
@@ -327,9 +327,9 @@
             <div class="pdeck" id="certDeck">
                 <div class="pdeck-stage" id="certGrid"></div>
                 <div class="pdeck-controls">
-                    <button class="pdeck-arrow prev" type="button" aria-label="Previous certificate"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
+                    <button class="pdeck-arrow prev" type="button" data-i18n-label="previous_certificate" aria-label="Previous certificate"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
                     <div class="spot-dots" id="certDots"></div>
-                    <button class="pdeck-arrow next" type="button" aria-label="Next certificate"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                    <button class="pdeck-arrow next" type="button" data-i18n-label="next_certificate" aria-label="Next certificate"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
                 </div>
             </div>
         </section>
@@ -349,7 +349,7 @@
                         </div>
                         <div class="detail-item">
                             <h3 data-i18n="lbl_email">E-mail</h3>
-                            <p>shamsiyevshamsiddin19@gmail.com</p>
+                            <p><a href="mailto:shamsiyevshamsiddin19@gmail.com">shamsiyevshamsiddin19@gmail.com</a></p>
                         </div>
                     </div>
                 </div>
@@ -359,18 +359,18 @@
                         <!-- Honeypot: bots fill this, humans never see it; FormSubmit discards such submissions -->
                         <input type="text" name="_honey" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="input-group">
-                            <input type="text" name="name" data-i18n-ph="ph_name" placeholder="Name Surname" aria-label="Name Surname" required>
+                            <input type="text" name="name" autocomplete="name" data-i18n-ph="ph_name" placeholder="Name Surname" aria-label="Name Surname" required>
                         </div>
                         <div class="input-group">
-                            <input type="tel" name="phone" data-i18n-ph="ph_phone" placeholder="Your phone" aria-label="Your phone number" required>
+                            <input type="tel" name="phone" autocomplete="tel" data-i18n-ph="ph_phone" placeholder="Your phone" aria-label="Your phone number" required>
                         </div>
                         <div class="input-group">
-                            <input type="email" name="email" data-i18n-ph="ph_email" placeholder="Your e-mail" aria-label="Your e-mail" required>
+                            <input type="email" name="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="Your e-mail" aria-label="Your e-mail" required>
                         </div>
                         <div class="input-group">
                             <textarea name="message" data-i18n-ph="ph_msg" placeholder="Message" aria-label="Message" rows="4" required></textarea>
                         </div>
-                        <button type="submit" class="btn" data-i18n="btn_send">SEND MESSAGE</button>
+                        <button type="submit" class="btn" aria-live="polite" data-i18n="btn_send">SEND MESSAGE</button>
                     </form>
                 </div>
             </div>
@@ -411,9 +411,9 @@
     </main>
 
     <script src="assets/js/track.js?v=1" defer></script>
-    <script src="assets/js/i18n.min.js?v=3"></script>
-    <script src="assets/js/showcase.min.js?v=14"></script>
-    <script src="assets/js/script.min.js?v=16"></script>
+    <script src="assets/js/i18n.min.js?v=4"></script>
+    <script src="assets/js/showcase.min.js?v=15"></script>
+    <script src="assets/js/script.min.js?v=17"></script>
     <script src="assets/js/cursor.min.js?v=1" defer></script>
 
     <!-- Cloudflare Web Analytics (privacy-friendly, no cookies).
