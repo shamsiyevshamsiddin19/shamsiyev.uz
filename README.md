@@ -1,15 +1,50 @@
-# Shamsiddin Shamsiyev — [shamsiyev.uz](https://shamsiyev.uz/)
+# shamsiyev.uz
 
-Shaxsiy portfolio. Monitor loyihalarni, daftar tarjimai holni, devordagi neon belgi aloqa bo‘limini ochadi. Xonani sudrab, rakursni biroz o‘zgartirish mumkin.
+Personal portfolio website of **Shamsiddin Shamsiyev** — Backend Developer (Python / Django / FastAPI / PostgreSQL / Docker).
 
-## Ishga tushirish
+Live: https://shamsiyev.uz
 
-Node.js 22.12+ bilan `npm ci` va `npm run dev` buyruqlarini bajaring. `npm run build` tarqatish uchun `dist/` katalogini tayyorlaydi. Sinov uchun `npx playwright install chromium` bilan brauzerni o‘rnating, `npm run preview -- --port 4912` ni ishga tushiring va alohida terminalda `npm test` buyrug‘ini bajaring.
+## Stack
 
-## Ish xonasi
+- Static **HTML / CSS / vanilla JavaScript** (no framework).
+- Fonts via Google Fonts, icons via RemixIcon (CDN).
+- Movies page pulls data from the TMDB API.
+- Contact form is handled by [FormSubmit](https://formsubmit.co).
+- Homepage supports EN / RU / UZ (see `assets/js/i18n.js`).
 
-`room/workroom.glb` — Blender’da tayyorlangan, chegaralangan rakursga mo‘ljallangan 3D relyef. Three.js tekstura sifatida `public/room.webp` faylini ishlatadi. WebGL ishlamasa ham shu rasm va uchta havola orqali bo‘limlarni ochish mumkin.
+## Build (minification)
 
-## Server
+`index.html` loads **minified** assets (`*.min.css` / `*.min.js`). The `.js`/`.css`
+files under `assets/` are the source of truth — **after editing them, rebuild the
+minified files**:
 
-`server/deploy.sh` mahalliy kodni yig‘adi va faqat tayyor fayllarni SSH orqali `shamsiyev-uz` serveriga yuboradi. Nginx sozlamasi va avvalgi nashr serverning yopiq katalogiga saqlanadi. Skript Nginx sozlamasini sinaydi va HTTPS orqali bosh sahifani yig‘ilgan fayl bilan taqqoslaydi.
+```bash
+npm install   # first time only (installs esbuild)
+npm run build # regenerates assets/css/main.min.css and assets/js/*.min.js
+```
+
+To avoid stale minified files, set the **Cloudflare Pages build command** to
+`npm run build` so it rebuilds on every deploy.
+
+## Structure
+
+```
+index.html            Home (hero, about, skills, projects, blog, contact)
+cv.html / resume.html CV and resume pages
+books/movies/sport/travel/ideas.html  Interest pages
+assets/css/           Stylesheets
+assets/js/            Page scripts (source of truth — edit these directly)
+assets/images/        Images
+```
+
+## Run locally
+
+```bash
+npm start        # serves the folder with `npx serve`
+# or simply open index.html in a browser
+```
+
+## Deploy
+
+The site is hosted on **Cloudflare Pages**. Pushing to GitHub does **not** update the
+live site by itself — a Cloudflare Pages deploy must run.
