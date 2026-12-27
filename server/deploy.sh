@@ -1,40 +1,53 @@
 #!/usr/bin/env bash
-# shamsiyev.uz saytini serverga yuklash.
-#   ./deploy.sh [repo-yo'li]
-# Repo ko'rsatilmasa, vaqtinchalik joyga GitHub'dan main klon qilinadi.
+# Mahalliy yig‘ilgan saytni alohida katalogda tekshirib, keyin asosiy domenga chiqaramiz.
 set -euo pipefail
-
-HOST=shamsiyev-uz
-REMOTE=/var/www/shamsiyev.uz
-REPO_URL=https://github.com/shamsiyevshamsiddin19/shamsiyev.uz.git
-
-SRC="${1:-}"
-TMP=""
-if [ -z "$SRC" ]; then
-    TMP=$(mktemp -d)
-    echo "==> main klon qilinmoqda..."
-    git clone -q --depth 1 -b main "$REPO_URL" "$TMP/site"
-    SRC="$TMP/site"
-fi
-
-echo "==> minify (npm run build)"
-( cd "$SRC" && npm install --silent && npm run build )
-
-echo "==> serverga yuborilmoqda ($HOST:$REMOTE)"
-rsync -az --delete \
-    --exclude .git --exclude node_modules --exclude functions \
-    --exclude package.json --exclude package-lock.json --exclude _headers \
-    --exclude README.md --exclude .gitignore \
-    --rsync-path="sudo rsync" \
-    "$SRC"/ "$HOST:$REMOTE"/
-
-echo "==> ruxsatlar va nginx"
-ssh "$HOST" '
-    sudo chown -R nginx:nginx /var/www/shamsiyev.uz
-    sudo chmod -R u=rwX,go=rX /var/www/shamsiyev.uz
-    sudo restorecon -R /var/www/shamsiyev.uz 2>/dev/null || true
-    sudo nginx -t && sudo systemctl reload nginx
-'
-
-[ -n "$TMP" ] && rm -rf "$TMP"
-echo "==> TAYYOR: http://shamsiyev.uz"
+cd "$(dirname "$0")/.."
+host=shamsiyev-uz
+npm run build
+test -s dist/index.html
+test -s dist/room.webp
+test -s dist/assets/workroom-*.glb
+stage=$(ssh "$host" 'mktemp -d /tmp/shamsiyev.XXXXXXXX')
+[[ "$stage" =~ ^/tmp/shamsiyev\.[[:alnum:]]{8}$ ]]
+rsync -az dist/ "$host:$stage/site/"
+rsync -az server/nginx-shamsiyev.uz.conf "$host:$stage/site.conf"
+ssh "$host" "sudo -n bash -s -- '$stage'" <<'REMOTE'
+set -euo pipefail
+stage=$1
+root=/var/www/shamsiyev.uz
+config=/etc/nginx/conf.d/shamsiyev.uz.conf
+backup=$(mktemp -d /root/shamsiyev-release.XXXXXXXX)
+cp -a "$config" "$backup/nginx.conf"
+# Joriy nusxani qayta tiklash imkonini saqlaymiz.
+restore() {
+    cp -a "$backup/nginx.conf" "$config"
+    if [ -d "$backup/site" ]; then
+        if [ -d "$root" ]; then mv "$root" "$backup/failed"; fi
+        mv "$backup/site" "$root"
+    elif [ "$had_site" = no ] && [ -d "$root" ]; then
+        mv "$root" "$backup/failed"
+    fi
+    nginx -t && systemctl reload nginx
+}
+test -s "$stage/site/index.html"
+test -s "$stage/site/room.webp"
+test ! -L "$root"
+had_site=no
+if [ -d "$root" ]; then had_site=yes; fi
+trap restore ERR
+install -m 0644 "$stage/site.conf" "$config"
+if [ -d "$root" ]; then mv "$root" "$backup/site"; fi
+mv "$stage/site" "$root"
+chown -R root:root "$root"
+chmod -R u=rwX,go=rX "$root"
+restorecon -R "$root" "$config"
+nginx -t
+systemctl reload nginx
+# Nginx yangi ishchi jarayonlarini ishga tushirguncha qayta tekshiramiz.
+curl --resolve shamsiyev.uz:443:127.0.0.1 -fsS --retry 4 --retry-all-errors --retry-delay 1 --max-time 5 https://shamsiyev.uz/ -o "$backup/verified.html"
+cmp "$root/index.html" "$backup/verified.html"
+trap - ERR
+rm "$stage/site.conf"
+rmdir "$stage"
+printf 'https://shamsiyev.uz/ OK\n'
+REMOTE
