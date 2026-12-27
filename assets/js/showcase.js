@@ -429,11 +429,13 @@ function initFanDeck(deckId, stageId, dotsId, label) {
             const side = (r === 0 || r === n - r) ? 0 : (r < n - r ? 1 : -1);
             const x = side * k;                            // signed horizontal units
             const y = side === 0 ? -k : k;                 // axis cards peek up; side cards drop down
-            // Cards stay upright — no rotation.
+            // The front face stays flat and readable. Neighbours turn in
+            // towards it as they move to the back of the stack.
             card.style.transform =
                 `translateX(calc(var(--fan-x) * ${x})) ` +
                 `translateY(calc(var(--fan-y) * ${y})) ` +
-                `scale(${(1 - k * 0.055).toFixed(3)})`;
+                `translateZ(${-k * 60}px) rotateY(${-side * Math.min(32, k * 12)}deg) ` +
+                `scale(${(1 - k * 0.023).toFixed(3)})`;
             card.style.zIndex = String(100 - k);
             // Only the front card is crisp. Cards behind it recede into a soft,
             // dimmed, blurred backdrop so their text never competes with the front.
@@ -445,6 +447,17 @@ function initFanDeck(deckId, stageId, dotsId, label) {
                 card.style.opacity = String(Math.max(0.18, 0.5 - (k - 1) * 0.17));
                 card.style.filter = `blur(${2 + k * 2.5}px) brightness(${(1 - k * 0.14).toFixed(2)})`;
             }
+            // On phones the side cards have very little room to slide. Give
+            // the incoming face depth without changing its final position.
+            if (r === 0 && card.dataset.front === "0" && card.animate &&
+                matchMedia("(max-width: 800px) and (prefers-reduced-motion: no-preference)").matches) {
+                const direction = Number(card.dataset.side);
+                card.animate([
+                    { rotate: `y ${-direction * 16}deg`, translate: "0 0 -92px" },
+                    { rotate: "y 0deg", translate: "0 0 0" }
+                ], { duration: 510, easing: "cubic-bezier(.22,.61,.36,1)" });
+            }
+            card.dataset.side = side;
             card.dataset.front = r === 0 ? "1" : "0";
             card.setAttribute("aria-hidden", r === 0 ? "false" : "true");
             const link = card.querySelector("a");

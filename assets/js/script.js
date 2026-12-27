@@ -392,13 +392,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // 3D tilt + cursor spotlight on grid cards (not the transformed deck cards)
-    document.querySelectorAll('.skill-card, .network-grid .network-card').forEach((el) => {
+    document.querySelectorAll('.about-image, .skill-card, .network-grid .network-card').forEach((el) => {
         el.classList.add('tilt', 'spot');
         let raf = false, ev = null;
         el.addEventListener('mousemove', (e) => {
             ev = e; if (raf) return; raf = true;
             requestAnimationFrame(() => {
                 raf = false;
+                if (!el.matches(':hover') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 const r = el.getBoundingClientRect();
                 const px = (ev.clientX - r.left) / r.width;
                 const py = (ev.clientY - r.top) / r.height;

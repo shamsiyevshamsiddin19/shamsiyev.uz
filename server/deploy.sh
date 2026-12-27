@@ -48,7 +48,7 @@ trap rollback EXIT
 mv "$live" "$backup/site"
 mv "$next" "$live"
 restorecon -R "$live"
-for path in index.html cv.html resume.html assets/css/main.min.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js; do
+for path in index.html cv.html resume.html assets/css/main.min.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js assets/js/orbit/orbit.min.js; do
     curl -fsS --max-time 10 --resolve shamsiyev.uz:443:127.0.0.1 "https://shamsiyev.uz/$path" | cmp - "$live/$path"
 done
 trap - EXIT
