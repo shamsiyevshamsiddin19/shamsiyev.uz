@@ -1,75 +1,70 @@
 "use strict";
 document.addEventListener('DOMContentLoaded', () => {
-    // Navigation highlighting
-    const sections = document.querySelectorAll('section');
+    const sections = document.querySelectorAll('main > section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-    // Throttle with requestAnimationFrame so the handler runs at most once per frame
     let navTicking = false;
-    const updateActiveNav = () => {
+    function updateActiveNav() {
         navTicking = false;
+        const marker = Math.min(window.innerHeight * 0.4, 300);
         let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= (sectionTop - sectionHeight / 3)) {
-                current = section.getAttribute('id') || '';
-            }
-        });
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            const href = link.getAttribute('href');
-            if (href && href.includes(current)) {
-                link.classList.add('active');
-            }
-        });
-    };
-    window.addEventListener('scroll', () => {
-        if (!navTicking) {
-            navTicking = true;
-            requestAnimationFrame(updateActiveNav);
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= marker) current = '#' + section.id;
         }
-    }, { passive: true });
-    // Handle form submission via FormSubmit AJAX
+        navLinks.forEach(link => {
+            const active = link.hash === current;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    function scheduleNav() {
+        if (navTicking) return;
+        navTicking = true;
+        requestAnimationFrame(updateActiveNav);
+    }
+    window.addEventListener('scroll', scheduleNav, { passive: true });
+    window.addEventListener('resize', scheduleNav);
+    document.addEventListener('site-language', scheduleNav);
+    updateActiveNav();
+
     const form = document.getElementById('contactForm');
     if (form) {
-        form.addEventListener('submit', (e) => {
+        const btn = form.querySelector('[type=submit]');
+        let restore;
+        function status(key) {
+            btn.dataset.i18n = key;
+            btn.textContent = I18N[document.documentElement.lang][key];
+        }
+        form.addEventListener('submit', async e => {
             e.preventDefault();
-            const btn = form.querySelector('.btn');
-            const originalText = btn.textContent || '';
-            btn.textContent = 'SENDING...';
-            const formData = new FormData(form);
-            fetch("https://formsubmit.co/ajax/ad5c1a6b8cec65f29d902ec3c0012c9d", {
-                method: "POST",
-                headers: { 'Accept': 'application/json' },
-                body: formData
-            })
-                .then(response => {
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    return response.json();
-                })
-                .then(data => {
-                // FormSubmit returns { success: "true", ... } on success
-                if (String(data.success) !== 'true') {
-                    throw new Error(data.message || 'Submission failed');
+            if (btn.disabled) return;
+            clearTimeout(restore);
+            btn.disabled = true;
+            status('sending');
+            const data = new FormData(form);
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 15000);
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/ad5c1a6b8cec65f29d902ec3c0012c9d", {
+                    method: "POST", headers: { Accept: "application/json" },
+                    body: data, signal: controller.signal
+                });
+                if (!response.ok || String((await response.json()).success) !== 'true') {
+                    throw new Error('Submission failed');
                 }
-                btn.textContent = 'MESSAGE SENT!';
-                btn.style.background = '#fff';
-                btn.style.color = '#000';
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.background = 'transparent';
-                    btn.style.color = '#fff';
-                    form.reset();
-                }, 3000);
-            })
-                .catch(error => {
-                btn.textContent = 'ERROR — TRY AGAIN';
-                btn.style.background = 'transparent';
-                btn.style.color = '#fff';
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                }, 3000);
-            });
+                // Keep any edits made while the request was in flight.
+                for (const [key, value] of data) {
+                    const input = form.elements.namedItem(key);
+                    if (input && input.value === value) input.value = '';
+                }
+                status('sent');
+            } catch {
+                status('failed');
+            } finally {
+                clearTimeout(timeout);
+                btn.disabled = false;
+                restore = setTimeout(() => status('btn_send'), 3500);
+            }
         });
     }
     // Infinite Native Momentum Marquee Setup
@@ -86,10 +81,15 @@ document.addEventListener('DOMContentLoaded', () => {
             content.appendChild(group.cloneNode(true));
             content.appendChild(group);
             content.appendChild(group.cloneNode(true));
+            [content.firstElementChild, content.lastElementChild].forEach(copy => {
+                copy.setAttribute('aria-hidden', 'true');
+                copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+            });
             friendsCarousel.appendChild(content);
             setTimeout(() => {
                 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const groupWidth = content.children[0].offsetWidth;
+                let groupWidth = group.offsetWidth;
+                new ResizeObserver(() => { groupWidth = group.offsetWidth; }).observe(group);
                 friendsCarousel.scrollLeft = groupWidth;
                 let isHovered = false;
                 let isTouching = false;
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 friendsCarousel.addEventListener('touchstart', () => isTouching = true, { passive: true });
                 friendsCarousel.addEventListener('touchend', () => isTouching = false);
                 function animate() {
-                    if (!isHovered && !isTouching && !prefersReduced && !document.hidden) {
+                    if (!isHovered && !isTouching && !document.hidden && !friendsCarousel.contains(document.activeElement)) {
                         scrollAccumulator += autoScrollSpeed;
                         friendsCarousel.scrollLeft = scrollAccumulator;
                     }
@@ -115,9 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         friendsCarousel.scrollLeft += groupWidth;
                         scrollAccumulator += groupWidth;
                     }
-                    requestAnimationFrame(animate);
+                    if (!prefersReduced) requestAnimationFrame(animate);
                 }
-                requestAnimationFrame(animate);
+                if (!prefersReduced) requestAnimationFrame(animate);
                 friendsCarousel.addEventListener('scroll', () => {
                     if (friendsCarousel.scrollLeft >= groupWidth * 2) {
                         friendsCarousel.scrollLeft -= groupWidth;
@@ -168,22 +168,33 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
     const el = document.getElementById('typewriter');
     if (!el) return;
-    const words = ['BACKEND DEVELOPER', 'PYTHON ENGINEER', 'API BUILDER', 'DJANGO / FASTAPI'];
+    let words, timer;
+    function start() {
+        clearTimeout(timer);
+        words = I18N[document.documentElement.lang].roles;
+        wi = ci = 0;
+        deleting = false;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            el.textContent = words[0];
+            return;
+        }
+        tick();
+    }
     let wi = 0, ci = 0, deleting = false;
     function tick() {
         const word = words[wi];
         if (!deleting) {
             el.textContent = word.slice(0, ci + 1);
             ci++;
-            if (ci === word.length) { deleting = true; setTimeout(tick, 1800); return; }
+            if (ci === word.length) { deleting = true; timer = setTimeout(tick, 1800); return; }
         } else {
             el.textContent = word.slice(0, ci - 1);
             ci--;
             if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
         }
-        setTimeout(tick, deleting ? 50 : 95);
+        timer = setTimeout(tick, deleting ? 50 : 95);
     }
-    tick();
+    document.addEventListener('site-language', start);
 })();
 
 // === Stat counter animation ===
@@ -267,42 +278,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.nav-toggle');
     if (!nav || !toggle) return;
 
-    const isNavOpen = () => nav.classList.contains('open');
-    const setOpen = (open) => {
+    const compact = matchMedia('(max-width: 960px)');
+    const content = document.querySelectorAll('main, footer, .social-links, .logo, .skip-link');
+    function setOpen(open) {
         nav.classList.toggle('open', open);
         toggle.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-expanded', String(open));
         document.body.classList.toggle('drawer-open', open);
-    };
-
-    // Kept for the swipe handler below.
-    window.__drawers = { closeAll: () => setOpen(false), openNav: () => setOpen(true), isNavOpen, isPanelOpen: () => false };
-
-    toggle.addEventListener('click', () => setOpen(!isNavOpen()));
-    nav.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isNavOpen()) setOpen(false); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 800) setOpen(false); });
-});
-
-// === Swipe to DISMISS an open drawer (never to open — that fired accidentally
-//     during normal scrolling and clashed with the browser back-gesture) ===
-document.addEventListener('DOMContentLoaded', () => {
-    let touchStartX = 0;
-    const swipeThreshold = 60; // minimum px distance for a swipe
-
-    document.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
+        content.forEach(el => { el.inert = open; });
+        if (!open && nav.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+        nav.inert = compact.matches && !open;
+    }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', e => {
+        if (compact.matches && e.target.closest('a, button')) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false);
+    });
+    let start;
+    nav.addEventListener('touchstart', e => { start = e.touches[0]; }, { passive: true });
+    nav.addEventListener('touchend', e => {
+        if (!start || !compact.matches) return;
+        const dx = e.changedTouches[0].clientX - start.clientX;
+        const dy = e.changedTouches[0].clientY - start.clientY;
+        if (dx > 60 && dx > Math.abs(dy)) setOpen(false);
+        start = null;
     }, { passive: true });
-
-    document.addEventListener('touchend', e => {
-        const D = window.__drawers;
-        if (!D || !(D.isPanelOpen() || D.isNavOpen())) return; // only act while a drawer is open
-        const dx = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(dx) < swipeThreshold) return;
-        // Left panel dismissed by swiping left; full-screen nav dismissed by swiping right.
-        if (D.isPanelOpen() && dx < 0) D.closeAll();
-        else if (D.isNavOpen() && dx > 0) D.closeAll();
-    }, { passive: true });
+    compact.addEventListener('change', () => setOpen(false));
+    setOpen(false);
 });
 
 // === Footer: keep the copyright year current ===
@@ -325,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!container) return;
         const maxWidth = container.clientWidth;
         const natural = parseFloat(getComputedStyle(el).fontSize);
-        const width = el.scrollWidth;
+        const width = el.offsetWidth;
         if (width > maxWidth && width > 0 && natural > 0) {
             el.style.fontSize = (natural * (maxWidth / width)) + 'px';
         }

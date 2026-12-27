@@ -35,7 +35,7 @@ const PROJECTS = [
             uz: "AI asosidagi Telegram bot bo'lib, suzuvchi lug'at rejimi bilan ikki qatlamli subtitr yaratadi. YouTube, tariflar va to'lovlarni, fon vazifalar navbatini va mini-ilovani qo'llab-quvvatlaydi.",
         },
         tags: ["Python", "aiogram", "PostgreSQL", "AI"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/subtitr-bot",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/08-captionflow-video-bot",
         image: "assets/images/projects/subtitr-bot.jpg",
         icon: "subtitle",
         accent: "#38bdf8",
@@ -50,7 +50,7 @@ const PROJECTS = [
             uz: "Talabalar uchun Telegram bot bo'lib, AI yordamida mustaqil ishlarni yaratadi, to'lovlarni qayta ishlaydi va veb-ko'prik bilan integratsiyalashadi. Backend Python'da, PostgreSQL bazasi bilan qurilgan.",
         },
         tags: ["Python", "FastAPI", "PostgreSQL", "AI"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/mustaqilbot",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/05-scholar-ai-assistant",
         image: "assets/images/projects/mustaqilbot.jpg?v=2",
         icon: "cap",
         accent: "#a78bfa",
@@ -63,7 +63,7 @@ const PROJECTS = [
             uz: "Umumiy yadro asosida qurilgan Telegram botlar to'plami bo'lib, universitet LMS tizimi bilan integratsiyalashib, talabalarga kurs ma'lumotlari va bildirishnomalarni yetkazadi.",
         },
         tags: ["Python", "Telegram", "LMS"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/tatu-bots",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/09-campusmate-lms-bot",
         image: "assets/images/projects/tatu-bots.jpg",
         icon: "robot",
         accent: "#fbbf24",
@@ -76,7 +76,7 @@ const PROJECTS = [
             uz: "Oflayn rejimda ikki qatlamli subtitr yaratadigan desktop ilova, Chrome kengaytmasi va bir marta bosish bilan o'rnatiladigan Windows o'rnatuvchisi bilan birga keladi.",
         },
         tags: ["Python", "FFmpeg", "Desktop", "Chrome Ext"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/subtitr-desktop",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/19-captionflow-desktop-studio",
         image: "assets/images/projects/subtitr-desktop.jpg",
         icon: "desktop",
         accent: "#34d399",
@@ -104,7 +104,7 @@ const PROJECTS = [
             uz: "Kod loyihalari, botlar va saytlarni sotish uchun raqamli mahsulotlar marketpleysi (wstore.uz). Next.js 15, Prisma va PostgreSQL asosida: Google orqali kirish, Payme/Click to'lovlari, admin va sotuvchi panellari.",
         },
         tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/wstore",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/15-wstore-digital-marketplace",
         image: "assets/images/projects/wstore.jpg?v=2",
         icon: "web",
         accent: "#10b981",
@@ -117,7 +117,7 @@ const PROJECTS = [
             uz: "Hujjatlarni konvertatsiya qiluvchi Telegram bot: rasm/fayl → PDF/ZIP, Office → PDF, PDF ↔ DOCX, OCR, hamda birlashtirish, qirqish va watermark. Og'ir konvertatsiyalar event-loop'dan tashqarida; admin panel saytda.",
         },
         tags: ["Python", "aiogram", "PostgreSQL", "OCR"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/document-convertor",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/02-docforge-converter",
         image: "assets/images/projects/document-convertor.jpg?v=2",
         icon: "api",
         accent: "#f97316",
@@ -130,7 +130,7 @@ const PROJECTS = [
             uz: "Kino va seriallarni qidirish va yuklab olish uchun Telegram bot — inline qidiruv va web-admin panel bilan. PHP'dan Python'ga (aiogram 3) PostgreSQL bilan ko'chirilgan.",
         },
         tags: ["Python", "aiogram", "PostgreSQL"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/kino-bot",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/04-cinehub-movie-bot",
         image: "assets/images/projects/kino-bot.jpg?v=2",
         icon: "robot",
         accent: "#ef4444",
@@ -143,7 +143,7 @@ const PROJECTS = [
             uz: "Sessiyaga tayyorgarlik materiallarini sotuvchi Telegram bot — Click to'lovlari, referal tizimi va HWID asosidagi faollashtirish kalitlari bilan. Python + PostgreSQL, PHP botdan ko'chirilgan.",
         },
         tags: ["Python", "aiogram", "PostgreSQL"],
-        link: "https://github.com/shamsiyevshamsiddin19/vibe-coding/tree/main/sessiyabot",
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/07-studyvault-exam-store",
         image: "assets/images/projects/sessiyabot.jpg?v=2",
         icon: "database",
         accent: "#06b6d4",
@@ -307,11 +307,6 @@ const UI = {
     uz: { source_code: "Manba kodi", open_bot: "Botni ochish", view_credential: "Sertifikatni ko'rish", view_certificate: "Sertifikatni ko'rish", coming_soon: "Tez orada", cert_title: "Sertifikat", cert_desc: "Professional sertifikatlar va yutuqlar tez orada shu yerda paydo bo'ladi.", project_label: "Loyiha", certificate_label: "Sertifikat" },
 };
 
-function currentLang() {
-    const saved = localStorage.getItem("siteLang");
-    return (saved === "ru" || saved === "uz") ? saved : "en";
-}
-
 // A field is either a plain string (identical in every language — brand
 // names, technology names) or an {en,ru,uz} object.
 function pick(field, lang) {
@@ -371,7 +366,7 @@ function stackCard(p, i, total, lang) {
     const title = pick(p.title, lang);
     const desc = pick(p.desc, lang);
     const cover = p.image
-        ? `<img src="${esc(p.image)}" alt="${esc(title)}" loading="eager" decoding="async">`
+        ? `<img src="${esc(p.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
         : coverSVG(title, p, i);
     const tags = (p.tags || []).map((tg) => `<span class="tag">${esc(tg)}</span>`).join("");
     const num = String(i + 1).padStart(2, "0");
@@ -414,7 +409,7 @@ function initFanDeck(deckId, stageId, dotsId, label) {
     const n = cards.length;
     if (!n) return;
 
-    let front = 0;
+    let front = Number(stage.dataset.selected || 0) % n;
 
     if (dotsWrap) {
         dotsWrap.innerHTML = cards
@@ -424,6 +419,7 @@ function initFanDeck(deckId, stageId, dotsId, label) {
     const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
 
     const render = () => {
+        stage.dataset.selected = String(front);
         cards.forEach((card, i) => {
             const r = (i - front + n) % n;                 // 0 = front card
             const k = Math.min(r, n - r);                  // depth into the stack
@@ -451,8 +447,13 @@ function initFanDeck(deckId, stageId, dotsId, label) {
             }
             card.dataset.front = r === 0 ? "1" : "0";
             card.setAttribute("aria-hidden", r === 0 ? "false" : "true");
+            const link = card.querySelector("a");
+            if (link) link.tabIndex = r === 0 ? 0 : -1;
         });
-        dots.forEach((dot, i) => dot.classList.toggle("active", i === front));
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === front);
+            dot.setAttribute("aria-pressed", String(i === front));
+        });
     };
     const go = (step) => { front = (front + step + n) % n; render(); };
 
@@ -482,20 +483,17 @@ function initFanDeck(deckId, stageId, dotsId, label) {
         });
     });
 
-    // Touch swipe on the stage. The stage element itself persists across
-    // re-renders (only its children are replaced), so guard with a flag to
-    // avoid binding this listener more than once.
-    if (!stage.dataset.swipeBound) {
-        stage.dataset.swipeBound = "1";
-        let sx = null;
-        stage.addEventListener("touchstart", (e) => { sx = e.changedTouches[0].screenX; }, { passive: true });
-        stage.addEventListener("touchend", (e) => {
-            if (sx == null) return;
-            const dx = e.changedTouches[0].screenX - sx;
-            if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
-            sx = null;
-        }, { passive: true });
-    }
+    // The stage persists across language changes. Bind only to the current cards.
+    let start;
+    stage.ontouchstart = (e) => { start = e.touches.length === 1 ? e.touches[0] : null; };
+    stage.ontouchcancel = () => { start = null; };
+    stage.ontouchend = (e) => {
+        if (!start) return;
+        const dx = e.changedTouches[0].clientX - start.clientX;
+        const dy = e.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+        start = null;
+    };
 
     // Only one card: nothing to navigate
     const controls = deck.querySelector(".pdeck-controls");
@@ -547,7 +545,6 @@ function certFanCard(c, i, total, lang) {
 // Exposed globally so i18n.js can call it again whenever the language
 // switches (cards are generated from data, not static [data-i18n] text).
 function renderShowcase(lang) {
-    lang = lang || currentLang();
     const t = UI[lang];
     const projectStage = document.getElementById("projectGrid");
     if (projectStage) {
@@ -565,5 +562,3 @@ function renderShowcase(lang) {
     }
 }
 window.renderShowcase = renderShowcase;
-
-renderShowcase(currentLang());

@@ -926,16 +926,15 @@ body {
     overflow: hidden;
 }
 .pcard-body p {
-    color: #8a8a8a;
+    color: var(--text-2);
     font-size: 13px;
     line-height: 1.6;
     margin-bottom: 16px;
     flex: 1 1 auto;
     min-height: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-2) transparent;
 }
 /* Tags + Source Code stay pinned and fully visible at the bottom */
 .pcard-body .tags {
@@ -1329,7 +1328,7 @@ body {
    VISUAL ENHANCEMENTS  (animations & polish — added)
    ============================================================ */
 
-html { scroll-padding-top: 120px; }
+html { scroll-padding-top: 0; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; }
@@ -1671,7 +1670,7 @@ body.cursor-down .cursor-ring {
     transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
     /* Show hamburger, turn nav into a full-screen overlay */
     .nav-toggle { display: flex; }
 
@@ -1690,6 +1689,13 @@ body.cursor-down .cursor-ring {
         z-index: 150;
     }
     .nav.open { transform: translateX(0); }
+    .nav {
+        padding: 74px 18px 32px;
+        overflow-y: auto;
+        justify-content: safe center;
+        gap: clamp(16px, 4vh, 36px);
+        overscroll-behavior: contain;
+    }
     .nav a { font-size: 17px; letter-spacing: 3px; }
 
     /* Burger -> X */
@@ -1697,6 +1703,9 @@ body.cursor-down .cursor-ring {
     .nav-toggle.open span:nth-child(2) { opacity: 0; }
     .nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
+}
+
+@media (max-width: 800px) {
     /* Sections fit content (no forced full-height gaps), hero stays full */
     .section { padding: 110px 24px 70px; min-height: auto; }
     .hero { min-height: 100vh; padding-top: 0; padding-bottom: 0; }
@@ -2286,3 +2295,89 @@ body.drawer-open {
 /* --- Language switcher active pill --- */
 .site-lang-btn.active { background: var(--grad); color: #06121b; }
 .site-lang { border-color: var(--border); }
+
+/* Keep the menu fixed to the viewport. A filtered parent would contain it. */
+@media (max-width: 960px) {
+    .header {
+        padding: 14px 24px;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        backdrop-filter: blur(16px) saturate(140%);
+    }
+    .nav-toggle { align-items: center; width: 44px; height: 44px; }
+    .site-lang { margin: 0; }
+    .site-lang-btn { min-width: 48px; min-height: 40px; font-size: 13px; }
+    .social-links, .scroll-indicator { display: none; }
+}
+.nav-link { white-space: nowrap; }
+.hero-content { min-width: 0; max-width: 100%; }
+.main-title { white-space: nowrap; width: max-content; max-width: none; }
+.bottom-text { min-height: 1.4em; color: var(--text-2); }
+.portfolio, .blog { overflow: clip; }
+.pdeck-controls .spot-dots { margin: 0; align-items: center; }
+.pdeck-arrow { flex-shrink: 0; }
+.pcard-body h3, .pcard-index { overflow-wrap: anywhere; }
+.pcard-body .project-link { line-height: 1.4; }
+.contact-grid > *, .footer-inner > *, .about-grid > * { min-width: 0; }
+.detail-item a { color: var(--text-2); overflow-wrap: anywhere; }
+.contact-info > p, .detail-item p, .small-text { color: var(--text-2); }
+.input-group :is(input, textarea)::placeholder { color: var(--text-2); }
+#contactForm button:disabled { cursor: wait; opacity: 0.7; }
+.doc-actions { display: flex; align-items: center; gap: 18px; }
+.doc-toolbar .lang-btn { min-height: 40px; min-width: 28px; color: var(--text-2); }
+.doc-toolbar .lang-btn.active { color: var(--accent); }
+.doc-container { overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+    .section { padding: 84px 24px 54px; }
+    .hero { min-height: 100svh; padding: 84px 16px 40px; }
+    .bottom-text { letter-spacing: 4px; }
+    .pdeck-stage { height: 478px; margin-bottom: 12px; }
+    .pcard { top: 18px; height: 448px; }
+    .pdeck-controls { gap: 12px; }
+    .pdeck-controls .spot-dots { gap: 8px; }
+    .header.doc-toolbar { flex-direction: row; gap: 8px; padding: 12px 16px; }
+    .doc-actions { gap: 10px; }
+    .doc-toolbar .lang-switcher { gap: 4px; }
+    .doc-toolbar .print-btn { padding: 8px 12px; }
+    .input-group input, .input-group textarea { font-size: 16px; }
+}
+@media (max-width: 400px) {
+    .section:not(.hero) { padding-inline: 16px; }
+    .pdeck-controls .spot-dots { gap: 6px; }
+    .pdeck-controls { gap: 8px; }
+    .pcard { width: 92%; }
+    .pcard-body { padding: 14px; }
+    .pcard-body .tags { flex-wrap: wrap; }
+    .doc-toolbar .back-btn { font-size: 12px; letter-spacing: 1px; }
+    .doc-toolbar .print-btn { padding: 8px; }
+    .doc-toolbar .lang-switcher { gap: 1px; }
+    .doc-toolbar .lang-btn { min-width: 26px; }
+    .doc-actions { gap: 6px; }
+}
+.print-name { display: none; }
+@media print {
+    @page { size: A4; margin: 15mm 17mm; }
+    .cursor-ring, .cursor-glow, .doc-container i { display: none !important; }
+    .print-name { display: block; font-size: 18pt; }
+    .doc-container .doc-text {
+        font-size: 10.5pt !important;
+        line-height: 1.42 !important;
+        margin-bottom: 8pt !important;
+    }
+    .doc-container > .doc-text:first-child, .doc-section > .doc-text:first-child:not(:only-child) {
+        font-size: 12pt !important;
+        margin-bottom: 6pt !important;
+    }
+    .doc-container .doc-section { break-inside: avoid; }
+    .doc-container hr { margin: 10pt 0 !important; }
+    .doc-container a { border: 0 !important; }
+
+    .doc-container :is(p, a, span, i) { color: #000 !important; }
+}

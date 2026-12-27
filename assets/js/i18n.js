@@ -9,6 +9,18 @@
  */
 const I18N = {
     en: {
+        skip: "Skip to content",
+        menu: "Menu",
+        language: "Language",
+        print: "Print or save as PDF",
+        previous_project: "Previous project",
+        next_project: "Next project",
+        previous_certificate: "Previous certificate",
+        next_certificate: "Next certificate",
+        sending: "SENDING…",
+        sent: "MESSAGE SENT!",
+        failed: "ERROR — TRY AGAIN",
+        roles: ["BACKEND DEVELOPER", "PYTHON ENGINEER", "API BUILDER", "DJANGO / FASTAPI"],
         nav_about: "ABOUT", nav_skills: "SKILLS", nav_projects: "PROJECTS",
         nav_certs: "CERTIFICATES", nav_contact: "CONTACT",
         hero_iam: "I AM",
@@ -24,7 +36,7 @@ const I18N = {
         projects_h: "FEATURED PROJECTS", projects_sub: "SOME OF MY RECENT BACKEND WORK",
         mentors_h: "MENTORS & FRIENDS", mentors_sub: "PEOPLE WHO INSPIRE ME",
         role_backend_mentor: "Backend Mentor", role_frontend_mentor: "Frontend Mentor",
-        friends_h: "MY FRIENDS", friends_sub: "AWESOME PEOPLE I KNOW",
+        friends_h: "DEVELOPERS", friends_sub: "OPEN SOURCE CONTRIBUTORS",
         name_shamsiddin: "Shamsiddin Shamsiyev", name_nurulloh: "Nurulloh Muhammadov", name_daler: "Daler Badiyev",
         name_torvalds: "Linus Torvalds", name_vanrossum: "Guido van Rossum", name_abramov: "Dan Abramov",
         name_you: "Evan You", name_dahl: "Ryan Dahl", name_sorhus: "Sindre Sorhus", name_tj: "TJ Holowaychuk",
@@ -43,6 +55,18 @@ const I18N = {
         f_rights: "All rights reserved.",
     },
     ru: {
+        skip: "К содержанию",
+        menu: "Меню",
+        language: "Язык",
+        print: "Печать или сохранение в PDF",
+        previous_project: "Предыдущий проект",
+        next_project: "Следующий проект",
+        previous_certificate: "Предыдущий сертификат",
+        next_certificate: "Следующий сертификат",
+        sending: "ОТПРАВКА…",
+        sent: "ОТПРАВЛЕНО!",
+        failed: "ОШИБКА — ПОВТОРИТЕ",
+        roles: ["БЭКЕНД-РАЗРАБОТЧИК", "PYTHON-РАЗРАБОТЧИК", "РАЗРАБОТЧИК API", "DJANGO / FASTAPI"],
         nav_about: "ОБО МНЕ", nav_skills: "НАВЫКИ", nav_projects: "ПРОЕКТЫ",
         nav_certs: "СЕРТИФИКАТЫ", nav_contact: "КОНТАКТ",
         hero_iam: "Я",
@@ -58,7 +82,7 @@ const I18N = {
         projects_h: "ИЗБРАННЫЕ ПРОЕКТЫ", projects_sub: "НЕКОТОРЫЕ ИЗ МОИХ BACKEND-РАБОТ",
         mentors_h: "НАСТАВНИКИ И ДРУЗЬЯ", mentors_sub: "ЛЮДИ, КОТОРЫЕ МЕНЯ ВДОХНОВЛЯЮТ",
         role_backend_mentor: "Backend-наставник", role_frontend_mentor: "Frontend-наставник",
-        friends_h: "МОИ ДРУЗЬЯ", friends_sub: "КЛАССНЫЕ ЛЮДИ, КОТОРЫХ Я ЗНАЮ",
+        friends_h: "РАЗРАБОТЧИКИ", friends_sub: "УЧАСТНИКИ OPEN SOURCE",
         name_shamsiddin: "Шамсиддин Шамсиев", name_nurulloh: "Нурулло Мухаммадов", name_daler: "Далер Бадиев",
         name_torvalds: "Линус Торвальдс", name_vanrossum: "Гвидо ван Россум", name_abramov: "Дэн Абрамов",
         name_you: "Эван Ю", name_dahl: "Райан Даль", name_sorhus: "Синдре Сорхус", name_tj: "Ти Джей Холовайчук",
@@ -77,6 +101,18 @@ const I18N = {
         f_rights: "Все права защищены.",
     },
     uz: {
+        skip: "Asosiy qismga o‘tish",
+        menu: "Menyu",
+        language: "Til",
+        print: "Chop etish yoki PDF sifatida saqlash",
+        previous_project: "Oldingi loyiha",
+        next_project: "Keyingi loyiha",
+        previous_certificate: "Oldingi sertifikat",
+        next_certificate: "Keyingi sertifikat",
+        sending: "YUBORILMOQDA…",
+        sent: "XABAR YUBORILDI!",
+        failed: "XATO — QAYTA URINING",
+        roles: ["BACKEND DASTURCHI", "PYTHON DASTURCHI", "API DASTURCHI", "DJANGO / FASTAPI"],
         nav_about: "MEN HAQIMDA", nav_skills: "KO‘NIKMALAR", nav_projects: "LOYIHALAR",
         nav_certs: "SERTIFIKATLAR", nav_contact: "ALOQA",
         hero_iam: "MEN",
@@ -92,7 +128,7 @@ const I18N = {
         projects_h: "TANLANGAN LOYIHALAR", projects_sub: "SO‘NGGI BACKEND ISHLARIMDAN",
         mentors_h: "MENTORLAR VA DO‘STLAR", mentors_sub: "MENGA ILHOM BERUVCHI ODAMLAR",
         role_backend_mentor: "Backend mentor", role_frontend_mentor: "Frontend mentor",
-        friends_h: "MENING DO‘STLARIM", friends_sub: "BILGAN AJOYIB ODAMLARIM",
+        friends_h: "DASTURCHILAR", friends_sub: "OCHIQ KODLI LOYIHALAR MUALLIFLARI",
         name_shamsiddin: "Shamsiddin Shamsiyev", name_nurulloh: "Nurulloh Muhammadov", name_daler: "Daler Badiyev",
         name_torvalds: "Linus Torvalds", name_vanrossum: "Guido van Rossum", name_abramov: "Dan Abramov",
         name_you: "Evan You", name_dahl: "Ryan Dahl", name_sorhus: "Sindre Sorhus", name_tj: "TJ Holowaychuk",
@@ -112,38 +148,57 @@ const I18N = {
     },
 };
 
+// One preference for the portfolio, CV and resume, including older visitors.
 (function () {
-    const supported = ["en", "ru", "uz"];
-    const saved = localStorage.getItem("siteLang");
-    const initial = supported.includes(saved) ? saved : "en";
+    const supported = Object.keys(I18N);
+    function preference() {
+        try {
+            return [localStorage.getItem("siteLang"), localStorage.getItem("preferredLang")]
+                .find(lang => supported.includes(lang));
+        } catch { return null; }
+    }
 
     function apply(lang) {
-        const dict = I18N[lang] || I18N.en;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-            const v = dict[el.getAttribute("data-i18n")];
-            if (v != null) el.textContent = v;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const value = dict[el.dataset.i18n];
+            if (value != null) el.textContent = value;
         });
-        document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
-            const v = dict[el.getAttribute("data-i18n-ph")];
-            if (v != null) el.setAttribute("placeholder", v);
+        document.querySelectorAll("[data-i18n-ph], [data-i18n-label]").forEach(el => {
+            const value = dict[el.dataset.i18nPh || el.dataset.i18nLabel];
+            if (el.dataset.i18nPh) el.placeholder = value;
+            el.setAttribute("aria-label", value);
         });
-        document.documentElement.setAttribute("lang", lang);
-        document.querySelectorAll(".site-lang-btn").forEach((b) =>
-            b.classList.toggle("active", b.getAttribute("data-lang") === lang)
-        );
-        localStorage.setItem("siteLang", lang);
-        // Project/certificate cards are rendered by showcase.js from data
-        // objects, not static [data-i18n] text, so re-render them too.
-        if (typeof window.renderShowcase === "function") window.renderShowcase(lang);
-        // The hero name can render wider in another script (e.g. Cyrillic
-        // capitals) at the same font-size, so re-fit it to the container.
-        if (typeof window.fitHeroTitle === "function") window.fitHeroTitle();
+        document.querySelectorAll("[data-lang]").forEach(btn => {
+            const active = btn.dataset.lang === lang;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+        });
+        const switcher = document.getElementById("langSwitcher");
+        if (switcher) {
+            switcher.dataset.active = lang;
+            document.querySelectorAll(".lang-en, .lang-ru, .lang-uz").forEach(el => {
+                el.style.display = el.classList.contains("lang-" + lang) ? "" : "none";
+            });
+        }
+        window.renderShowcase?.(lang);
+        window.fitHeroTitle?.();
+        document.dispatchEvent(new Event("site-language"));
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        document.querySelectorAll(".site-lang-btn").forEach((b) =>
-            b.addEventListener("click", () => apply(b.getAttribute("data-lang")))
-        );
-        apply(initial);
+        document.querySelectorAll("[data-lang]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                try { localStorage.setItem("siteLang", btn.dataset.lang); } catch { /* private browsing */ }
+                apply(btn.dataset.lang);
+            });
+        });
+        document.querySelector(".print-btn")?.addEventListener("click", () => window.print());
+        apply(preference() || "en");
+    });
+    window.addEventListener("pageshow", e => {
+        const lang = preference();
+        if (e.persisted && lang && lang !== document.documentElement.lang) apply(lang);
     });
 })();
