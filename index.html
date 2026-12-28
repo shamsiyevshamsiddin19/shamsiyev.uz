@@ -52,7 +52,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="assets/css/main.min.css?v=38">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=39">
     <link rel="stylesheet" href="assets/css/colors.css?v=2">
     <noscript><link rel="stylesheet" href="assets/css/no-js.css?v=3"></noscript>
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
@@ -98,13 +98,16 @@
         <section class="section hero" id="home">
             <div class="hero-aurora" aria-hidden="true"></div>
             <div class="hero-content">
+                <div class="hero-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_badge">Tashkent · UTC+5 · Open to Backend roles</span></div>
                 <span class="small-text" data-i18n="hero_iam">I AM</span>
                 <h1 class="main-title" data-i18n="hero_name">SHAMSIDDIN</h1>
                 <span class="small-text bottom-text"><span id="typewriter">BACKEND DEVELOPER</span><span class="tw-cursor">|</span></span>
-                <div style="margin-top: 30px; display: flex; gap: 20px; justify-content: center;">
+                <p class="hero-stack">Python · Django · FastAPI · PostgreSQL · Docker · Linux</p>
+                <div class="hero-actions">
                     <a href="cv.html" class="btn" data-i18n="btn_view_cv">VIEW CV</a>
                     <a href="resume.html" class="btn btn-ghost" data-i18n="btn_view_resume">VIEW RESUME</a>
                 </div>
+                <a href="#projects" class="hero-cases-link"><span data-i18n="hero_cases">Explore 9 projects &amp; 11 case studies</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
             </div>
         </section>
 
@@ -156,28 +159,46 @@
                     <div class="skill-card">
                         <i class="ri-code-box-line" aria-hidden="true"></i>
                         <h3>Python</h3>
-                        <div id="py-skill"
-                            style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">
-                            Django</div>
+                        <ul class="skill-tags" id="py-skill" aria-label="Python stack">
+                            <li>Django</li>
+                            <li>FastAPI</li>
+                        </ul>
                     </div>
                     <div class="skill-card">
                         <i class="ri-database-2-line" aria-hidden="true"></i>
                         <h3 data-i18n="skill_database">Database</h3>
-                        <div id="sql-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">PostgreSQL</div>
+                        <ul class="skill-tags" id="sql-skill" aria-label="Databases">
+                            <li>PostgreSQL</li>
+                            <li>SQLite</li>
+                            <li>MySQL</li>
+                        </ul>
                     </div>
                     <div class="skill-card">
                         <i class="ri-javascript-line" aria-hidden="true"></i>
                         <h3 data-i18n="skill_webdev">Web Dev</h3>
-                        <div id="web-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">HTML</div>
+                        <ul class="skill-tags" id="web-skill" aria-label="Web technologies">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>TypeScript</li>
+                        </ul>
                     </div>
                     <div class="skill-card">
                         <i class="ri-tools-fill" aria-hidden="true"></i>
-                        <h3 data-i18n="skill_tools">Tools & Services</h3>
-                        <div id="tools-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">Docker</div>
+                        <h3 data-i18n="skill_tools">Tools &amp; Services</h3>
+                        <ul class="skill-tags" id="tools-skill" aria-label="Tools and services">
+                            <li>Docker</li>
+                            <li>Redis</li>
+                            <li>Celery</li>
+                        </ul>
                     </div>
-                    <div class="skill-card"><i class="ri-git-merge-line" aria-hidden="true"></i>
-                        <h3 data-i18n="skill_git">Git & GitHub</h3>
-                        <div id="git-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">Version Control</div>
+                    <div class="skill-card">
+                        <i class="ri-git-merge-line" aria-hidden="true"></i>
+                        <h3 data-i18n="skill_git">Git &amp; GitHub</h3>
+                        <ul class="skill-tags" id="git-skill" aria-label="Version control and CI/CD">
+                            <li>Version Control</li>
+                            <li>CI/CD</li>
+                            <li>GitHub Actions</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -185,9 +206,13 @@
 
         <!-- Portfolio Section -->
         <section class="section portfolio" id="projects">
-            <div class="portfolio-info" style="margin-bottom: 50px;">
+            <div class="portfolio-info">
                 <h2 data-i18n="projects_h">FEATURED PROJECTS</h2>
                 <p data-i18n="projects_sub">SOME OF MY RECENT BACKEND WORK</p>
+                <div class="view-toggle" role="group" aria-label="Projects view">
+                    <button type="button" class="view-btn active" data-view="deck" aria-pressed="true" data-i18n="view_deck">Deck</button>
+                    <button type="button" class="view-btn" data-view="grid" aria-pressed="false" data-i18n="view_grid">Grid</button>
+                </div>
             </div>
             <!-- Cards are rendered from the PROJECTS array in assets/js/showcase.js -->
             <!-- fallback:projects -->
@@ -400,7 +425,7 @@
                             <h3 data-i18n="lbl_api">Profile API</h3>
                             <div class="api-cmd-row">
                                 <code class="api-cmd">curl https://shamsiyev.uz/api/profile</code>
-                                <button type="button" class="api-copy-btn" data-copy="curl https://shamsiyev.uz/api/profile" data-i18n-label="copy_api" aria-label="Copy curl command"><i class="ri-file-copy-line" aria-hidden="true"></i></button>
+                                <button type="button" class="api-copy-btn" data-copy="curl https://shamsiyev.uz/api/profile" data-i18n-label="copy_api" aria-label="Copy curl command"><svg class="inline-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                                 <a href="/api/profile" target="_blank" rel="noopener" class="api-json-link">JSON</a>
                             </div>
                             <span class="api-copy-status" role="status" aria-live="polite"></span>
@@ -468,9 +493,9 @@
     </main>
 
     <script src="assets/js/track.js?v=3" defer></script>
-    <script src="assets/js/i18n.min.js?v=14" defer></script>
-    <script src="assets/js/showcase.min.js?v=21" defer></script>
-    <script src="assets/js/script.min.js?v=26" defer></script>
+    <script src="assets/js/i18n.min.js?v=15" defer></script>
+    <script src="assets/js/showcase.min.js?v=22" defer></script>
+    <script src="assets/js/script.min.js?v=27" defer></script>
     <script src="assets/js/cursor.min.js?v=3" defer></script>
     <script src="assets/js/commands.min.js?v=3" defer></script>
 

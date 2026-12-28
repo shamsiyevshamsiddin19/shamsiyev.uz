@@ -102,7 +102,9 @@
 .date, .project-links { color: var(--accent); font-size: 14px; }
 .place, .project-meta { font-size: 14px; }
 .project-meta { margin: 6px 0 10px; }
-.project-links { display: flex; gap: 16px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.project-links a { display: inline-flex; align-items: center; gap: 5px; }
+.project-links a .inline-ico { color: var(--accent); flex-shrink: 0; }
 .project-links a:hover { text-decoration: underline; }
 .doc-list { padding-left: 1.1em; }
 .doc-list li::marker { color: var(--accent); }
