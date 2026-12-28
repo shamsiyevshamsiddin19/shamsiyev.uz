@@ -70,62 +70,71 @@ function enableSectionWheel() {
     }, { passive: false });
 }
 
-// Show only whole cards. Grid columns and paging share the same breakpoint.
+// Keep one accessible set of links between two visual copies. Native
+// horizontal scrolling remains available while automatic motion is paused.
 function setupDevelopers() {
     const row = document.getElementById('developers');
     if (!row || !row.children.length) return;
     const cards = [...row.children];
-    const wrapper = row.closest('.carousel-wrapper');
-    const controls = wrapper.querySelector('.developer-controls');
-    const [prev, next] = controls.querySelectorAll('button');
-    const count = controls.querySelector('.developer-page');
-    let page = 0, size = 0, pages = 0;
-    let timer, start, running = false, hovering = false;
-
-    function show(index) {
-        page = (index + pages) % pages;
-        cards.forEach((card, i) => { card.hidden = Math.floor(i / size) !== page; });
-        count.textContent = (page + 1) + ' / ' + pages;
+    function copies() {
+        return cards.map(card => {
+            const copy = card.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            copy.tabIndex = -1;
+            return copy;
+        });
     }
+    row.prepend(...copies());
+    row.append(...copies());
+    row.classList.add('is-looping');
 
+    let span = 0, position = 0, frame = 0, last = 0;
+    let running = false, hovering = false, touching = false;
     function resize() {
-        const columns = parseInt(getComputedStyle(row).getPropertyValue('--per-page'), 10) || cards.length;
-        if (columns === size) return;
-        const focus = cards.indexOf(document.activeElement);
-        const first = focus < 0 ? page * size : focus;
-        size = columns;
-        pages = Math.ceil(cards.length / size);
-        controls.hidden = pages < 2;
-        show(Math.floor(first / size));
+        const progress = span ? row.scrollLeft / span : 1;
+        span = cards[0].offsetLeft - row.firstElementChild.offsetLeft;
+        position = progress * span;
+        row.scrollLeft = position;
     }
     resize();
-    new ResizeObserver(resize).observe(wrapper);
+    new ResizeObserver(resize).observe(row);
 
-    function sync() {
-        clearInterval(timer);
-        if (running && !hovering && !start && !wrapper.contains(document.activeElement)) {
-            timer = setInterval(() => show(page + 1), 6000);
+    // Only move between identical copies, never back to the start of a page.
+    function wrap() {
+        const x = row.scrollLeft;
+        if (!span || row.contains(document.activeElement)) return;
+        if (x < span || x >= 2 * span) {
+            const shift = x < span ? span : -span;
+            position += shift;
+            row.scrollLeft = x + shift;
         }
     }
-    prev.addEventListener('click', () => show(page - 1));
-    next.addEventListener('click', () => show(page + 1));
-    wrapper.addEventListener('mouseenter', () => { hovering = true; sync(); });
-    wrapper.addEventListener('mouseleave', () => { hovering = false; sync(); });
-    wrapper.addEventListener('focusin', sync);
-    wrapper.addEventListener('focusout', () => queueMicrotask(sync));
-    row.addEventListener('touchstart', event => {
-        start = event.touches.length === 1 ? event.touches[0] : null;
+    function tick(now) {
+        // Keep subpixel progress for high refresh rates and slow frames.
+        if (last) position += Math.min(now - last, 50) * 0.06;
+        last = now;
+        row.scrollLeft = position;
+        frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+        cancelAnimationFrame(frame);
+        if (!running || hovering || touching || row.contains(document.activeElement)) return;
+        last = 0;
+        position = row.scrollLeft;
+        frame = requestAnimationFrame(tick);
+    }
+    row.addEventListener('scroll', wrap, { passive: true });
+    row.addEventListener('pointerenter', e => {
+        hovering = e.pointerType === 'mouse';
         sync();
-    }, { passive: true });
-    row.addEventListener('touchcancel', () => { start = null; sync(); });
-    row.addEventListener('touchend', event => {
-        if (!start) return;
-        const dx = event.changedTouches[0].clientX - start.clientX;
-        const dy = event.changedTouches[0].clientY - start.clientY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(page + (dx < 0 ? 1 : -1));
-        start = null;
-        sync();
-    }, { passive: true });
+    });
+    row.addEventListener('pointerleave', () => { hovering = false; sync(); });
+    row.addEventListener('touchstart', () => { touching = true; sync(); }, { passive: true });
+    for (const event of ['touchend', 'touchcancel']) {
+        row.addEventListener(event, () => { touching = false; sync(); }, { passive: true });
+    }
+    row.addEventListener('focusin', sync);
+    row.addEventListener('focusout', () => queueMicrotask(sync));
 
     function loadPortraits() {
         row.querySelectorAll('img[data-avatar]').forEach(img => {
@@ -145,7 +154,7 @@ function setupDevelopers() {
         }, { rootMargin: '500px' });
         portraits.observe(row);
     } else loadPortraits();
-    watchMotion(wrapper, active => { running = active; sync(); });
+    watchMotion(row, active => { running = active; sync(); });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
