@@ -1515,67 +1515,57 @@ html { scroll-padding-top: 0; }
     to   { transform: translate(-14%, -10%) scale(0.9); }
 }
 
-/* --- Cursor spotlight: a soft light that follows the pointer (desktop only) --- */
-.cursor-glow {
-    position: fixed;
-    top: 0; left: 0;
-    width: 520px; height: 520px;
-    margin: -260px 0 0 -260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(130, 175, 255, 0.13), transparent 60%);
-    pointer-events: none;
-    z-index: 3;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    transform: translate3d(var(--cx, -9999px), var(--cy, -9999px), 0);
-    will-change: transform;
-    mix-blend-mode: screen;
-}
-body.cursor-active .cursor-glow { opacity: 1; }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .cursor-glow { display: none; }
-}
-
-/* --- Rolls-Royce-style cursor: a thin ring that trails the pointer with
-   easing, plus a crisp dot at the exact position. The ring grows and
-   brightens over interactive elements. Desktop + motion-safe only; the
-   native cursor is hidden only once JS confirms it's live (.cursor-ready),
-   so a JS failure safely falls back to the OS cursor. --- */
+/* Halqa va aniq bosish nuqtasi. Qora kontur oq va aksent fonlarda ham ko‘rinadi. */
 .cursor-ring {
     position: fixed;
     top: 0; left: 0;
     width: 18px; height: 18px;
     margin: -9px 0 0 -9px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.55);
     pointer-events: none;
-    z-index: 9998;
-    opacity: 0;
-    transform: translate3d(-100px, -100px, 0);
-    will-change: transform;
-    transition: opacity 0.35s ease, border-color 0.2s ease, background 0.18s ease;
+    z-index: 10000;
+    visibility: hidden;
+    color: var(--accent);
+    contain: layout style;
 }
-body.cursor-active .cursor-ring { opacity: 1; }
-/* Press feedback — the ring fills with the accent gradient (size never changes) */
-body.cursor-down .cursor-ring {
-    background: var(--grad);
-    border-color: rgba(255, 255, 255, 0.85);
+.cursor-ring::before,
+.cursor-ring::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    outline: 1px solid rgba(0, 0, 0, .78);
 }
-/* Hide the native cursor only when the custom one is live */
-@media (hover: hover) and (pointer: fine) {
+.cursor-ring::before {
+    inset: 0;
+    border: 1px solid currentColor;
+    translate: var(--offset, 0px 0px);
+    transition: inset 210ms cubic-bezier(.2, .85, .25, 1.25), background-color 150ms ease;
+}
+.cursor-ring::after {
+    inset: 7px;
+    background: currentColor;
+}
+body:has(.btn:not(.btn-ghost):hover, .site-lang-btn.active:hover, .skip-link:hover) .cursor-ring::after {
+    background: #000;
+    outline-color: currentColor;
+}
+.cursor-ring.over-action::before {
+    inset: -5px;
+    background-color: rgb(255 119 51 / 10%);
+}
+.cursor-ring.pressed::before {
+    inset: 2px;
+    background-color: rgb(255 119 51 / 32%);
+    transition-duration: 65ms;
+}
+
+/* Faqat sichqoncha faol bo‘lganda tizim ko‘rsatkichini almashtiramiz. */
+@media screen and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     body.cursor-ready,
-    body.cursor-ready a,
-    body.cursor-ready button,
-    body.cursor-ready .btn,
-    body.cursor-ready .pcard,
-    body.cursor-ready .skill-card,
-    body.cursor-ready .site-lang-btn { cursor: none; }
-    body.cursor-ready input,
-    body.cursor-ready textarea,
-    body.cursor-ready [contenteditable] { cursor: text; }
-}
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .cursor-ring { display: none; }
+    body.cursor-ready :is(a, button, summary, [role="button"], .pcard, .skill-card) {
+        cursor: none;
+    }
+    body.cursor-ready .cursor-ring { visibility: visible; }
+    body:has(dialog[open]) .cursor-ring { visibility: hidden; }
 }
 
 /* --- Preloader: brief branded intro, self-hides even without JS --- */
@@ -2371,7 +2361,7 @@ body.drawer-open {
 .print-name { display: none; }
 @media print {
     @page { size: A4; margin: 15mm 17mm; }
-    .cursor-ring, .cursor-glow, .doc-container i { display: none !important; }
+    .cursor-ring, .doc-container i { display: none !important; }
     .print-name { display: block; font-size: 18pt; }
     .doc-container .doc-text {
         font-size: 10.5pt !important;
