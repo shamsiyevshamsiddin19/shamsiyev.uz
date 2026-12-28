@@ -255,8 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (skills) {
         const rotators = [
             { id: 'sql-skill', items: ['PostgreSQL', 'SQLite', 'MySQL'] },
-            { id: 'py-skill', items: ['Django', 'FastAPI', 'Flask'] },
-            { id: 'web-skill', items: ['Node.js', 'HTML', 'CSS', 'TypeScript'] },
+            { id: 'py-skill', items: ['Django', 'FastAPI'] },
+            { id: 'web-skill', items: ['HTML', 'CSS', 'TypeScript'] },
             { id: 'tools-skill', items: ['Docker', 'Redis', 'Celery'] },
             { id: 'git-skill', items: ['Version Control', 'CI/CD', 'GitHub Actions'] },
         ];
