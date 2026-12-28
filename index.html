@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="section-scroll">
 
 <head>
     <meta charset="UTF-8">
@@ -49,9 +49,9 @@
     <link rel="stylesheet" href="assets/css/icons.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='50' font-weight='bold' fill='%23ff7733'>SH</text></svg>">
 
-    <link rel="stylesheet" href="assets/css/main.min.css?v=29">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=30">
     <link rel="stylesheet" href="assets/css/colors.css?v=2">
-    <noscript><link rel="stylesheet" href="assets/css/no-js.css"></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/no-js.css?v=2"></noscript>
 </head>
 
 <body>
@@ -105,26 +105,35 @@
         </section>
 
         <!-- About Section -->
-        <section class="section about" id="about">
+        <section class="section about" id="about" aria-labelledby="aboutTitle">
             <div class="about-grid">
-                <div class="about-image">
-                    <img src="assets/images/thumbs/men.webp" fetchpriority="high" alt="Shamsiddin Shamsiyev" width="640" height="640">
+                <div class="portrait">
+                    <div class="about-image">
+                        <img src="assets/images/thumbs/men.webp" fetchpriority="high" alt="Shamsiddin Shamsiyev" width="640" height="640">
+                    </div>
+                    <svg class="developer-seal" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="59" fill="currentColor"/>
+                        <defs><path id="sealText" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+                        <text fill="#000"><textPath href="#sealText" textLength="269">BACKEND DEVELOPER • PYTHON • </textPath></text>
+                        <path d="M46 47 32 60l14 13m28-26 14 13-14 13m-8-33L54 80" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
                 </div>
                 <div class="about-text">
-                    <h2 data-i18n="about_h">ABOUT ME</h2>
-                    <p data-i18n="about_p1">Hi, I'm Shamsiddin — a backend developer from Tashkent. I got into programming in August 2024
-                        and have been hooked ever since, learning the craft under the mentorship of Nurulloh
-                        Muhammadov. Most of what I build lives on the server side: Telegram bots, APIs, and the
-                        databases and Linux servers behind them.</p>
-                    <p data-i18n="about_p2">I like shipping things people actually use — like Subtitr Bot, my AI subtitle bot — and I lean
-                        on my background in higher mathematics to reason through algorithms. I read English and Russian
-                        documentation comfortably, so I rarely stay stuck for long.</p>
+                    <div class="about-kicker" data-i18n="about_h">ABOUT ME</div>
+                    <h2 id="aboutTitle">Shamsiddin<br>Shamsiyev<span>.</span></h2>
+                    <div class="about-meta">
+                        <span data-i18n="about_role">Python Backend Developer</span>
+                        <span><i class="ri-map-pin-line" aria-hidden="true"></i><span data-i18n="about_city">Tashkent</span></span>
+                    </div>
+                    <p data-i18n="about_p1">I started coding in August 2024 with my mentor, Nurulloh Muhammadov. I build Telegram bots and APIs in Python and run them on Linux servers.</p>
+                    <p data-i18n="about_p2">One of my projects, Subtitr Bot, puts subtitles in two languages on a video so you can compare them as you watch.</p>
+                    <a class="about-link" href="#projects"><span data-i18n="about_work">Explore my projects</span><i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                     <div class="stats">
                         <div class="stat">
-                            <h3>2</h3><span data-i18n="stat_years">Years Coding</span>
+                            <h3>2</h3><span data-i18n="stat_years">Years coding</span>
                         </div>
                         <div class="stat">
-                            <h3>5+</h3><span data-i18n="stat_projects">Projects</span>
+                            <h3>9</h3><span data-i18n="stat_projects">Projects</span>
                         </div>
                         <div class="stat">
                             <h3>3</h3><span data-i18n="stat_langs">Languages</span>
@@ -449,9 +458,9 @@
     </main>
 
     <script src="assets/js/track.js?v=3" defer></script>
-    <script src="assets/js/i18n.min.js?v=6"></script>
+    <script src="assets/js/i18n.min.js?v=7"></script>
     <script src="assets/js/showcase.min.js?v=18"></script>
-    <script src="assets/js/script.min.js?v=20"></script>
+    <script src="assets/js/script.min.js?v=21"></script>
     <script src="assets/js/cursor.min.js?v=2" defer></script>
 
     <!-- Cloudflare Web Analytics (privacy-friendly, no cookies).

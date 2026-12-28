@@ -16,7 +16,62 @@ function watchMotion(element, change) {
     update();
 }
 
+// Wheel notches can be too short for native snapping. Group the momentum
+// events from a trackpad swipe so they cannot advance multiple sections.
+function enableSectionWheel() {
+    const panels = [...document.querySelectorAll('#main > :is(.section, .footer)')];
+    if (!panels.length) return;
+
+    let lastTime = -Infinity;
+    let direction = 0;
+    let distance = 0;
+    let moved = false;
+    window.addEventListener('wheel', event => {
+        if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+            event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+            document.body.classList.contains('drawer-open') || document.querySelector('dialog[open]') ||
+            !(event.target instanceof Element) || event.target.closest('select, [contenteditable="true"]')) return;
+        const field = event.target.closest('textarea');
+        if (field && field.scrollHeight > field.clientHeight) return;
+
+        event.preventDefault();
+        const sign = Math.sign(event.deltaY);
+        if (event.timeStamp - lastTime > 180 || direction !== sign) {
+            moved = false;
+            distance = 0;
+        }
+        lastTime = event.timeStamp;
+        direction = sign;
+        if (moved) return;
+        distance += Math.abs(event.deltaY) * (event.deltaMode === 0 ? 1 : 16);
+        if (distance < 6) return;
+        moved = true;
+
+        // Show the remainder of a tall panel before moving past it. Overlap
+        // successive pages so the fixed header never hides unread content.
+        const height = document.documentElement.clientHeight;
+        const step = Math.max(1, height / 2, height - document.querySelector('.header').offsetHeight - 32);
+        const y = window.scrollY;
+        const limit = document.documentElement.scrollHeight - height;
+        const stops = [];
+        for (const panel of panels) {
+            const rect = panel.getBoundingClientRect();
+            const top = Math.min(limit, y + rect.top);
+            const end = y + rect.bottom - height;
+            stops.push(top);
+            if (end - top > parseFloat(getComputedStyle(panel).paddingBottom)) {
+                for (let pos = top + step; pos < end - 1; pos += step) stops.push(pos);
+                stops.push(end);
+            }
+        }
+        const next = sign > 0 ? stops.find(pos => pos > y + 1) : stops.reverse().find(pos => pos < y - 1);
+        // The root CSS handles smooth scrolling and prefers-reduced-motion.
+        if (next !== undefined) window.scrollTo({ top: next, behavior: 'auto' });
+    }, { passive: false });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    enableSectionWheel();
     const sections = document.querySelectorAll('main > section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
     const indicator = document.querySelector('.scroll-indicator');
@@ -289,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!('IntersectionObserver' in window)) return;
 
     const selectors = [
-        '.about-image', '.about-text',
+        '.portrait', '.about-text',
         '.skills-container > h2', '.skill-card',
         '.portfolio-info', '.project-card',
         '.network-grid > .network-card', '.carousel-wrapper',
