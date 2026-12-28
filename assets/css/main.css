@@ -161,9 +161,10 @@ body {
     background-color: #444;
 }
 
-/* Sections */
+/* Each section fills the visible viewport and can grow for longer content. */
 .section {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1377,8 +1378,7 @@ html { scroll-padding-top: 0; }
 }
 
 /* --- Hero: staggered entrance + soft glow --- */
-.hero { position: relative; overflow: hidden; min-height: min(76svh, 800px); padding-block: 118px 54px; }
-.about { min-height: auto; }
+.hero { position: relative; overflow: hidden; padding-block: 118px 54px; }
 .hero-content { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1708,9 +1708,6 @@ body.cursor-down .cursor-ring {
 }
 
 @media (max-width: 800px) {
-    /* Sections fit content on smaller screens. */
-    .section { padding: 110px 24px 70px; min-height: auto; }
-
     /* Hero title fits the screen (long name -> conservative size) */
     .main-title { font-size: 9.5vw; letter-spacing: -1px; }
     .hero-content > div { flex-wrap: wrap; gap: 15px !important; }
@@ -2338,7 +2335,7 @@ body.drawer-open {
 .doc-container { overflow-wrap: anywhere; }
 @media (max-width: 800px) {
     .section { padding: 84px 24px 54px; }
-    .hero { min-height: min(69svh, 660px); padding: 100px 16px 40px; }
+    .hero { padding: 100px 16px 40px; }
     .bottom-text { letter-spacing: 4px; }
     .pdeck-stage { padding: 18px 0 12px; margin-bottom: 12px; }
     .pcard { min-height: 420px; }
@@ -2348,6 +2345,9 @@ body.drawer-open {
     .doc-toolbar .lang-switcher { gap: 4px; }
     .doc-toolbar .print-btn { padding: 8px 12px; }
     .input-group input, .input-group textarea { font-size: 16px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+    .hero { padding-block: 88px 20px; }
 }
 @media (max-width: 400px) {
     .section:not(.hero) { padding-inline: 16px; }
