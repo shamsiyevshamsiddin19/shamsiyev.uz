@@ -30,7 +30,7 @@ function enableSectionWheel() {
         if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
             event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
             document.body.classList.contains('drawer-open') || document.querySelector('dialog[open]') ||
-            event.target.closest('select, [contenteditable="true"]')) return;
+            !(event.target instanceof Element) || event.target.closest('select, [contenteditable="true"]')) return;
         const field = event.target.closest('textarea');
         if (field && field.scrollHeight > field.clientHeight) return;
 
@@ -50,7 +50,7 @@ function enableSectionWheel() {
         // Show the remainder of a tall panel before moving past it. Overlap
         // successive pages so the fixed header never hides unread content.
         const height = document.documentElement.clientHeight;
-        const step = Math.max(height / 2, height - document.querySelector('.header').offsetHeight - 32);
+        const step = Math.max(1, height / 2, height - document.querySelector('.header').offsetHeight - 32);
         const y = window.scrollY;
         const limit = document.documentElement.scrollHeight - height;
         const stops = [];
@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!('IntersectionObserver' in window)) return;
 
     const selectors = [
-        '.about-image', '.about-text',
+        '.portrait', '.about-text',
         '.skills-container > h2', '.skill-card',
         '.portfolio-info', '.project-card',
         '.network-grid > .network-card', '.carousel-wrapper',
