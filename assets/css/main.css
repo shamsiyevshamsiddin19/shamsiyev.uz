@@ -161,6 +161,15 @@ body {
     background-color: #444;
 }
 
+/* Native touch and keyboard paging, scoped to the portfolio. */
+html.section-scroll { scroll-snap-type: y mandatory; }
+.section-scroll #main > :is(.section, .footer) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+.section-scroll #main > .footer { scroll-snap-align: end; }
+.section-scroll textarea { overscroll-behavior-y: contain; }
+
 /* Each section fills the visible viewport and can grow for longer content. */
 .section {
     min-height: 100vh;

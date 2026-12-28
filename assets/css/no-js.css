@@ -5,7 +5,7 @@
 .static-list p { color: var(--text-2); margin-top: 6px; line-height: 1.5; }
 .friends-carousel { display: flex; gap: 24px; }
 @media (max-width: 960px) {
-    .header { position: static; display: block; }
+    .header { position: static; display: block; scroll-snap-align: start; }
     .header .nav {
         position: static; transform: none; display: flex; flex-flow: row wrap;
         visibility: visible; opacity: 1; pointer-events: auto; height: auto;
