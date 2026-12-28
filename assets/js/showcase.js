@@ -19,7 +19,7 @@
  *            in every language, same as you'd list a real credential on a CV)
  *   issuer – plain string (org/brand name, same in every language) OR
  *            {en,ru,uz} for a descriptive (non-brand) issuer
- *   date   – e.g. "Feb 2026"
+ *   date   – ISO year and month, e.g. "2026-02"
  *   desc   – {en,ru,uz} one-line summary
  *   link   – (optional) URL to the credential
  *   image  – (optional) path to the certificate image
@@ -97,14 +97,14 @@ const PROJECTS = [
         accent: "#f472b6",
     },
     {
-        title: "wstore",
+        title: "WStore",
         desc: {
-            en: "Digital-products marketplace (wstore.uz) for selling code projects, bots and websites. Built with Next.js 15, Prisma and PostgreSQL, with Google auth, Payme/Click payments and admin & seller dashboards.",
-            ru: "Маркетплейс цифровых товаров (wstore.uz) для продажи кодовых проектов, ботов и сайтов. Построен на Next.js 15, Prisma и PostgreSQL: вход через Google, оплата Payme/Click, панели администратора и продавца.",
-            uz: "Kod loyihalari, botlar va saytlarni sotish uchun raqamli mahsulotlar marketpleysi (wstore.uz). Next.js 15, Prisma va PostgreSQL asosida: Google orqali kirish, Payme/Click to'lovlari, admin va sotuvchi panellari.",
+            en: "A marketplace for code, bots and websites built with Python, Django and PostgreSQL. Click payments are checked for duplicates, and only buyers can download paid files.",
+            ru: "Маркетплейс кода, ботов и сайтов на Python, Django и PostgreSQL. Проверка повторных платежей Click и доступ к оплаченным файлам только для покупателей.",
+            uz: "Python, Django va PostgreSQL asosidagi kod, bot va saytlar do‘koni. Click to‘lovlari takrorlanishi tekshiriladi. Pullik faylni faqat xaridor yuklab oladi.",
         },
-        tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/15-wstore-digital-marketplace",
+        tags: ["Python", "Django", "PostgreSQL", "Click"],
+        link: "https://github.com/shamsiyevshamsiddin19/wstore.uz",
         image: "assets/images/projects/wstore.jpg?v=2",
         icon: "web",
         accent: "#10b981",
@@ -154,7 +154,7 @@ const CERTIFICATES = [
     {
         title: "Five Million AI Leaders",
         issuer: { en: "Gov. of Uzbekistan & UAE", ru: "Правительства Узбекистана и ОАЭ", uz: "O'zbekiston va BAA hukumati" },
-        date: "Feb 2026",
+        date: "2026-02",
         desc: {
             en: "Government initiative (Uzbekistan & UAE) training AI leaders in prompt engineering for AI systems.",
             ru: "Государственная инициатива (Узбекистан и ОАЭ) по подготовке лидеров в области ИИ и prompt-инжиниринга для ИИ-систем.",
@@ -167,7 +167,7 @@ const CERTIFICATES = [
     {
         title: "Data Analysis with Python",
         issuer: "IBM",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "Data analysis with Python — Pandas, NumPy, data cleaning and visualization.",
             ru: "Анализ данных на Python — Pandas, NumPy, очистка и визуализация данных.",
@@ -180,7 +180,7 @@ const CERTIFICATES = [
     {
         title: "Introduction to Large Language Models",
         issuer: "Google Cloud",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "How large language models work, their use cases and prompt design.",
             ru: "Как работают большие языковые модели, их применение и разработка промптов.",
@@ -193,7 +193,7 @@ const CERTIFICATES = [
     {
         title: "Introduction to Generative AI",
         issuer: "Google Cloud",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "Foundations of generative AI — models, applications and Google Cloud tooling.",
             ru: "Основы генеративного ИИ — модели, применение и инструменты Google Cloud.",
@@ -206,7 +206,7 @@ const CERTIFICATES = [
     {
         title: "Responsible AI: Applying AI Principles",
         issuer: "Google Cloud",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "Applying Google's AI principles to build responsible AI systems.",
             ru: "Применение принципов ИИ от Google для создания ответственных ИИ-систем.",
@@ -219,7 +219,7 @@ const CERTIFICATES = [
     {
         title: "Introduction to Responsible AI",
         issuer: "Google Cloud",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "Foundations of fair, transparent and responsible AI.",
             ru: "Основы справедливого, прозрачного и ответственного ИИ.",
@@ -232,7 +232,7 @@ const CERTIFICATES = [
     {
         title: "The Science of Well-Being",
         issuer: "Yale University",
-        date: "Feb 2026",
+        date: "2026-02",
         desc: {
             en: "Science-based habits for well-being, focus and productivity.",
             ru: "Научно обоснованные привычки для благополучия, концентрации и продуктивности.",
@@ -245,7 +245,7 @@ const CERTIFICATES = [
     {
         title: "Work Smarter, Not Harder: Time Management",
         issuer: "UC Irvine",
-        date: "Feb 2026",
+        date: "2026-02",
         desc: {
             en: "Time-management and productivity techniques for focused work.",
             ru: "Техники тайм-менеджмента и продуктивности для сфокусированной работы.",
@@ -258,7 +258,7 @@ const CERTIFICATES = [
     {
         title: "Getting Started with Microsoft Excel",
         issuer: "Coursera Project",
-        date: "Feb 2026",
+        date: "2026-02",
         desc: {
             en: "Spreadsheet fundamentals — formulas, formatting and data basics.",
             ru: "Основы электронных таблиц — формулы, форматирование и работа с данными.",
@@ -271,7 +271,7 @@ const CERTIFICATES = [
     {
         title: "Build Your Business Brand Using Canva",
         issuer: "Coursera Project",
-        date: "Feb 2026",
+        date: "2026-02",
         desc: {
             en: "Building a business brand and visual identity with Canva.",
             ru: "Создание бренда бизнеса и визуального стиля с помощью Canva.",
@@ -284,7 +284,7 @@ const CERTIFICATES = [
     {
         title: "IQ Test Certificate (Score 118)",
         issuer: "myIQ",
-        date: "May 2025",
+        date: "2025-05",
         desc: {
             en: "Standardized cognitive assessment — measured IQ score of 118.",
             ru: "Стандартизированная когнитивная оценка — измеренный IQ составил 118.",
@@ -361,12 +361,16 @@ function coverSVG(title, p, i) {
     </svg>`;
 }
 
+function thumbnail(url) {
+    return "assets/images/thumbs/" + url.split("/").pop().split(".")[0] + ".webp";
+}
+
 function stackCard(p, i, total, lang) {
     const t = UI[lang];
     const title = pick(p.title, lang);
     const desc = pick(p.desc, lang);
     const cover = p.image
-        ? `<img src="${esc(p.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
+        ? `<img src="${esc(thumbnail(p.image))}" alt="${esc(title)}" loading="lazy" decoding="async">`
         : coverSVG(title, p, i);
     const tags = (p.tags || []).map((tg) => `<span class="tag">${esc(tg)}</span>`).join("");
     const num = String(i + 1).padStart(2, "0");
@@ -523,10 +527,10 @@ function initFanDeck(deckId, stageId, dotsId, label) {
     render();
 }
 
-const viewer = document.getElementById("certificatePreview");
+const viewer = typeof document !== "undefined" && document.getElementById("certificatePreview");
 function openCertificate(source) {
     const image = viewer.querySelector("img");
-    image.src = source.src;
+    image.src = source.dataset.full || source.src;
     image.alt = source.alt;
     viewer.querySelector("h2").textContent = source.alt;
     viewer.showModal();
@@ -546,6 +550,19 @@ if (viewer) {
     viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
     viewer.addEventListener("close", () => setZoom(false));
+}
+
+function certificateDate(date, lang) {
+    if (!date) return "";
+    // Some browsers ship partial Uzbek locale data and print “M02”.
+    if (lang === "uz") {
+        const months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun",
+            "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+        const [year, month] = date.split("-");
+        return year + "-yil, " + months[Number(month) - 1];
+    }
+    const format = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" });
+    return format.format(new Date(date + "-01T00:00:00Z"));
 }
 
 function certFanCard(c, i, total, lang) {
@@ -569,7 +586,7 @@ function certFanCard(c, i, total, lang) {
     const issuer = pick(c.issuer, lang);
     const desc = pick(c.desc, lang);
     const cover = c.image
-        ? `<img src="${esc(c.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
+        ? `<img src="${esc(thumbnail(c.image))}" data-full="${esc(c.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
         : coverSVG(title, { icon: c.icon || "star", accent, category: issuer }, "c" + i);
     const preview = c.image
         ? `<button class="pcard-cover certificate-cover" type="button" aria-haspopup="dialog" aria-label="${esc(I18N[lang].enlarge_certificate)} — ${esc(title)}">${cover}<i class="ri-zoom-in-line" aria-hidden="true"></i></button>`
@@ -582,7 +599,7 @@ function certFanCard(c, i, total, lang) {
     return `<article class="pcard" style="--accent:${accent}">
         ${preview}
         <div class="pcard-body">
-            <div class="pcard-index">${esc(c.date || "")}${issuer ? " · " + esc(issuer) : ""}</div>
+            <div class="pcard-index">${esc(certificateDate(c.date, lang))}${issuer ? " · " + esc(issuer) : ""}</div>
             <h3>${esc(title)}</h3>
             <p>${esc(desc)}</p>
             ${cta}
@@ -610,4 +627,5 @@ function renderShowcase(lang) {
         initFanDeck("certDeck", "certGrid", "certDots", t.certificate_label);
     }
 }
-window.renderShowcase = renderShowcase;
+if (typeof window !== "undefined") window.renderShowcase = renderShowcase;
+if (typeof module !== "undefined") module.exports = { PROJECTS, CERTIFICATES, pick, esc, certificateDate };

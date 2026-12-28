@@ -1,10 +1,30 @@
 "use strict";
+
+// Timers and frame loops run only when their section is actually on screen.
+function watchMotion(element, change) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = !window.IntersectionObserver;
+    const update = () => change(visible && !document.hidden && !reduced.matches, reduced.matches);
+    if (window.IntersectionObserver) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            update();
+        }).observe(element);
+    }
+    document.addEventListener('visibilitychange', update);
+    reduced.addEventListener('change', update);
+    update();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('main > section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
+    const indicator = document.querySelector('.scroll-indicator');
     let navTicking = false;
     function updateActiveNav() {
         navTicking = false;
+        const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 12;
+        indicator?.classList.toggle('at-end', atBottom);
         const marker = Math.min(window.innerHeight * 0.4, 300);
         let current = '';
         for (const section of sections) {
@@ -33,13 +53,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const fields = form.elements;
         function validate() {
             const messages = I18N[document.documentElement.lang];
-            for (const key of ['name', 'phone', 'message']) {
+            for (const key of ['name', 'phone', 'email', 'message']) {
                 const input = fields.namedItem(key);
-                const invalid = !input.value.trim() || input.validity.patternMismatch;
+                const digits = input.value.replace(/\D/g, '');
+                const repeated = key === 'phone' && /^(\d)\1+$/.test(digits);
+                const invalid = !input.value.trim() || input.validity.patternMismatch ||
+                    input.validity.typeMismatch || repeated;
                 input.setCustomValidity(invalid ? messages['invalid_' + key] : '');
             }
         }
         form.addEventListener('input', validate);
+        form.addEventListener('change', validate);
         document.addEventListener('site-language', validate);
         let restore;
         function status(key) {
@@ -103,55 +127,63 @@ document.addEventListener('DOMContentLoaded', () => {
                 copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
             });
             friendsCarousel.appendChild(content);
-            setTimeout(() => {
-                const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                let groupWidth = group.offsetWidth;
-                new ResizeObserver(() => { groupWidth = group.offsetWidth; }).observe(group);
-                friendsCarousel.scrollLeft = groupWidth;
-                let isHovered = false;
-                let isTouching = false;
-                let autoScrollSpeed = 1;
-                let scrollAccumulator = friendsCarousel.scrollLeft;
-                friendsCarousel.addEventListener('mouseenter', () => isHovered = true);
-                friendsCarousel.addEventListener('mouseleave', () => isHovered = false);
-                friendsCarousel.addEventListener('touchstart', () => isTouching = true, { passive: true });
-                friendsCarousel.addEventListener('touchend', () => isTouching = false);
-                function animate() {
-                    if (!isHovered && !isTouching && !document.hidden && !friendsCarousel.contains(document.activeElement)) {
-                        scrollAccumulator += autoScrollSpeed;
-                        friendsCarousel.scrollLeft = scrollAccumulator;
-                    }
-                    else {
-                        scrollAccumulator = friendsCarousel.scrollLeft;
-                    }
-                    if (friendsCarousel.scrollLeft >= groupWidth * 2) {
-                        friendsCarousel.scrollLeft -= groupWidth;
-                        scrollAccumulator -= groupWidth;
-                    }
-                    else if (friendsCarousel.scrollLeft <= 0) {
-                        friendsCarousel.scrollLeft += groupWidth;
-                        scrollAccumulator += groupWidth;
-                    }
-                    if (!prefersReduced) requestAnimationFrame(animate);
-                }
-                if (!prefersReduced) requestAnimationFrame(animate);
-                friendsCarousel.addEventListener('scroll', () => {
-                    if (friendsCarousel.scrollLeft >= groupWidth * 2) {
-                        friendsCarousel.scrollLeft -= groupWidth;
-                        scrollAccumulator = friendsCarousel.scrollLeft;
-                    }
-                    else if (friendsCarousel.scrollLeft <= 0) {
-                        friendsCarousel.scrollLeft += groupWidth;
-                        scrollAccumulator = friendsCarousel.scrollLeft;
-                    }
+            // Only fetch external portraits when the carousel is near the viewport.
+            function loadPortraits() {
+                content.querySelectorAll('img[data-avatar]').forEach(img => {
+                    img.src = img.dataset.avatar;
+                    img.removeAttribute('data-avatar');
                 });
-            }, 200);
+            }
+            if (window.IntersectionObserver) {
+                const portraits = new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) return;
+                    portraits.disconnect();
+                    loadPortraits();
+                }, { rootMargin: '500px' });
+                portraits.observe(friendsCarousel);
+            } else loadPortraits();
+            let width = group.offsetWidth;
+            let frame = 0, last = 0, position = width;
+            let running = false, touching = false, hovering = false;
+            friendsCarousel.scrollLeft = width;
+            new ResizeObserver(() => { width = group.offsetWidth; }).observe(group);
+            function wrap() {
+                if (!width) return;
+                const x = friendsCarousel.scrollLeft;
+                if (x >= width * 2 || x <= 0) {
+                    const shift = x <= 0 ? width : -width;
+                    friendsCarousel.scrollLeft += shift;
+                    position += shift;
+                }
+            }
+            function tick(now) {
+                position += last ? Math.min(now - last, 50) * 0.06 : 0;
+                last = now;
+                friendsCarousel.scrollLeft = position;
+                wrap();
+                frame = requestAnimationFrame(tick);
+            }
+            function sync() {
+                cancelAnimationFrame(frame);
+                if (!running || hovering || touching || friendsCarousel.contains(document.activeElement)) return;
+                last = 0;
+                position = friendsCarousel.scrollLeft;
+                frame = requestAnimationFrame(tick);
+            }
+            friendsCarousel.addEventListener('scroll', wrap, { passive: true });
+            friendsCarousel.addEventListener('mouseenter', () => { hovering = true; sync(); });
+            friendsCarousel.addEventListener('mouseleave', () => { hovering = false; sync(); });
+            friendsCarousel.addEventListener('touchstart', () => { touching = true; sync(); }, { passive: true });
+            for (const event of ['touchend', 'touchcancel']) {
+                friendsCarousel.addEventListener(event, () => { touching = false; sync(); });
+            }
+            friendsCarousel.addEventListener('focusin', sync);
+            friendsCarousel.addEventListener('focusout', () => queueMicrotask(sync));
+            watchMotion(friendsCarousel, active => { running = active; sync(); });
         }
     }
-    // Skill Rotators — single config-driven loop instead of 6 duplicated blocks.
-    // Respects prefers-reduced-motion and pauses while the tab is hidden.
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) {
+    const skills = document.querySelector('.skills-grid');
+    if (skills) {
         const rotators = [
             { id: 'sql-skill', items: ['PostgreSQL', 'SQLite', 'MySQL'] },
             { id: 'py-skill', items: ['Django', 'FastAPI', 'Flask'] },
@@ -160,38 +192,41 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'cpp-skill', items: ['OOP', 'Data Structures', 'Algorithms'] },
             { id: 'git-skill', items: ['Version Control', 'CI/CD', 'GitHub Actions'] },
         ];
-        rotators.forEach(({ id, items }) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            let index = 0;
-            el.style.transition = 'opacity 0.5s ease-in-out';
-            setInterval(() => {
-                if (document.hidden) return; // don't animate in a background tab
-                el.style.opacity = '0';
-                setTimeout(() => {
-                    index = (index + 1) % items.length;
-                    el.textContent = items[index];
-                    el.style.opacity = '1';
+        let interval, fade, index = 0;
+        const entries = rotators.map(({id, items}) => ({ el: document.getElementById(id), items }));
+        watchMotion(skills, (active, reduced) => {
+            clearInterval(interval);
+            clearTimeout(fade);
+            for (const {el, items} of entries) {
+                el.style.opacity = '1';
+                el.textContent = reduced ? items.join(' · ') : items[index % items.length];
+            }
+            if (!active) return;
+            interval = setInterval(() => {
+                for (const {el} of entries) el.style.opacity = '0';
+                fade = setTimeout(() => {
+                    index++;
+                    for (const {el, items} of entries) {
+                        el.textContent = items[index % items.length];
+                        el.style.opacity = '1';
+                    }
                 }, 500);
             }, 4000);
         });
     }
-
-    // Side drawers (nav overlay + interests panel) are handled by the
-    // consolidated controller further down.
 });
 
 // === Typewriter effect ===
 (function () {
     const el = document.getElementById('typewriter');
     if (!el) return;
-    let words, timer;
+    let words, timer, active = false;
     function start() {
         clearTimeout(timer);
         words = I18N[document.documentElement.lang].roles;
         wi = ci = 0;
         deleting = false;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!active) {
             el.textContent = words[0];
             return;
         }
@@ -212,6 +247,10 @@ document.addEventListener('DOMContentLoaded', () => {
         timer = setTimeout(tick, deleting ? 50 : 95);
     }
     document.addEventListener('site-language', start);
+    watchMotion(el.closest('.hero'), running => {
+        active = running;
+        start();
+    });
 })();
 
 // === Stat counter animation ===
@@ -260,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const els = [];
     selectors.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) return;
         if (!el.classList.contains('reveal')) { el.classList.add('reveal'); els.push(el); }
     }));
 
@@ -363,30 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
-// === Cursor spotlight glow (desktop, motion-safe) ===
-(function () {
-    if (!window.matchMedia) return;
-    if (matchMedia('(hover: none), (pointer: coarse)').matches) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const glow = document.querySelector('.cursor-glow');
-    if (!glow) return;
-    let x = 0, y = 0, queued = false;
-    const apply = () => {
-        glow.style.setProperty('--cx', x + 'px');
-        glow.style.setProperty('--cy', y + 'px');
-        queued = false;
-    };
-    window.addEventListener('mousemove', (e) => {
-        x = e.clientX; y = e.clientY;
-        document.body.classList.add('cursor-active');
-        if (!queued) { queued = true; requestAnimationFrame(apply); }
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
-})();
-
-// The trailing ring cursor now lives in assets/js/cursor.js so every page
-// (home, CV, resume) can share it. It is loaded separately on each page.
-
 // === Premium pointer interactions: scroll progress, 3D tilt + spotlight, magnetic ===
 (function () {
     // Scroll progress bar (always on, cheap)
@@ -441,19 +457,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
-})();
-
-// === Preloader: hide as soon as the page is ready (JS removes it entirely) ===
-(function () {
-    const p = document.querySelector('.preloader');
-    if (!p) return;
-    let gone = false;
-    const hide = () => {
-        if (gone) return; gone = true;
-        p.classList.add('done');
-        setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 650);
-    };
-    if (document.readyState === 'complete') { setTimeout(hide, 300); }
-    else { window.addEventListener('load', () => setTimeout(hide, 300)); }
-    setTimeout(hide, 3500); // absolute safety — never let it linger
 })();

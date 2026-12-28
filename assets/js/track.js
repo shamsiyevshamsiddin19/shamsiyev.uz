@@ -1,31 +1,30 @@
-// Lightweight, cookie-free visit beacon. Sends one ping per page load to
-// /api/track (a Cloudflare Pages Function that forwards to the analytics
-// server). An anonymous visitor id is kept in localStorage to count uniques.
+"use strict";
+// A random daily browser key counts repeat views without retaining a permanent ID.
 (function () {
+    const pages = { "/": "home", "/index.html": "home", "/cv": "cv", "/cv.html": "cv",
+        "/resume": "resume", "/resume.html": "resume" };
+    const page = pages[location.pathname];
+    if (location.hostname !== "shamsiyev.uz" || !page) return;
+    let id = "anonymous";
     try {
-        var KEY = "sh_vid";
-        var vid = localStorage.getItem(KEY);
-        if (!vid) {
-            vid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-            localStorage.setItem(KEY, vid);
-        }
-        var payload = JSON.stringify({
-            v: vid,
-            p: location.pathname,
-            r: document.referrer.split("?")[0],
-            l: navigator.language || "",
-            s: (screen.width || 0) + "x" + (screen.height || 0),
-            tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || ""
-        });
-        if (navigator.sendBeacon) {
-            navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
+        localStorage.removeItem("sh_vid");
+        const day = new Date().toISOString().slice(0, 10);
+        const saved = localStorage.getItem("sh_daily") || "";
+        if (saved.startsWith(day + ".") && /^[0-9a-f]{24}$/.test(saved.slice(11))) {
+            id = saved.slice(11);
         } else {
-            fetch("/api/track", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: payload,
-                keepalive: true
-            });
+            const bytes = crypto.getRandomValues(new Uint8Array(12));
+            const key = Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
+            localStorage.setItem("sh_daily", day + "." + key);
+            id = key;
         }
-    } catch (e) { /* analytics must never break the page */ }
+    } catch { /* Storage disabled: count only the page view. */ }
+    function visit() {
+        fetch("/api/track", {
+            method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+            headers: { "X-Portfolio-Page": page, "X-Portfolio-Visitor": id }
+        }).catch(() => {});
+    }
+    if (document.prerendering) document.addEventListener("prerenderingchange", visit, { once: true });
+    else visit();
 })();

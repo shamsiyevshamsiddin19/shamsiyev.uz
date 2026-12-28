@@ -1,0 +1,16 @@
+.pdeck, .nav-toggle, .site-lang, .tw-cursor, .scroll-indicator, #contactForm fieldset { display: none; }
+.static-list { list-style: none; width: min(100%, 720px); text-align: left; }
+.static-list li { padding: 18px 0; border-top: 1px solid var(--border); }
+.static-list a, #contactForm a { color: var(--tone); overflow-wrap: anywhere; }
+.static-list p { color: var(--text-2); margin-top: 6px; line-height: 1.5; }
+.friends-carousel { display: flex; gap: 24px; }
+@media (max-width: 960px) {
+    .header { position: static; display: block; }
+    .header .nav {
+        position: static; transform: none; display: flex; flex-flow: row wrap;
+        visibility: visible; opacity: 1; pointer-events: auto; height: auto;
+        width: 100%; margin-top: 12px; gap: 16px; padding: 0;
+    }
+    .header .nav a { font-size: 12px; }
+}
+.friends-carousel .network-avatar { display: none; }
