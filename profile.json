@@ -6,5 +6,10 @@
   "website": "https://shamsiyev.uz/",
   "cv": "https://shamsiyev.uz/cv.html",
   "resume": "https://shamsiyev.uz/resume.html",
+  "caseStudies": [
+    "https://shamsiyev.uz/projects/wstore.html",
+    "https://shamsiyev.uz/projects/whost.html",
+    "https://shamsiyev.uz/projects/radioglobe.html"
+  ],
   "skills": ["Python", "Django", "FastAPI", "PostgreSQL", "Docker"]
 }

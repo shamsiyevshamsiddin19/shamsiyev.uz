@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WStore Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for WStore: idempotent Click payment webhooks, protected digital downloads, SHA-256 API tokens and 40 automated tests.">
+    <meta property="og:title" content="WStore Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for WStore: Django, PostgreSQL, Click webhooks and protected digital downloads.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/wstore.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WStore Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Idempotent Click payment webhooks, protected digital downloads and SHA-256 API tokens in Django.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/wstore.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "WStore — Digital Marketplace Backend Case Study",
+      "description": "Idempotent Click payment webhooks, protected digital downloads, SHA-256 API tokens and seller data isolation in Django and PostgreSQL.",
+      "url": "https://shamsiyev.uz/projects/wstore.html",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Person",
+        "name": "Shamsiddin Shamsiyev",
+        "url": "https://shamsiyev.uz/"
+      }
+    }
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=36">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 01 / 03</span><span class="lang-ru" style="display:none">КЕЙС 01 / 03</span><span class="lang-uz" style="display:none">TAHLIL 01 / 03</span></span>
+                <h1><span class="lang-en" lang="en">WStore — Digital Marketplace</span><span class="lang-ru" lang="ru" style="display:none">WStore — Маркетплейс цифровых товаров</span><span class="lang-uz" lang="uz" style="display:none">WStore — Raqamli marketpleys</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">A marketplace for ready code, bots and websites where every payment webhook, seller balance update and digital file download has to stay safe under duplicate requests.</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Маркетплейс готового кода, ботов и сайтов, где каждый платёжный вебхук, обновление баланса продавца и загрузка файла должны оставаться корректными при повторных запросах.</span>
+                    <span class="lang-uz" lang="uz" style="display:none">Tayyor kod, bot va saytlar marketpleysi. Har bir to‘lov webhooki, sotuvchi balansi va fayl yuklab olish takroriy so‘rovlarda ham xavfsiz qolishi kerak.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · Django · PostgreSQL · Click · Oracle Cloud VPS</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Verification</span><span class="lang-ru" style="display:none">Проверка</span><span class="lang-uz" style="display:none">Tekshiruv</span></dt>
+                        <dd><span class="lang-en">40 automated tests</span><span class="lang-ru" style="display:none">40 автотестов</span><span class="lang-uz" style="display:none">40 ta avtomatik test</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://wstore.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-global-line" aria-hidden="true"></i> wstore.uz</a>
+                    <a href="https://github.com/shamsiyevshamsiddin19/wstore.uz" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">A digital marketplace handles real money and paid files without human review on every transaction. Three failure modes could break integrity directly:</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Цифровой маркетплейс работает с реальными платежами и платными файлами без ручной проверки каждой сделки. Целостность системы могли нарушить три проблемы:</span>
+                    <span class="lang-uz" lang="uz" style="display:none">Raqamli marketpleysda to‘lov va pullik fayl berish har safar qo‘lda tekshirilmaydi. Tizim yaxlitligini uchta xavf buzishi mumkin edi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">Duplicate Click webhook callbacks or a second transaction crediting the same seller balance twice.</span><span class="lang-ru" style="display:none" lang="ru">Повторные вебхуки Click или дополнительная транзакция могли дважды начислить сумму продавцу.</span><span class="lang-uz" style="display:none" lang="uz">Takroriy Click webhooklari yoki ikkinchi tranzaksiya sotuvchi balansini ikki marta oshirishi.</span></li>
+                    <li><span class="lang-en" lang="en">Direct static URLs exposing paid product archives to unpaid orders or other users.</span><span class="lang-ru" style="display:none" lang="ru">Прямые статические ссылки открывали платные архивы для неоплаченных заказов или чужих пользователей.</span><span class="lang-uz" style="display:none" lang="uz">Statik havolalar orqali to‘lanmagan buyurtma yoki begona foydalanuvchiga pullik fayl ochilib qolishi.</span></li>
+                    <li><span class="lang-en" lang="en">Plaintext API tokens and seller payout card numbers leaking if the database were exposed.</span><span class="lang-ru" style="display:none" lang="ru">Хранение API-токенов и карт продавцов в открытом виде создавало риск утечки при компрометации базы.</span><span class="lang-uz" style="display:none" lang="uz">API tokenlari va sotuvchi karta raqamlari bazada ochiq saqlansa, sizib chiqish xavfi.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 220" role="img" aria-label="WStore payment webhook, PostgreSQL atomic update, protected download gate and seller API flow">
+                        <defs>
+                            <marker id="ws-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+                            </marker>
+                            <marker id="ws-arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+                            </marker>
+                        </defs>
+                        <rect width="860" height="220" fill="#000"/>
+                        <!-- Buyer / Click API -->
+                        <rect x="16" y="72" width="144" height="76" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="88" y="102" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="13" font-weight="600">Buyer / Click API</text>
+                        <text x="88" y="122" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">prepare / complete</text>
+                        <!-- Webhook -->
+                        <rect x="208" y="64" width="182" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+                        <text x="299" y="94" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Django Webhook</text>
+                        <text x="299" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">signature validation</text>
+                        <text x="299" y="134" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">exact amount check</text>
+                        <!-- PostgreSQL -->
+                        <rect x="438" y="64" width="176" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="526" y="94" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="13" font-weight="600">PostgreSQL</text>
+                        <text x="526" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">atomic transaction</text>
+                        <text x="526" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">Order · Balance</text>
+                        <!-- Download Gate -->
+                        <rect x="662" y="20" width="182" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="753" y="48" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Download Gate</text>
+                        <text x="753" y="68" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">paid order + token</text>
+                        <text x="753" y="84" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">buyer ownership check</text>
+                        <!-- Seller API -->
+                        <rect x="662" y="122" width="182" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="753" y="150" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Seller API</text>
+                        <text x="753" y="170" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">SHA-256 token hash</text>
+                        <text x="753" y="186" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">encrypted card + last4</text>
+                        <!-- Arrows -->
+                        <line x1="160" y1="110" x2="205" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ws-arrow)"/>
+                        <line x1="390" y1="110" x2="435" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ws-arrow)"/>
+                        <path d="M 614 96 L 638 96 L 638 59 L 659 59" fill="none" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ws-arrow)"/>
+                        <path d="M 614 126 L 638 126 L 638 161 L 659 161" fill="none" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#ws-arrow-dim)"/>
+                    </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">Payment verification, balance updates and file access run through explicit Django gates backed by atomic database updates.</span>
+                    <span class="lang-ru" style="display:none">Проверка платежа, обновление баланса и выдача файла проходят через отдельные обработчики Django и атомарные транзакции БД.</span>
+                    <span class="lang-uz" style="display:none">To‘lov tekshiruvi, balans yangilanishi va fayl berish Django darvozalaridan hamda atomik baza tranzaksiyalaridan o‘tadi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Idempotent Click webhooks</span><span class="lang-ru" style="display:none">Идемпотентные вебхуки Click</span><span class="lang-uz" style="display:none">Takrorlanmaydigan Click webhooklari</span></h3>
+                            <span class="cs-code">apps/orders/views.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Every Click callback validates the request signature and exact order amount before updating state. Atomic database updates prevent duplicate callbacks or extra transactions from crediting the seller balance twice.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">Каждый запрос Click проходит проверку подписи и точной суммы заказа до смены статуса. Атомарное обновление в БД исключает повторное начисление при дубле уведомления или второй транзакции.</span>
+                            <span class="lang-uz" lang="uz" style="display:none">Har bir Click so‘rovi holatni o‘zgartirishdan oldin imzo va buyurtmaning aniq summasini tekshiradi. Atomik baza yangilanishi takroriy xabar yoki ikkinchi tranzaksiyada balans qayta oshishini bloklaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Protected digital downloads</span><span class="lang-ru" style="display:none">Защищённая выдача файлов</span><span class="lang-uz" style="display:none">Himoyalangan fayl yuklab olish</span></h3>
+                            <span class="cs-code">apps/orders/models.py · views.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Paid archives are never served through predictable public media paths. Download requests pass through a view that verifies a paid order, a valid access token and buyer ownership before returning the file.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">Платные архивы не отдаются по предсказуемым публичным путям. Перед выдачей файла обработчик проверяет оплаченный заказ, токен доступа и принадлежность покупки пользователю.</span>
+                            <span class="lang-uz" style="display:none" lang="uz">Pullik arxivlar ochiq media manzildan berilmaydi. Yuklab olish so‘rovi faylni qaytarishdan oldin to‘langan buyurtma, xavfsiz token va xaridor egaligini tekshiradi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Hashed tokens &amp; card encryption</span><span class="lang-ru" style="display:none">Хеши токенов и шифрование карт</span><span class="lang-uz" style="display:none">Xeshlangan tokenlar va karta shifrlash</span></h3>
+                            <span class="cs-code">apps/core/api.py · crypto.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Seller API tokens are stored as SHA-256 hashes rather than plaintext, and queries stay scoped to the owning seller. Payout card numbers are encrypted in storage while the UI only exposes <code>card_last4</code>.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">API-токены продавцов хранятся в виде хешей SHA-256, а выборки ограничены текущим продавцом. Номера карт для выплат шифруются в хранилище, в интерфейсе показывается только <code>card_last4</code>.</span>
+                            <span class="lang-uz" lang="uz" style="display:none">Sotuvchi API tokenlari ochiq matn emas, SHA-256 xeshi ko‘rinishida saqlanadi, so‘rovlar esa faqat egasiga ajratiladi. Karta raqamlari shifrlangan holda saqlanib, interfeysda faqat <code>card_last4</code> chiqadi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Verification &amp; Outcome</span><span class="lang-ru" style="display:none">04 · Проверка и результат</span><span class="lang-uz" style="display:none">04 · Tekshiruv va natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Critical money, authorization and crypto paths are covered by 40 automated tests running in GitHub Actions (<code>.github/workflows/tests.yml</code>):</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Ключевые сценарии платежей, доступа и шифрования покрыты 40 автоматическими тестами в GitHub Actions (<code>.github/workflows/tests.yml</code>):</span>
+                    <span class="lang-uz" lang="uz" style="display:none">To‘lov, ruxsat va shifrlash oqimlari GitHub Actions (<code>.github/workflows/tests.yml</code>) da ishlaydigan 40 ta avtomatik test bilan tekshirilgan:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en"><code>apps/orders/test_regressions.py</code> — payment webhook signature, exact amount, idempotent balance updates and file-access rules.</span><span class="lang-ru" style="display:none"><code>apps/orders/test_regressions.py</code> — подпись вебхука, точная сумма, отсутствие двойного начисления и доступ к файлам.</span><span class="lang-uz" style="display:none"><code>apps/orders/test_regressions.py</code> — webhook imzosi, aniq summa, takroriy balans yangilanishini bloklash va fayl ruxsati.</span></li>
+                    <li><span class="lang-en"><code>apps/core/test_api.py</code> &amp; <code>test_auth.py</code> — SHA-256 token verification, authentication flows and seller data isolation.</span><span class="lang-ru" style="display:none"><code>apps/core/test_api.py</code> и <code>test_auth.py</code> — проверка хешей SHA-256, аутентификация и изоляция данных продавцов.</span><span class="lang-uz" style="display:none"><code>apps/core/test_api.py</code> va <code>test_auth.py</code> — SHA-256 token tekshiruvi, kirish oqimlari va sotuvchi ma’lumotlari ajratilishi.</span></li>
+                    <li><span class="lang-en"><code>apps/core/test_crypto.py</code> — encrypted payout card storage and <code>card_last4</code> handling.</span><span class="lang-ru" style="display:none"><code>apps/core/test_crypto.py</code> — шифрование карт выплат и работа с <code>card_last4</code>.</span><span class="lang-uz" style="display:none"><code>apps/core/test_crypto.py</code> — to‘lov kartalarini shifrlab saqlash va <code>card_last4</code> bilan ishlash.</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/radioglobe.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> RadioGlobe</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/whost.html">WHost <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=2" defer></script>
+</body>
+</html>

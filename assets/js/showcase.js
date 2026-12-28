@@ -105,6 +105,7 @@ const PROJECTS = [
         },
         tags: ["Python", "Django", "PostgreSQL", "Click"],
         link: "https://github.com/shamsiyevshamsiddin19/wstore.uz",
+        caseStudy: "/projects/wstore.html",
         image: "assets/images/projects/wstore.jpg?v=2",
         icon: "web",
         accent: "#10b981",
@@ -302,9 +303,9 @@ const CERT_PLACEHOLDERS = 3;
 // UI strings used by the generated cards (project/certificate content itself
 // is localized via the {en,ru,uz} fields above).
 const UI = {
-    en: { source_code: "Source Code", open_bot: "Open Bot", view_credential: "View credential", view_certificate: "View certificate", coming_soon: "Coming soon", cert_title: "Certificate", cert_desc: "Professional certificates and achievements will appear here soon.", project_label: "Project", certificate_label: "Certificate" },
-    ru: { source_code: "Исходный код", open_bot: "Открыть бота", view_credential: "Посмотреть сертификат", view_certificate: "Посмотреть сертификат", coming_soon: "Скоро", cert_title: "Сертификат", cert_desc: "Профессиональные сертификаты и достижения скоро появятся здесь.", project_label: "Проект", certificate_label: "Сертификат" },
-    uz: { source_code: "Manba kodi", open_bot: "Botni ochish", view_credential: "Sertifikatni ko'rish", view_certificate: "Sertifikatni ko'rish", coming_soon: "Tez orada", cert_title: "Sertifikat", cert_desc: "Professional sertifikatlar va yutuqlar tez orada shu yerda paydo bo'ladi.", project_label: "Loyiha", certificate_label: "Sertifikat" },
+    en: { source_code: "Source Code", open_bot: "Open Bot", case_study: "Case Study", view_credential: "View credential", view_certificate: "View certificate", coming_soon: "Coming soon", cert_title: "Certificate", cert_desc: "Professional certificates and achievements will appear here soon.", project_label: "Project", certificate_label: "Certificate" },
+    ru: { source_code: "Исходный код", open_bot: "Открыть бота", case_study: "Кейс", view_credential: "Посмотреть сертификат", view_certificate: "Посмотреть сертификат", coming_soon: "Скоро", cert_title: "Сертификат", cert_desc: "Профессиональные сертификаты и достижения скоро появятся здесь.", project_label: "Проект", certificate_label: "Сертификат" },
+    uz: { source_code: "Manba kodi", open_bot: "Botni ochish", case_study: "Tahlil", view_credential: "Sertifikatni ko'rish", view_certificate: "Sertifikatni ko'rish", coming_soon: "Tez orada", cert_title: "Sertifikat", cert_desc: "Professional sertifikatlar va yutuqlar tez orada shu yerda paydo bo'ladi.", project_label: "Loyiha", certificate_label: "Sertifikat" },
 };
 
 // A field is either a plain string (identical in every language — brand
@@ -378,6 +379,9 @@ function stackCard(p, i, total, lang) {
     const accent = p.accent || "#38bdf8";
     const linkIcon = p.linkIcon || "ri-github-line";
     const linkLabel = p.linkLabelKey ? t[p.linkLabelKey] : t.source_code;
+    const caseLink = p.caseStudy
+        ? `<a href="${esc(p.caseStudy)}" class="project-link project-link-case"><i class="ri-article-line" aria-hidden="true"></i> ${esc(t.case_study)}</a>`
+        : "";
     return `<article class="pcard" style="--accent:${esc(accent)}">
         <div class="pcard-cover">${cover}</div>
         <div class="pcard-body">
@@ -385,7 +389,10 @@ function stackCard(p, i, total, lang) {
             <h3>${esc(title)}</h3>
             <p>${esc(desc)}</p>
             <div class="tags">${tags}</div>
-            <a href="${esc(p.link)}" target="_blank" rel="noopener" class="project-link"><i class="${esc(linkIcon)}" aria-hidden="true"></i> ${esc(linkLabel)}</a>
+            <div class="pcard-links">
+                <a href="${esc(p.link)}" target="_blank" rel="noopener" class="project-link"><i class="${esc(linkIcon)}" aria-hidden="true"></i> ${esc(linkLabel)}</a>
+                ${caseLink}
+            </div>
         </div>
     </article>`;
 }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadioGlobe Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for RadioGlobe: async FastAPI audio proxy with HMAC tokens, IPv4/IPv6 SSRF checks, Redis concurrency limits and 30-way health worker.">
+    <meta property="og:title" content="RadioGlobe Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Async FastAPI audio proxy, IPv4/IPv6 SSRF protection, Redis limits and multi-mirror UUID ingestion.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/radioglobe.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RadioGlobe Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Async FastAPI audio proxy, SSRF-safe redirects and 30-way stream health checks.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/radioglobe.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "RadioGlobe — World Radio Streaming Backend Case Study",
+      "description": "Async FastAPI audio proxy with expiring HMAC tokens, IPv4/IPv6 SSRF validation on every redirect, Redis per-IP concurrency limits and a 30-way health worker.",
+      "url": "https://shamsiyev.uz/projects/radioglobe.html",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Person",
+        "name": "Shamsiddin Shamsiyev",
+        "url": "https://shamsiyev.uz/"
+      }
+    }
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=36">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 03 / 03</span><span class="lang-ru" style="display:none">КЕЙС 03 / 03</span><span class="lang-uz" style="display:none">TAHLIL 03 / 03</span></span>
+                <h1><span class="lang-en" lang="en">RadioGlobe — World Radio Streaming</span><span class="lang-ru" lang="ru" style="display:none">RadioGlobe — Онлайн-радио</span><span class="lang-uz" lang="uz" style="display:none">RadioGlobe — Onlayn radio</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Async FastAPI backend and background worker pipeline that safely proxies live audio streams, guards every redirect against SSRF and filters out dead stations automatically.</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Асинхронный backend на FastAPI и фоновый worker, который безопасно проксирует аудиопотоки, проверяет каждый redirect на SSRF и автоматически отключает неработающие станции.</span>
+                    <span class="lang-uz" lang="uz" style="display:none">FastAPI va fon worker asosidagi backend: jonli audio oqimlarni xavfsiz proksilaydi, har bir redirectda SSRF ni tekshiradi va ishlamaydigan stansiyalarni avtomatik o‘chiradi.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · FastAPI · Async SQLAlchemy · PostgreSQL · Redis</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Health Worker</span><span class="lang-ru" style="display:none">Проверка потоков</span><span class="lang-uz" style="display:none">Oqim tekshiruvi</span></dt>
+                        <dd><span class="lang-en">30-way parallel</span><span class="lang-ru" style="display:none">30 потоков параллельно</span><span class="lang-uz" style="display:none">30 ta parallel oqim</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/radio-world-streaming" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Streaming thousands of external radio stations inside an HTTPS web app introduces three practical backend hazards:</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Воспроизведение тысяч внешних радиостанций внутри HTTPS-приложения создаёт три практические проблемы на сервере:</span>
+                    <span class="lang-uz" lang="uz" style="display:none">Minglab tashqi radiostansiyalarni HTTPS sahifada ijro etish backendda uchta aniq muammoni keltirib chiqaradi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">Many stations still broadcast over plain HTTP, which modern browsers block as mixed content on HTTPS pages.</span><span class="lang-ru" lang="ru" style="display:none">Многие станции вещают по обычному HTTP, который браузеры блокируют на HTTPS-страницах.</span><span class="lang-uz" style="display:none" lang="uz">Ko‘plab stansiyalar hali HTTP orqali ishlaydi va brauzerlar ularni HTTPS sahifada bloklaydi.</span></li>
+                    <li><span class="lang-en" lang="en">A naive audio proxy exposes the server to SSRF (including redirect chains to private IPv4/IPv6 ranges) and unbounded bandwidth abuse.</span><span class="lang-ru" lang="ru" style="display:none">Обычный прокси открывает сервер для SSRF-атак (включая цепочки redirect на локальные IPv4/IPv6) и неконтролируемой нагрузки.</span><span class="lang-uz" style="display:none" lang="uz">Oddiy proksi serverni SSRF hujumlariga (jumladan redirect orqali lokal IPv4/IPv6 manzillarga) va cheksiz trafik yuklamasiga ochib qo‘yadi.</span></li>
+                    <li><span class="lang-en" lang="en">External streams frequently go offline or return HTTP 200 with empty bodies, leaving users clicking dead links.</span><span class="lang-ru" lang="ru" style="display:none">Внешние потоки часто отключаются или отвечают HTTP 200 без аудиоданных, из-за чего каталог быстро устаревает.</span><span class="lang-uz" style="display:none" lang="uz">Tashqi oqimlar tez-tez uziladi yoki HTTP 200 qaytarib bo‘sh javob beradi.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 270" role="img" aria-label="RadioGlobe FastAPI SSRF-safe audio proxy and background ingest plus health checker worker architecture">
+                        <defs>
+                            <marker id="rg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+                            </marker>
+                            <marker id="rg-arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+                            </marker>
+                        </defs>
+                        <rect width="860" height="270" fill="#000"/>
+                        <!-- Top row: Request path -->
+                        <rect x="16" y="28" width="132" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="82" y="61" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="13" font-weight="600">Client</text>
+                        <text x="82" y="81" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">HTTPS audio player</text>
+
+                        <rect x="190" y="20" width="212" height="94" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+                        <text x="296" y="50" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12" font-weight="600">FastAPI /stream/{id}</text>
+                        <text x="296" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">expiring HMAC token</text>
+                        <text x="296" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">Redis per-IP limit</text>
+
+                        <rect x="444" y="20" width="194" height="94" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="541" y="50" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">ssrf_guard.py</text>
+                        <text x="541" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">IPv4/IPv6 blocklist</text>
+                        <text x="541" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">re-checked on redirect</text>
+
+                        <rect x="680" y="28" width="164" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="762" y="61" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Upstream Stream</text>
+                        <text x="762" y="81" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">HTTP / HTTPS audio</text>
+
+                        <line x1="148" y1="67" x2="187" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#rg-arrow)"/>
+                        <line x1="402" y1="67" x2="441" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#rg-arrow)"/>
+                        <line x1="638" y1="67" x2="677" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#rg-arrow)"/>
+
+                        <!-- Divider -->
+                        <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+                        <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">BACKGROUND WORKER</text>
+
+                        <!-- Bottom row: Worker pipeline -->
+                        <rect x="16" y="168" width="212" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="122" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">ingest.py</text>
+                        <text x="122" y="218" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">multi-mirror UUID sync</text>
+                        <text x="122" y="235" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">archive removed stations</text>
+
+                        <rect x="278" y="168" width="248" height="82" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+                        <text x="402" y="198" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12" font-weight="600">health_checker.py</text>
+                        <text x="402" y="218" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">30-way parallel · backoff</text>
+                        <text x="402" y="235" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">real bytes · 5-fail disable</text>
+
+                        <rect x="576" y="168" width="268" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+                        <text x="710" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="13" font-weight="600">PostgreSQL + Redis</text>
+                        <text x="710" y="218" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">station catalog &amp; health state</text>
+                        <text x="710" y="235" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">async SQLAlchemy</text>
+
+                        <line x1="228" y1="209" x2="275" y2="209" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#rg-arrow-dim)"/>
+                        <line x1="526" y1="209" x2="573" y2="209" stroke="#ff7733" stroke-width="1.5" marker-end="url(#rg-arrow)"/>
+                    </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">The request path protects the server on every redirect; the background worker keeps catalog health accurate independently.</span>
+                    <span class="lang-ru" style="display:none">Путь запроса защищает сервер при каждом redirect; фоновый worker отдельно поддерживает актуальность каталога.</span>
+                    <span class="lang-uz" style="display:none">So‘rov oqimi serverni har bir redirectda himoyalaydi; fon worker esa katalog sog‘lomligini alohida saqlaydi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">SSRF-safe async audio proxy</span><span class="lang-ru" style="display:none">SSRF-защищённый аудиопрокси</span><span class="lang-uz" style="display:none">SSRF dan himoyalangan proksi</span></h3>
+                            <span class="cs-code">stream_proxy.py · ssrf_guard.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Playback requests require a stream-bound expiring HMAC token and stay capped per IP in Redis. Before opening an upstream connection and on every redirect hop, <code>_resolve_all()</code> and <code>_ip_is_blocked()</code> reject private or local IPv4/IPv6 targets.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">Запросы на поток требуют временный HMAC-токен, привязанный к станции, и ограничиваются по IP через Redis. Перед подключением и на каждом redirect <code>_resolve_all()</code> и <code>_ip_is_blocked()</code> блокируют локальные IPv4/IPv6 адреса.</span>
+                            <span class="lang-uz" lang="uz" style="display:none">Oqim so‘rovi stansiyaga bog‘langan muddatli HMAC tokenni talab qiladi va Redis orqali bir IP uchun cheklanadi. Ulanishdan oldin ham, har bir redirectda ham <code>_resolve_all()</code> va <code>_ip_is_blocked()</code> lokal IPv4/IPv6 manzillarni bloklaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Real-byte health checking</span><span class="lang-ru" style="display:none">Проверка реальных аудиоданных</span><span class="lang-uz" style="display:none">Audio bayti bilan tekshirish</span></h3>
+                            <span class="cs-code">apps/worker/health_checker.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">The async worker checks 30 streams concurrently with exponential backoff. Instead of trusting HTTP status alone, it verifies real audio bytes arrive and disables a stream after five consecutive failures.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">Асинхронный worker проверяет 30 потоков одновременно с увеличением интервала попыток. Он проверяет реальное поступление аудиобайтов и отключает поток после пяти ошибок подряд.</span>
+                            <span class="lang-uz" lang="uz" style="display:none">Async worker 30 ta oqimni parallel tekshiradi va exponential backoff qo‘llaydi. U faqat HTTP statusga ishonmay, real audio baytlari kelishini tekshiradi va 5 ta ketma-ket xatodan keyin oqimni o‘chiradi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Multi-mirror UUID ingestion</span><span class="lang-ru" style="display:none">Синхронизация по UUID</span><span class="lang-uz" style="display:none">UUID bo‘yicha sinxronlash</span></h3>
+                            <span class="cs-code">apps/worker/ingest.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Stations are ingested across multiple mirrors using a stable UUID key. Only changed metadata gets updated, while stations removed from upstream sources are archived instead of breaking existing references.</span>
+                            <span class="lang-ru" lang="ru" style="display:none">Станции синхронизируются из нескольких зеркал по стабильному UUID. Обновляются только изменившиеся поля, а исчезнувшие из источника станции архивируются.</span>
+                            <span class="lang-uz" lang="uz" style="display:none">Stansiyalar bir nechta manbadan barqaror UUID bo‘yicha sinxronlanadi. Faqat o‘zgargan ma’lumot yangilanadi, manbadan yo‘qolgan stansiyalar esa arxivlanadi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">The FastAPI proxy eliminates browser mixed-content errors without turning the server into an open relay. Combined with the 30-way health checker and UUID sync pipeline, the station catalog stays clean and responsive under continuous background updates.</span>
+                    <span class="lang-ru" lang="ru" style="display:none">Прокси на FastAPI убирает ошибки mixed-content без риска открытого ретранслятора. В связке с параллельной проверкой 30 потоков и синхронизацией по UUID каталог остаётся чистым и актуальным.</span>
+                    <span class="lang-uz" lang="uz" style="display:none">FastAPI proksi serverni ochiq relay’ga aylantirmasdan mixed-content muammosini yechadi. 30 ta parallel tekshiruv va UUID sinxronizatsiyasi bilan katalog doim toza va dolzarb qoladi.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/whost.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> WHost</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/wstore.html">WStore <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=2" defer></script>
+</body>
+</html>
