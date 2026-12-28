@@ -434,8 +434,8 @@ html.section-scroll { scroll-snap-type: y mandatory; }
 }
 .network-grid { margin-bottom: calc(var(--row-gap) * 1.45); }
 .friends-carousel {
-    --per-page: 5;
-    grid-template-columns: repeat(var(--per-page), minmax(0, 1fr));
+    --visible-cards: 5;
+    grid-template-columns: repeat(var(--visible-cards), minmax(0, 1fr));
 }
 .network-card {
     padding: clamp(14px, 2.7svh, 34px) 12px;
@@ -485,20 +485,22 @@ html.section-scroll { scroll-snap-type: y mandatory; }
     letter-spacing: 1px;
     min-height: 24px;
 }
-.developer-controls:not([hidden]) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    margin-top: clamp(12px, 2.2svh, 24px);
+/* All cards share the height of the tallest translated card. Allow room
+   for the hover lift and the focus outline above and below the strip. */
+.friends-carousel.is-looping {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--card-gap)) / var(--visible-cards) - var(--card-gap));
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 12px 8px;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    overflow-anchor: none;
 }
-.developer-controls .pdeck-arrow { width: 40px; height: 40px; }
-.developer-page { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
-.friend-card[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-    .friend-card:not([hidden]) { animation: developerIn .32s ease-out; }
-    @keyframes developerIn { from { opacity: 0; transform: translateY(6px); } }
-}
+.friends-carousel::-webkit-scrollbar { display: none; }
 @media (max-width: 960px), (max-height: 900px) {
     .network .portfolio-info h2 { font-size: clamp(23px, min(4vw, 4.2svh), 34px); }
     .section.network { --row-gap: 16px; --avatar: 60px; padding-block: 96px 20px; }
@@ -514,7 +516,7 @@ html.section-scroll { scroll-snap-type: y mandatory; }
 @media (max-width: 960px) {
     .section.network { --card-gap: 12px; padding-inline: 20px; }
     .network-grid, .carousel-wrapper { max-width: 700px; }
-    .friends-carousel { --per-page: 2; }
+    .friends-carousel { --visible-cards: 2; }
     .network .portfolio-info p { font-size: 10px; letter-spacing: .16em; }
     .network-card h3 { font-size: 15px; }
 }
@@ -538,7 +540,6 @@ html.section-scroll { scroll-snap-type: y mandatory; }
     .network-card p { margin: 3px 0 5px; }
     .network .portfolio-info h2 { font-size: 21px; }
     .network .portfolio-info p { margin-top: 6px; }
-    .developer-controls:not([hidden]) { margin-top: 10px; }
 }
 
 @media (max-height: 640px) {
