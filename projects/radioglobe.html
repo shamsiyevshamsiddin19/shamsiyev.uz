@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,86 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 11 / 11</span><span class="lang-ru" style="display:none">КЕЙС 11 / 11</span><span class="lang-uz" style="display:none">TAHLIL 11 / 11</span></span>
                 <h1><span class="lang-en" lang="en">RadioGlobe — World Radio Streaming</span><span class="lang-ru" lang="ru" style="display:none">RadioGlobe — Онлайн-радио</span><span class="lang-uz" lang="uz" style="display:none">RadioGlobe — Onlayn radio</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Async FastAPI backend and background worker pipeline that safely proxies live audio streams, guards every redirect against SSRF and filters out dead stations automatically.</span><span class="lang-ru" lang="ru" style="display:none">Асинхронный backend на FastAPI и фоновый worker, который безопасно проксирует аудиопотоки, проверяет каждый redirect на SSRF и автоматически отключает неработающие станции.</span><span class="lang-uz" lang="uz" style="display:none">FastAPI va fon worker asosidagi backend: jonli audio oqimlarni xavfsiz proksilaydi, har bir redirectda SSRF ni tekshiradi va ishlamaydigan stansiyalarni avtomatik o‘chiradi.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/radio-world-streaming" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="RadioGlobe SSRF-safe streaming proxy and health worker schematic">
+    <defs>
+        <pattern id="rg-cgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#222"/>
+        </pattern>
+    </defs>
+    <rect width="640" height="400" fill="#060606"/>
+    <rect width="640" height="400" fill="url(#rg-cgrid)"/>
+    <circle cx="215" cy="200" r="118" fill="#080808" stroke="#2d2d2d" stroke-width="1.2"/>
+    <ellipse cx="215" cy="200" rx="118" ry="44" fill="none" stroke="#262626"/>
+    <ellipse cx="215" cy="200" rx="54" ry="118" fill="none" stroke="#262626"/>
+    <line x1="97" y1="200" x2="333" y2="200" stroke="#262626"/>
+    <circle cx="176" cy="166" r="5" fill="#ff7733"/>
+    <circle cx="258" cy="152" r="4" fill="#ff7733"/>
+    <circle cx="242" cy="228" r="4" fill="#fff"/>
+    <circle cx="164" cy="242" r="3.5" fill="#888"/>
+    <path d="M 176 166 Q 218 128 258 152" fill="none" stroke="#ff7733" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <rect x="378" y="66" width="218" height="268" rx="10" fill="#0a0a0a" stroke="#262626"/>
+    <text x="400" y="102" fill="#ff7733" font-family="ui-monospace, monospace" font-size="11.5">GET /stream/{id}</text>
+    <line x1="400" y1="118" x2="574" y2="118" stroke="#222"/>
+    <text x="400" y="148" fill="#fff" font-family="ui-monospace, monospace" font-size="12">HMAC token</text>
+    <text x="400" y="168" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="11">stream-bound · expiring</text>
+    <text x="400" y="202" fill="#fff" font-family="ui-monospace, monospace" font-size="12">SSRF guard</text>
+    <text x="400" y="222" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="11">IPv4/IPv6 every redirect</text>
+    <text x="400" y="256" fill="#fff" font-family="ui-monospace, monospace" font-size="12">Health worker</text>
+    <text x="400" y="276" fill="#ff7733" font-family="ui-monospace, monospace" font-size="11">30x parallel · real bytes</text>
+    <text x="400" y="302" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="11">5 fails → auto-disable</text>
+</svg>
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Streaming proxy schematic · FastAPI, SSRF guard & Redis</span><span class="lang-ru" style="display:none">Схема аудиопрокси · FastAPI, SSRF-защита и Redis</span><span class="lang-uz" style="display:none">Audio proksi sxemasi · FastAPI, SSRF himoya va Redis</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Parallel health checks</span><span class="lang-ru" style="display:none">Параллельных проверок</span><span class="lang-uz" style="display:none">Parallel tekshiruv</span></dt>
+                <dd>30×</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Auto-disable threshold</span><span class="lang-ru" style="display:none">Порог отключения</span><span class="lang-uz" style="display:none">O‘chirish chegarasi</span></dt>
+                <dd>5 fails</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Redirect SSRF guard</span><span class="lang-ru" style="display:none">SSRF-защита redirect</span><span class="lang-uz" style="display:none">Redirect SSRF himoya</span></dt>
+                <dd>IPv4/6</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Multi-mirror catalog sync</span><span class="lang-ru" style="display:none">Синхронизация зеркал</span><span class="lang-uz" style="display:none">Ko‘p manbali sinxron</span></dt>
+                <dd>UUID</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · FastAPI · Async SQLAlchemy · PostgreSQL · Redis</dd>
@@ -79,33 +150,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Health Worker</span><span class="lang-ru" style="display:none">Проверка потоков</span><span class="lang-uz" style="display:none">Oqim tekshiruvi</span></dt>
-                        <dd><span class="lang-en">30-way parallel</span><span class="lang-ru" style="display:none">30 потоков параллельно</span><span class="lang-uz" style="display:none">30 ta parallel oqim</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/radio-world-streaming" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html" class="current" aria-current="page"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Streaming thousands of external radio stations inside an HTTPS web app introduces three practical backend hazards:</span><span class="lang-ru" lang="ru" style="display:none">Воспроизведение тысяч внешних радиостанций внутри HTTPS-приложения создаёт три практические проблемы на сервере:</span><span class="lang-uz" lang="uz" style="display:none">Minglab tashqi radiostansiyalarni HTTPS sahifada ijro etish backendda uchta aniq muammoni keltirib chiqaradi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Many stations still broadcast over plain HTTP, which modern browsers block as mixed content on HTTPS pages.</span><span class="lang-ru" lang="ru" style="display:none">Многие станции вещают по обычному HTTP, который браузеры блокируют на HTTPS-страницах.</span><span class="lang-uz" lang="uz" style="display:none">Ko‘plab stansiyalar hali HTTP orqali ishlaydi va brauzerlar ularni HTTPS sahifada bloklaydi.</span></li>
-                    <li><span class="lang-en" lang="en">A naive audio proxy exposes the server to SSRF (including redirect chains to private IPv4/IPv6 ranges) and unbounded bandwidth abuse.</span><span class="lang-ru" lang="ru" style="display:none">Обычный прокси открывает сервер для SSRF-атак (включая цепочки redirect на локальные IPv4/IPv6) и неконтролируемой нагрузки.</span><span class="lang-uz" lang="uz" style="display:none">Oddiy proksi serverni SSRF hujumlariga (jumladan redirect orqali lokal IPv4/IPv6 manzillarga) va cheksiz trafik yuklamasiga ochib qo‘yadi.</span></li>
-                    <li><span class="lang-en" lang="en">External streams frequently go offline or return HTTP 200 with empty bodies, leaving users clicking dead links.</span><span class="lang-ru" lang="ru" style="display:none">Внешние потоки часто отключаются или отвечают HTTP 200 без аудиоданных, из-за чего каталог быстро устаревает.</span><span class="lang-uz" lang="uz" style="display:none">Tashqi oqimlar tez-tez uziladi yoki HTTP 200 qaytarib bo‘sh javob beradi.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Streaming thousands of external radio stations inside an HTTPS web app introduces three practical backend hazards:</span><span class="lang-ru" lang="ru" style="display:none">Воспроизведение тысяч внешних радиостанций внутри HTTPS-приложения создаёт три практические проблемы на сервере:</span><span class="lang-uz" lang="uz" style="display:none">Minglab tashqi radiostansiyalarni HTTPS sahifada ijro etish backendda uchta aniq muammoni keltirib chiqaradi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">HTTPS mixed-content blocks</span><span class="lang-ru" style="display:none">Блокировка mixed-content</span><span class="lang-uz" style="display:none">Mixed-content bloklanishi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Many stations still broadcast over plain HTTP, which modern browsers block as mixed content on HTTPS pages.</span><span class="lang-ru" lang="ru" style="display:none">Многие станции вещают по обычному HTTP, который браузеры блокируют на HTTPS-страницах.</span><span class="lang-uz" lang="uz" style="display:none">Ko‘plab stansiyalar hali HTTP orqali ishlaydi va brauzerlar ularni HTTPS sahifada bloklaydi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">SSRF & relay abuse</span><span class="lang-ru" style="display:none">SSRF и трафик-злоупотребления</span><span class="lang-uz" style="display:none">SSRF va trafik suiste’moli</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">A naive audio proxy exposes the server to SSRF (including redirect chains to private IPv4/IPv6 ranges) and unbounded bandwidth abuse.</span><span class="lang-ru" lang="ru" style="display:none">Обычный прокси открывает сервер для SSRF-атак (включая цепочки redirect на локальные IPv4/IPv6) и неконтролируемой нагрузки.</span><span class="lang-uz" lang="uz" style="display:none">Oddiy proksi serverni SSRF hujumlariga (jumladan redirect orqali lokal IPv4/IPv6 manzillarga) va cheksiz trafik yuklamasiga ochib qo‘yadi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Silent / dead streams</span><span class="lang-ru" style="display:none">Мёртвые и пустые потоки</span><span class="lang-uz" style="display:none">Bo‘sh yoki o‘lik oqimlar</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">External streams frequently go offline or return HTTP 200 with empty bodies, leaving users clicking dead links.</span><span class="lang-ru" lang="ru" style="display:none">Внешние потоки часто отключаются или отвечают HTTP 200 без аудиоданных, из-за чего каталог быстро устаревает.</span><span class="lang-uz" lang="uz" style="display:none">Tashqi oqimlar tez-tez uziladi yoki HTTP 200 qaytarib bo‘sh javob beradi.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 270" role="img" aria-label="RadioGlobe FastAPI SSRF-safe audio proxy and background ingest plus health checker worker architecture">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 270" role="img" aria-label="RadioGlobe FastAPI SSRF-safe audio proxy and background ingest plus health checker worker architecture">
+            <defs><pattern id="radioglobe-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="rg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +219,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="270" fill="#000"/>
+            <rect width="860" height="270" fill="#080808"/><rect width="860" height="270" fill="url(#radioglobe-dot)"/>
             <rect x="16" y="28" width="132" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="82" y="63" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Client</text><text x="82" y="83" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">HTTPS audio player</text>
             <rect x="190" y="20" width="212" height="94" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
@@ -136,67 +242,195 @@
             <line x1="228" y1="209" x2="275" y2="209" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#rg-d)"/>
             <line x1="526" y1="209" x2="573" y2="209" stroke="#ff7733" stroke-width="1.5" marker-end="url(#rg-a)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">The request path protects the server on every redirect; the background worker keeps catalog health accurate independently.</span><span class="lang-ru" style="display:none">Путь запроса защищает сервер при каждом redirect; фоновый worker отдельно поддерживает актуальность каталога.</span><span class="lang-uz" style="display:none">So‘rov oqimi serverni har bir redirectda himoyalaydi; fon worker esa katalog sog‘lomligini alohida saqlaydi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">SSRF-safe async audio proxy</span><span class="lang-ru" style="display:none">SSRF-защищённый аудиопрокси</span><span class="lang-uz" style="display:none">SSRF dan himoyalangan proksi</span></h3>
-                            <span class="cs-code">stream_proxy.py · ssrf_guard.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en">Playback requests require a stream-bound expiring HMAC token and stay capped per IP in Redis. Before opening an upstream connection and on every redirect hop, <code>_resolve_all()</code> and <code>_ip_is_blocked()</code> reject private or local IPv4/IPv6 targets.</span><span class="lang-ru" lang="ru" style="display:none">Запросы на поток требуют временный HMAC-токен, привязанный к станции, и ограничиваются по IP через Redis. Перед подключением и на каждом redirect <code>_resolve_all()</code> и <code>_ip_is_blocked()</code> блокируют локальные IPv4/IPv6 адреса.</span><span class="lang-uz" lang="uz" style="display:none">Oqim so‘rovi stansiyaga bog‘langan muddatli HMAC tokenni talab qiladi va Redis orqali bir IP uchun cheklanadi. Ulanishdan oldin ham, har bir redirectda ham <code>_resolve_all()</code> va <code>_ip_is_blocked()</code> lokal IPv4/IPv6 manzillarni bloklaydi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Real-byte health checking</span><span class="lang-ru" style="display:none">Проверка реальных аудиоданных</span><span class="lang-uz" style="display:none">Audio bayti bilan tekshirish</span></h3>
-                            <span class="cs-code">apps/worker/health_checker.py</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">The request path protects the server on every redirect; the background worker keeps catalog health accurate independently.</span><span class="lang-ru" style="display:none">Путь запроса защищает сервер при каждом redirect; фоновый worker отдельно поддерживает актуальность каталога.</span><span class="lang-uz" style="display:none">So‘rov oqimi serverni har bir redirectda himoyalaydi; fon worker esa katalog sog‘lomligini alohida saqlaydi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Token & Redis cap</span><span class="lang-ru" style="display:none">Токен и лимит Redis</span><span class="lang-uz" style="display:none">Token va Redis limiti</span></h3>
+                            <span class="cs-flow-mod">stream_proxy.py</span>
+                            <p><span class="lang-en" lang="en">Checks expiring stream-bound HMAC token and enforces per-IP concurrency via Redis.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет временный HMAC-токен станции и лимит потоков на IP в Redis.</span><span class="lang-uz" lang="uz" style="display:none">Muddatli HMAC tokenni va Redis orqali bir IP dagi parallel oqim limitini tekshiradi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">The async worker checks 30 streams concurrently with exponential backoff. Instead of trusting HTTP status alone, it verifies real audio bytes arrive and disables a stream after five consecutive failures.</span><span class="lang-ru" lang="ru" style="display:none">Асинхронный worker проверяет 30 потоков одновременно с увеличением интервала попыток. Он проверяет реальное поступление аудиобайтов и отключает поток после пяти ошибок подряд.</span><span class="lang-uz" lang="uz" style="display:none">Async worker 30 ta oqimni parallel tekshiradi va exponential backoff qo‘llaydi. U faqat HTTP statusga ishonmay, real audio baytlari kelishini tekshiradi va 5 ta ketma-ket xatodan keyin oqimni o‘chiradi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Multi-mirror UUID ingestion</span><span class="lang-ru" style="display:none">Синхронизация по UUID</span><span class="lang-uz" style="display:none">UUID bo‘yicha sinxronlash</span></h3>
-                            <span class="cs-code">apps/worker/ingest.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">SSRF validation</span><span class="lang-ru" style="display:none">Проверка SSRF</span><span class="lang-uz" style="display:none">SSRF tekshiruvi</span></h3>
+                            <span class="cs-flow-mod">ssrf_guard.py</span>
+                            <p><span class="lang-en" lang="en">Resolves DNS and blocks private/local IPv4/IPv6 ranges before opening each hop.</span><span class="lang-ru" lang="ru" style="display:none">Резолвит DNS и блокирует локальные IPv4/IPv6 адреса на каждом переходе.</span><span class="lang-uz" lang="uz" style="display:none">Har bir o‘tishda DNS yechib, lokal IPv4/IPv6 diapazonlarni bloklaydi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Stations are ingested across multiple mirrors using a stable UUID key. Only changed metadata gets updated, while stations removed from upstream sources are archived instead of breaking existing references.</span><span class="lang-ru" lang="ru" style="display:none">Станции синхронизируются из нескольких зеркал по стабильному UUID. Обновляются только изменившиеся поля, а исчезнувшие из источника станции архивируются.</span><span class="lang-uz" lang="uz" style="display:none">Stansiyalar bir nechta manbadan barqaror UUID bo‘yicha sinxronlanadi. Faqat o‘zgargan ma’lumot yangilanadi, manbadan yo‘qolgan stansiyalar esa arxivlanadi.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">Async audio relay</span><span class="lang-ru" style="display:none">Асинхронная передача</span><span class="lang-uz" style="display:none">Async audio uzatish</span></h3>
+                            <span class="cs-flow-mod">httpx AsyncClient</span>
+                            <p><span class="lang-en" lang="en">Streams upstream HTTP/HTTPS audio chunks to the browser with Origin/Referer checks.</span><span class="lang-ru" lang="ru" style="display:none">Передаёт аудиочанки HTTP/HTTPS в браузер с проверкой Origin/Referer.</span><span class="lang-uz" lang="uz" style="display:none">HTTP/HTTPS audio baytlarini Origin/Referer tekshiruvi bilan brauzerga uzatadi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Health & sync</span><span class="lang-ru" style="display:none">Проверка и синхронизация</span><span class="lang-uz" style="display:none">Tekshiruv va sinxron</span></h3>
+                            <span class="cs-flow-mod">health_checker · ingest</span>
+                            <p><span class="lang-en" lang="en">30-way worker checks real audio bytes; ingest syncs metadata across mirrors by UUID.</span><span class="lang-ru" lang="ru" style="display:none">30-поточный worker проверяет реальные байты, ingest обновляет каталог по UUID.</span><span class="lang-uz" lang="uz" style="display:none">30 ta parallel worker audio baytini tekshiradi; ingest UUID bo‘yicha yangilaydi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">The FastAPI proxy eliminates browser mixed-content errors without turning the server into an open relay. Combined with the 30-way health checker and UUID sync pipeline, the station catalog stays clean and responsive under continuous background updates.</span><span class="lang-ru" lang="ru" style="display:none">Прокси на FastAPI убирает ошибки mixed-content без риска открытого ретранслятора. В связке с параллельной проверкой 30 потоков и синхронизацией по UUID каталог остаётся чистым и актуальным.</span><span class="lang-uz" lang="uz" style="display:none">FastAPI proksi serverni ochiq relay’ga aylantirmasdan mixed-content muammosini yechadi. 30 ta parallel tekshiruv va UUID sinxronizatsiyasi bilan katalog doim toza va dolzarb qoladi.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">SSRF-safe async audio proxy</span><span class="lang-ru" style="display:none">SSRF-защищённый аудиопрокси</span><span class="lang-uz" style="display:none">SSRF dan himoyalangan proksi</span></h3>
+                                <span class="cs-code">stream_proxy.py · ssrf_guard.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Playback requests require a stream-bound expiring HMAC token and stay capped per IP in Redis. Before opening an upstream connection and on every redirect hop, <code>_resolve_all()</code> and <code>_ip_is_blocked()</code> reject private or local IPv4/IPv6 targets.</span><span class="lang-ru" lang="ru" style="display:none">Запросы на поток требуют временный HMAC-токен, привязанный к станции, и ограничиваются по IP через Redis. Перед подключением и на каждом redirect <code>_resolve_all()</code> и <code>_ip_is_blocked()</code> блокируют локальные IPv4/IPv6 адреса.</span><span class="lang-uz" lang="uz" style="display:none">Oqim so‘rovi stansiyaga bog‘langan muddatli HMAC tokenni talab qiladi va Redis orqali bir IP uchun cheklanadi. Ulanishdan oldin ham, har bir redirectda ham <code>_resolve_all()</code> va <code>_ip_is_blocked()</code> lokal IPv4/IPv6 manzillarni bloklaydi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Re-resolving DNS and validating IP ranges on every redirect adds tiny startup latency, but closes DNS-rebinding and open-redirect SSRF vectors.</span><span class="lang-ru" lang="ru" style="display:none">Проверка IP на каждом redirect добавляет миллисекунды при старте, зато закрывает SSRF через цепочки redirect.</span><span class="lang-uz" lang="uz" style="display:none">Har redirectda IP tekshirish boshlanishda ozgina vaqt oladi, ammo redirect orqali SSRF yo‘lini yopadi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Real-byte health checking</span><span class="lang-ru" style="display:none">Проверка реальных аудиоданных</span><span class="lang-uz" style="display:none">Audio bayti bilan tekshirish</span></h3>
+                                <span class="cs-code">apps/worker/health_checker.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">The async worker checks 30 streams concurrently with exponential backoff. Instead of trusting HTTP status alone, it verifies real audio bytes arrive and disables a stream after five consecutive failures.</span><span class="lang-ru" lang="ru" style="display:none">Асинхронный worker проверяет 30 потоков одновременно с увеличением интервала попыток. Он проверяет реальное поступление аудиобайтов и отключает поток после пяти ошибок подряд.</span><span class="lang-uz" lang="uz" style="display:none">Async worker 30 ta oqimni parallel tekshiradi va exponential backoff qo‘llaydi. U faqat HTTP statusga ishonmay, real audio baytlari kelishini tekshiradi va 5 ta ketma-ket xatodan keyin oqimni o‘chiradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Reading real audio bytes instead of sending HEAD requests consumes modest bandwidth, but catches stations returning HTTP 200 with dead payloads.</span><span class="lang-ru" lang="ru" style="display:none">Чтение реальных байт вместо HEAD тратит немного трафика, но отсеивает станции с пустым HTTP 200.</span><span class="lang-uz" lang="uz" style="display:none">HEAD o‘rniga real audio baytini o‘qish ozgina trafik sarflaydi, lekin bo‘sh HTTP 200 oqimlarni ushlaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Multi-mirror UUID ingestion</span><span class="lang-ru" style="display:none">Синхронизация по UUID</span><span class="lang-uz" style="display:none">UUID bo‘yicha sinxronlash</span></h3>
+                                <span class="cs-code">apps/worker/ingest.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Stations are ingested across multiple mirrors using a stable UUID key. Only changed metadata gets updated, while stations removed from upstream sources are archived instead of breaking existing references.</span><span class="lang-ru" lang="ru" style="display:none">Станции синхронизируются из нескольких зеркал по стабильному UUID. Обновляются только изменившиеся поля, а исчезнувшие из источника станции архивируются.</span><span class="lang-uz" lang="uz" style="display:none">Stansiyalar bir nechta manbadan barqaror UUID bo‘yicha sinxronlanadi. Faqat o‘zgargan ma’lumot yangilanadi, manbadan yo‘qolgan stansiyalar esa arxivlanadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Archiving removed stations instead of deleting rows keeps historical references and stats consistent across mirror syncs.</span><span class="lang-ru" lang="ru" style="display:none">Архивация исчезнувших станций вместо удаления сохраняет целостность ссылок и статистики.</span><span class="lang-uz" lang="uz" style="display:none">Yo‘qolgan stansiyalarni o‘chirmasdan arxivlash havolalar va tarixni buzmaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/whost.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> WHost</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/subtitr-bot.html">Subtitr Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>apps/api/app/routers/stream_proxy.py</td>
+                                    <td><span class="lang-en" lang="en">HMAC-gated async proxy with Origin/Referer and Redis limits</span><span class="lang-ru" lang="ru" style="display:none">HMAC-прокси с проверкой Origin/Referer и лимитами Redis</span><span class="lang-uz" lang="uz" style="display:none">HMAC tokenli, Origin/Referer va Redis limitli proksi</span></td>
+                                    <td>FastAPI · httpx</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/api/app/utils/ssrf_guard.py</td>
+                                    <td><span class="lang-en" lang="en">IPv4/IPv6 DNS resolution and private-range blocklist</span><span class="lang-ru" lang="ru" style="display:none">DNS-резолв и блокировка локальных IPv4/IPv6</span><span class="lang-uz" lang="uz" style="display:none">IPv4/IPv6 DNS tekshiruv va bloklash ro‘yxati</span></td>
+                                    <td>Security · async</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/worker/health_checker.py</td>
+                                    <td><span class="lang-en" lang="en">30-way parallel byte-level stream checker with backoff</span><span class="lang-ru" lang="ru" style="display:none">30-поточная проверка байтов потока с backoff</span><span class="lang-uz" lang="uz" style="display:none">Backoff va audio bayt tekshiruvli 30x worker</span></td>
+                                    <td>asyncio</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/worker/ingest.py</td>
+                                    <td><span class="lang-en" lang="en">Multi-mirror UUID station sync and archival logic</span><span class="lang-ru" lang="ru" style="display:none">Синхронизация станций по UUID и архивация</span><span class="lang-uz" lang="uz" style="display:none">UUID bo‘yicha ko‘p manbali sinxron va arxivlash</span></td>
+                                    <td>SQLAlchemy async</td>
+                                </tr>
+                                <tr>
+                                    <td>infra/radioglobe-worker.service</td>
+                                    <td><span class="lang-en" lang="en">systemd unit managing the background worker lifecycle</span><span class="lang-ru" lang="ru" style="display:none">systemd-сервис для фонового worker</span><span class="lang-uz" lang="uz" style="display:none">Fon worker ni boshqaruvchi systemd servisi</span></td>
+                                    <td>systemd</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Redirect to 127.0.0.1 / ::1</span><span class="lang-ru" style="display:none">Redirect на 127.0.0.1 / ::1</span><span class="lang-uz" style="display:none">127.0.0.1 / ::1 ga redirect</span></h3>
+                            <p><span class="lang-en" lang="en"><code>_open_upstream()</code> re-runs <code>ssrf_guard.py</code> on every redirect target before connecting.</span><span class="lang-ru" lang="ru" style="display:none"><code>_open_upstream()</code> повторно запускает <code>ssrf_guard.py</code> перед каждым переходом.</span><span class="lang-uz" lang="uz" style="display:none"><code>_open_upstream()</code> har bir redirect manzilini ulanishdan oldin qayta tekshiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">HTTP 200 with empty body</span><span class="lang-ru" style="display:none">HTTP 200 с пустым ответом</span><span class="lang-uz" style="display:none">Bo‘sh HTTP 200 javob</span></h3>
+                            <p><span class="lang-en" lang="en">Worker verifies real audio bytes; five consecutive failures disable the stream automatically.</span><span class="lang-ru" lang="ru" style="display:none">Worker проверяет реальные аудиобайты; 5 ошибок подряд отключают поток.</span><span class="lang-uz" lang="uz" style="display:none">Worker audio baytini tekshiradi; 5 ta ketma-ket xatoda oqim o‘chadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Too many streams from 1 IP</span><span class="lang-ru" style="display:none">Слишком много потоков с IP</span><span class="lang-uz" style="display:none">1 IP dan ko‘p ulanish</span></h3>
+                            <p><span class="lang-en" lang="en">Redis concurrency counters cap simultaneous relays per client IP.</span><span class="lang-ru" lang="ru" style="display:none">Счётчики Redis ограничивают число одновременных потоков на один IP.</span><span class="lang-uz" lang="uz" style="display:none">Redis hisoblagichi bitta IP uchun parallel oqimlarni cheklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Mirror temporarily down</span><span class="lang-ru" style="display:none">Сбой одного зеркала</span><span class="lang-uz" style="display:none">Manbadagi vaqtinchalik uzilish</span></h3>
+                            <p><span class="lang-en" lang="en">Multi-mirror ingestion keeps metadata stable by matching stations on UUID.</span><span class="lang-ru" lang="ru" style="display:none">Синхронизация по нескольким зеркалам опирается на стабильный UUID.</span><span class="lang-uz" lang="uz" style="display:none">Ko‘p manbali sinxron stansiyalarni barqaror UUID bilan ushlab qoladi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">The FastAPI proxy eliminates browser mixed-content errors without turning the server into an open relay. Combined with the 30-way health checker and UUID sync pipeline, the station catalog stays clean and responsive under continuous background updates.</span><span class="lang-ru" lang="ru" style="display:none">Прокси на FastAPI убирает ошибки mixed-content без риска открытого ретранслятора. В связке с параллельной проверкой 30 потоков и синхронизацией по UUID каталог остаётся чистым и актуальным.</span><span class="lang-uz" lang="uz" style="display:none">FastAPI proksi serverni ochiq relay’ga aylantirmasdan mixed-content muammosini yechadi. 30 ta parallel tekshiruv va UUID sinxronizatsiyasi bilan katalog doim toza va dolzarb qoladi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + background worker (infra/radioglobe-worker.service).</span><span class="lang-ru" style="display:none">FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + фоновый worker (infra/radioglobe-worker.service).</span><span class="lang-uz" style="display:none">FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + fon worker (infra/radioglobe-worker.service).</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/whost.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">WHost</span>
+                <span class="cs-pager-stack">Python · Django · DRF · django-allauth</span>
+            </a>
+            <a href="/projects/subtitr-bot.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Subtitr Bot</span>
+                <span class="cs-pager-stack">Python · aiogram · Celery · PostgreSQL · FFmpeg · Groq Whisper</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

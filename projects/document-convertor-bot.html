@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,59 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 07 / 11</span><span class="lang-ru" style="display:none">КЕЙС 07 / 11</span><span class="lang-uz" style="display:none">TAHLIL 07 / 11</span></span>
                 <h1><span class="lang-en" lang="en">Document Convertor Bot</span><span class="lang-ru" lang="ru" style="display:none">Бот конвертации документов</span><span class="lang-uz" lang="uz" style="display:none">Hujjat Konvertor Bot</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Python (aiogram 3) document conversion backend migrated from PHP: handles image/file to PDF/ZIP, Office to PDF, PDF/DOCX conversion, OCR, merge, split and watermarking.</span><span class="lang-ru" lang="ru" style="display:none">Backend конвертации документов на Python (aiogram 3), перенесённый с PHP: PDF/ZIP, Office → PDF, PDF ↔ DOCX, OCR, объединение, разделение и водяные знаки.</span><span class="lang-uz" lang="uz" style="display:none">PHP dan Python (aiogram 3) ga ko‘chirilgan hujjat konvertatsiya backendi: PDF/ZIP, Office → PDF, PDF ↔ DOCX, OCR, birlashtirish, qirqish va watermark.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/02-docforge-converter" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/document-convertor.jpg" alt="Document Convertor Bot" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Document conversion suite · PyMuPDF, LibreOffice & Tesseract OCR</span><span class="lang-ru" style="display:none">Конвертер документов · PyMuPDF, LibreOffice и Tesseract OCR</span><span class="lang-uz" style="display:none">Hujjat konvertori · PyMuPDF, LibreOffice va Tesseract OCR</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">LibreOffice timeout</span><span class="lang-ru" style="display:none">Таймаут LibreOffice</span><span class="lang-uz" style="display:none">LibreOffice limiti</span></dt>
+                <dd>120s</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">uzb · rus · eng models</span><span class="lang-ru" style="display:none">Модели uzb · rus · eng</span><span class="lang-uz" style="display:none">uzb · rus · eng OCR</span></dt>
+                <dd>3 OCR</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Non-blocking executor</span><span class="lang-ru" style="display:none">Без блокировки бота</span><span class="lang-uz" style="display:none">Event-loopdan tashqarida</span></dt>
+                <dd>Off-loop</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">asyncpg migration</span><span class="lang-ru" style="display:none">Миграция на asyncpg</span><span class="lang-uz" style="display:none">asyncpg migratsiyasi</span></dt>
+                <dd>PG</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · aiogram 3 · PostgreSQL (asyncpg) · PyMuPDF · LibreOffice · Tesseract OCR</dd>
@@ -79,33 +123,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Migration</span><span class="lang-ru" style="display:none">Миграция</span><span class="lang-uz" style="display:none">Migratsiya</span></dt>
-                        <dd><span class="lang-en">PHP/MySQL → Python/PG</span><span class="lang-ru" style="display:none">PHP/MySQL → Python/PG</span><span class="lang-uz" style="display:none">PHP/MySQL → Python/PG</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/02-docforge-converter" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html" class="current" aria-current="page"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Running LibreOffice, Tesseract OCR and PDF transformations inside an async Telegram bot creates CPU blocking, timeout and migration challenges:</span><span class="lang-ru" lang="ru" style="display:none">Запуск LibreOffice, Tesseract OCR и преобразований PDF внутри асинхронного бота создаёт блокировки CPU, таймауты и задачи миграции данных:</span><span class="lang-uz" lang="uz" style="display:none">Asinxron Telegram bot ichida LibreOffice, Tesseract OCR va PDF amallarini bajarish CPU bloklanishi, timeout va migratsiya muammolarini keltiradi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Synchronous subprocess conversions (LibreOffice/OCR) block the aiogram event loop unless explicitly pushed off-loop with strict timeouts.</span><span class="lang-ru" lang="ru" style="display:none">Синхронные запуски LibreOffice и OCR блокируют event-loop aiogram, если не выносить их в отдельный поток с таймаутами.</span><span class="lang-uz" lang="uz" style="display:none">LibreOffice va OCR kabi og‘ir jarayonlar timeout bilan event-loop’dan tashqariga chiqarilmasa bot qotib qoladi.</span></li>
-                    <li><span class="lang-en" lang="en">Historical users and records lived in a legacy PHP/MySQL bot and needed a one-time transfer to PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none">Существующие пользователи и данные находились в старом PHP/MySQL-боте и требовали переноса в PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Oldingi PHP/MySQL botdagi foydalanuvchilar va yozuvlarni PostgreSQL ga bir martalik ko‘chirish kerak edi.</span></li>
-                    <li><span class="lang-en" lang="en">Administrative statistics, broadcasts and settings had to live in a clean web panel rather than cluttering the bot menu.</span><span class="lang-ru" lang="ru" style="display:none">Статистика, рассылки и настройки должны быть вынесены в отдельную веб-админку, а не перегружать меню бота.</span><span class="lang-uz" lang="uz" style="display:none">Statistika, xabar yuborish va sozlamalar bot menyusini og‘irlashtirmasdan saytdagi admin panelda (/docs/admin) turishi kerak edi.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Running LibreOffice, Tesseract OCR and PDF transformations inside an async Telegram bot creates CPU blocking, timeout and migration challenges:</span><span class="lang-ru" lang="ru" style="display:none">Запуск LibreOffice, Tesseract OCR и преобразований PDF внутри асинхронного бота создаёт блокировки CPU, таймауты и задачи миграции данных:</span><span class="lang-uz" lang="uz" style="display:none">Asinxron Telegram bot ichida LibreOffice, Tesseract OCR va PDF amallarini bajarish CPU bloklanishi, timeout va migratsiya muammolarini keltiradi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Blocking subprocess calls</span><span class="lang-ru" style="display:none">Блокирующие процессы</span><span class="lang-uz" style="display:none">Jarayon event-loopni qotirishi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Synchronous subprocess conversions (LibreOffice/OCR) block the aiogram event loop unless explicitly pushed off-loop with strict timeouts.</span><span class="lang-ru" lang="ru" style="display:none">Синхронные запуски LibreOffice и OCR блокируют event-loop aiogram, если не выносить их в отдельный поток с таймаутами.</span><span class="lang-uz" lang="uz" style="display:none">LibreOffice va OCR kabi og‘ir jarayonlar timeout bilan event-loop’dan tashqariga chiqarilmasa bot qotib qoladi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Legacy MySQL data transfer</span><span class="lang-ru" style="display:none">Перенос старой базы</span><span class="lang-uz" style="display:none">Eski MySQL ma’lumotlari</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Historical users and records lived in a legacy PHP/MySQL bot and needed a one-time transfer to PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none">Существующие пользователи и данные находились в старом PHP/MySQL-боте и требовали переноса в PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Oldingi PHP/MySQL botdagi foydalanuvchilar va yozuvlarni PostgreSQL ga bir martalik ko‘chirish kerak edi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Admin surface separation</span><span class="lang-ru" style="display:none">Отдельная веб-админка</span><span class="lang-uz" style="display:none">Admin panelni ajratish</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Administrative statistics, broadcasts and settings had to live in a clean web panel rather than cluttering the bot menu.</span><span class="lang-ru" lang="ru" style="display:none">Статистика, рассылки и настройки должны быть вынесены в отдельную веб-админку, а не перегружать меню бота.</span><span class="lang-uz" lang="uz" style="display:none">Statistika, xabar yuborish va sozlamalar bot menyusini og‘irlashtirmasdan saytdagi admin panelda (/docs/admin) turishi kerak edi.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 225" role="img" aria-label="Document Convertor Bot architecture: aiogram handlers offload conversions to services/converter.py using PyMuPDF, LibreOffice and Tesseract, backed by PostgreSQL and web admin">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 225" role="img" aria-label="Document Convertor Bot architecture: aiogram handlers offload conversions to services/converter.py using PyMuPDF, LibreOffice and Tesseract, backed by PostgreSQL and web admin">
+            <defs><pattern id="document-convertor-bot-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="dc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +192,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="225" fill="#000"/>
+            <rect width="860" height="225" fill="#080808"/><rect width="860" height="225" fill="url(#document-convertor-bot-dot)"/>
             <rect x="16" y="68" width="158" height="86" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="95" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">File Handlers</text><text x="95" y="120" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">handlers/file_handlers.py</text><text x="95" y="138" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">uz / ru / en · utils.py</text>
             <rect x="218" y="60" width="210" height="102" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
@@ -132,67 +211,195 @@
             <line x1="650" y1="62" x2="691" y2="62" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#dc-d)"/>
             <line x1="650" y1="164" x2="691" y2="164" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#dc-d)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">Heavy conversion calls stay isolated behind services/converter.py with explicit timeouts while admin controls run at /docs/admin.</span><span class="lang-ru" style="display:none">Тяжёлые конвертации изолированы в services/converter.py с явным таймаутом, а админка работает отдельно на /docs/admin.</span><span class="lang-uz" style="display:none">Og‘ir konvertatsiyalar services/converter.py ichida timeout bilan ajratilgan; admin panel alohida /docs/admin da ishlaydi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Dedicated conversion service</span><span class="lang-ru" style="display:none">Изолированный сервис конвертации</span><span class="lang-uz" style="display:none">Alohida konvertatsiya servisi</span></h3>
-                            <span class="cs-code">services/converter.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en">Dedicated functions (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) run heavy work off the event loop.</span><span class="lang-ru" lang="ru" style="display:none">Отдельные функции (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) выполняют работу вне event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Alohida funksiyalar (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) og‘ir ishlarni event-loop’dan tashqarida bajaradi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Trilingual OCR & templates</span><span class="lang-ru" style="display:none">Трёхъязычный OCR и шаблоны</span><span class="lang-uz" style="display:none">Uch tilli OCR va shablon</span></h3>
-                            <span class="cs-code">Tesseract · services/lang.py</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">Heavy conversion calls stay isolated behind services/converter.py with explicit timeouts while admin controls run at /docs/admin.</span><span class="lang-ru" style="display:none">Тяжёлые конвертации изолированы в services/converter.py с явным таймаутом, а админка работает отдельно на /docs/admin.</span><span class="lang-uz" style="display:none">Og‘ir konvertatsiyalar services/converter.py ichida timeout bilan ajratilgan; admin panel alohida /docs/admin da ishlaydi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">File validation</span><span class="lang-ru" style="display:none">Приём и проверка</span><span class="lang-uz" style="display:none">Fayl qabuli</span></h3>
+                            <span class="cs-flow-mod">handlers/file_handlers.py</span>
+                            <p><span class="lang-en" lang="en">Checks subscription, selected language (uz/ru/en) and requested conversion mode.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет подписку, язык (uz/ru/en) и выбранный режим конвертации.</span><span class="lang-uz" lang="uz" style="display:none">Obuna, til (uz/ru/en) va konvertatsiya rejimini tekshiradi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">OCR extracts text in Uzbek, Russian and English (<code>uzb+rus+eng</code>) straight into editable DOCX files, paired with trilingual bot menus and a built-in university title-page template (<code>assets/tuit_titul.docx</code>).</span><span class="lang-ru" lang="ru" style="display:none">OCR распознаёт узбекский, русский и английский (<code>uzb+rus+eng</code>) прямо в DOCX; интерфейс локализован на три языка и включает шаблон титульного листа (<code>assets/tuit_titul.docx</code>).</span><span class="lang-uz" lang="uz" style="display:none">OCR o‘zbek, rus va ingliz tillarini (<code>uzb+rus+eng</code>) to‘g‘ridan-to‘g‘ri DOCX ga o‘giradi; bot uch tilni va <code>assets/tuit_titul.docx</code> shablonini qo‘llaydi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">MySQL → PostgreSQL & web admin</span><span class="lang-ru" style="display:none">Миграция в PostgreSQL и веб-админка</span><span class="lang-uz" style="display:none">PostgreSQL migratsiya va web admin</span></h3>
-                            <span class="cs-code">import_mysql_dump.py · web/admin.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Off-loop worker</span><span class="lang-ru" style="display:none">Фоновое выполнение</span><span class="lang-uz" style="display:none">Tashqi oqimda ijro</span></h3>
+                            <span class="cs-flow-mod">services/converter.py</span>
+                            <p><span class="lang-en" lang="en">Runs PyMuPDF, pdf2docx, LibreOffice or Tesseract outside the aiogram event loop.</span><span class="lang-ru" lang="ru" style="display:none">Выполняет PyMuPDF, pdf2docx, LibreOffice и Tesseract вне event-loop.</span><span class="lang-uz" lang="uz" style="display:none">PyMuPDF, pdf2docx, LibreOffice va Tesseract ni event-loop’dan tashqarida ishlatadi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>import_mysql_dump.py</code> performs a one-time transfer into <code>asyncpg</code> PostgreSQL, while <code>web/admin.py</code> serves statistics, user management and broadcasts at <code>/docs/admin</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>import_mysql_dump.py</code> разово переносит данные в PostgreSQL (<code>asyncpg</code>), а <code>web/admin.py</code> обслуживает статистику, пользователей и рассылки на <code>/docs/admin</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>import_mysql_dump.py</code> eski bazani <code>asyncpg</code> PostgreSQL ga ko‘chiradi; <code>web/admin.py</code> esa statistika va xabarlarni <code>/docs/admin</code> da boshqaradi.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">Post-processing</span><span class="lang-ru" style="display:none">Постобработка</span><span class="lang-uz" style="display:none">Qayta ishlash</span></h3>
+                            <span class="cs-flow-mod">merge · split · watermark</span>
+                            <p><span class="lang-en" lang="en">Applies ZIP bundling, page range splits, watermarks or DOCX template styling.</span><span class="lang-ru" lang="ru" style="display:none">Собирает ZIP, режет страницы, ставит водяные знаки или шаблон DOCX.</span><span class="lang-uz" lang="uz" style="display:none">ZIP yig‘ish, sahifa qirqish, watermark yoki DOCX shablonini qo‘llaydi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Delivery & stats</span><span class="lang-ru" style="display:none">Выдача и статистика</span><span class="lang-uz" style="display:none">Yetkazish va hisob</span></h3>
+                            <span class="cs-flow-mod">core/database.py · admin.py</span>
+                            <p><span class="lang-en" lang="en">Returns converted file to Telegram and logs usage to PostgreSQL for /docs/admin.</span><span class="lang-ru" lang="ru" style="display:none">Возвращает файл в Telegram и пишет статистику в PostgreSQL для /docs/admin.</span><span class="lang-uz" lang="uz" style="display:none">Tayyor faylni qaytaradi va /docs/admin statistikasini PostgreSQL ga yozadi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Replaced the legacy PHP bot with a single async Python deployment bundling polling, web admin, PostgreSQL and reproducible VPS setup via deploy.sh.</span><span class="lang-ru" lang="ru" style="display:none">Старый PHP-бот заменён единым асинхронным Python-сервисом с polling, веб-админкой, PostgreSQL и автоматической установкой через deploy.sh.</span><span class="lang-uz" lang="uz" style="display:none">Eski PHP bot polling, web admin, PostgreSQL va tayyor deploy.sh bilan ishlaydigan zamonaviy Python tizimga ko‘chirildi.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Dedicated conversion service</span><span class="lang-ru" style="display:none">Изолированный сервис конвертации</span><span class="lang-uz" style="display:none">Alohida konvertatsiya servisi</span></h3>
+                                <span class="cs-code">services/converter.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Dedicated functions (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) run heavy work off the event loop.</span><span class="lang-ru" lang="ru" style="display:none">Отдельные функции (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) выполняют работу вне event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Alohida funksiyalar (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) og‘ir ishlarni event-loop’dan tashqarida bajaradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Offloading LibreOffice to subprocesses with a 120s timeout trades peak parallel throughput for predictable RAM and zero event-loop freezes.</span><span class="lang-ru" lang="ru" style="display:none">Вынос LibreOffice в подпроцессы с таймаутом 120с ограничивает параллельность, но бережёт RAM и не вешает бот.</span><span class="lang-uz" lang="uz" style="display:none">LibreOffice ni 120s timeout bilan alohida jarayonga chiqarish RAM ni asraydi va bot qotib qolishini yo‘qotadi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Trilingual OCR & templates</span><span class="lang-ru" style="display:none">Трёхъязычный OCR и шаблоны</span><span class="lang-uz" style="display:none">Uch tilli OCR va shablon</span></h3>
+                                <span class="cs-code">Tesseract · services/lang.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">OCR extracts text in Uzbek, Russian and English (<code>uzb+rus+eng</code>) straight into editable DOCX files, paired with trilingual bot menus and a built-in university title-page template (<code>assets/tuit_titul.docx</code>).</span><span class="lang-ru" lang="ru" style="display:none">OCR распознаёт узбекский, русский и английский (<code>uzb+rus+eng</code>) прямо в DOCX; интерфейс локализован на три языка и включает шаблон титульного листа (<code>assets/tuit_titul.docx</code>).</span><span class="lang-uz" lang="uz" style="display:none">OCR o‘zbek, rus va ingliz tillarini (<code>uzb+rus+eng</code>) to‘g‘ridan-to‘g‘ri DOCX ga o‘giradi; bot uch tilni va <code>assets/tuit_titul.docx</code> shablonini qo‘llaydi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Bundling three Tesseract packs (<code>uzb+rus+eng</code>) increases container/disk footprint, but makes OCR accurate across local documents.</span><span class="lang-ru" lang="ru" style="display:none">Три пакета Tesseract (<code>uzb+rus+eng</code>) занимают больше места, зато точно читают местные документы.</span><span class="lang-uz" lang="uz" style="display:none">3 ta Tesseract til paketi (<code>uzb+rus+eng</code>) ko‘proq joy oladi, lekin mahalliy hujjatlarni aniq o‘qiydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">MySQL → PostgreSQL & web admin</span><span class="lang-ru" style="display:none">Миграция в PostgreSQL и веб-админка</span><span class="lang-uz" style="display:none">PostgreSQL migratsiya va web admin</span></h3>
+                                <span class="cs-code">import_mysql_dump.py · web/admin.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>import_mysql_dump.py</code> performs a one-time transfer into <code>asyncpg</code> PostgreSQL, while <code>web/admin.py</code> serves statistics, user management and broadcasts at <code>/docs/admin</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>import_mysql_dump.py</code> разово переносит данные в PostgreSQL (<code>asyncpg</code>), а <code>web/admin.py</code> обслуживает статистику, пользователей и рассылки на <code>/docs/admin</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>import_mysql_dump.py</code> eski bazani <code>asyncpg</code> PostgreSQL ga ko‘chiradi; <code>web/admin.py</code> esa statistika va xabarlarni <code>/docs/admin</code> da boshqaradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Hosting the admin panel at <code>/docs/admin</code> keeps bot menus clean and minimal for everyday users.</span><span class="lang-ru" lang="ru" style="display:none">Вынос админки на <code>/docs/admin</code> оставляет меню бота простым для обычных пользователей.</span><span class="lang-uz" lang="uz" style="display:none">Admin panelni <code>/docs/admin</code> ga chiqarish bot menyusini sodda saqlaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/wstore.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> WStore</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/kino-bot.html">Kino Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>services/converter.py</td>
+                                    <td><span class="lang-en" lang="en">PDF, DOCX, Office, ZIP, watermark and OCR converters</span><span class="lang-ru" lang="ru" style="display:none">Конвертеры PDF, DOCX, Office, ZIP, watermark и OCR</span><span class="lang-uz" lang="uz" style="display:none">PDF, DOCX, Office, ZIP, watermark va OCR modullari</span></td>
+                                    <td>PyMuPDF · LibreOffice</td>
+                                </tr>
+                                <tr>
+                                    <td>handlers/file_handlers.py</td>
+                                    <td><span class="lang-en" lang="en">Routes uploads into conversion pipelines safely</span><span class="lang-ru" lang="ru" style="display:none">Маршрутизирует входящие файлы в конвертер</span><span class="lang-uz" lang="uz" style="display:none">Kelgan fayllarni kerakli konvertorga yo‘naltiradi</span></td>
+                                    <td>aiogram 3</td>
+                                </tr>
+                                <tr>
+                                    <td>core/database.py</td>
+                                    <td><span class="lang-en" lang="en">Async PostgreSQL schema and user/stat queries</span><span class="lang-ru" lang="ru" style="display:none">Асинхронная схема и запросы PostgreSQL</span><span class="lang-uz" lang="uz" style="display:none">Asinxron PostgreSQL sxemasi va so‘rovlar</span></td>
+                                    <td>asyncpg</td>
+                                </tr>
+                                <tr>
+                                    <td>import_mysql_dump.py</td>
+                                    <td><span class="lang-en" lang="en">One-time migration script from legacy MySQL dump</span><span class="lang-ru" lang="ru" style="display:none">Разовый перенос данных из старого MySQL-дампа</span><span class="lang-uz" lang="uz" style="display:none">Eski MySQL bazadan bir martalik ko‘chirish</span></td>
+                                    <td>Migration</td>
+                                </tr>
+                                <tr>
+                                    <td>web/admin.py</td>
+                                    <td><span class="lang-en" lang="en">Web admin dashboard at /docs/admin</span><span class="lang-ru" lang="ru" style="display:none">Веб-панель администратора на /docs/admin</span><span class="lang-uz" lang="uz" style="display:none">/docs/admin manzilidagi web admin panel</span></td>
+                                    <td>Web Admin</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Hung Office file</span><span class="lang-ru" style="display:none">Зависший файл Office</span><span class="lang-uz" style="display:none">Qotib qolgan Office fayl</span></h3>
+                            <p><span class="lang-en" lang="en"><code>office_to_pdf(timeout=120)</code> terminates stalled LibreOffice processes cleanly.</span><span class="lang-ru" lang="ru" style="display:none"><code>office_to_pdf(timeout=120)</code> принудительно завершает зависший LibreOffice.</span><span class="lang-uz" lang="uz" style="display:none"><code>office_to_pdf(timeout=120)</code> qotgan LibreOffice jarayonini xavfsiz to‘xtatadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Invalid PDF page range</span><span class="lang-ru" style="display:none">Неверный диапазон страниц</span><span class="lang-uz" style="display:none">Noto‘g‘ri sahifa oralig‘i</span></h3>
+                            <p><span class="lang-en" lang="en"><code>split_pdf()</code> validates start/end bounds before extracting pages.</span><span class="lang-ru" lang="ru" style="display:none"><code>split_pdf()</code> проверяет границы страниц до нарезки документа.</span><span class="lang-uz" lang="uz" style="display:none"><code>split_pdf()</code> qirqishdan oldin sahifa chegaralarini tekshiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Multilingual scans</span><span class="lang-ru" style="display:none">Смешанные сканы</span><span class="lang-uz" style="display:none">Aralash tilli skan</span></h3>
+                            <p><span class="lang-en" lang="en">Tesseract runs with <code>uzb+rus+eng</code> combined language data into editable DOCX.</span><span class="lang-ru" lang="ru" style="display:none">Tesseract запускается сразу с <code>uzb+rus+eng</code> и отдаёт редактируемый DOCX.</span><span class="lang-uz" lang="uz" style="display:none">Tesseract <code>uzb+rus+eng</code> bilan ishlab tahrirlanadigan DOCX qaytaradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Unjoined sponsor channels</span><span class="lang-ru" style="display:none">Проверка подписки</span><span class="lang-uz" style="display:none">Majburiy obuna</span></h3>
+                            <p><span class="lang-en" lang="en"><code>services/utils.py</code> verifies membership prior to consuming server conversion CPU.</span><span class="lang-ru" lang="ru" style="display:none"><code>services/utils.py</code> проверяет подписку до запуска ресурсоёмкой конвертации.</span><span class="lang-uz" lang="uz" style="display:none"><code>services/utils.py</code> konvertatsiyadan oldin obunani tekshiradi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Replaced the legacy PHP bot with a single async Python deployment bundling polling, web admin, PostgreSQL and reproducible VPS setup via deploy.sh.</span><span class="lang-ru" lang="ru" style="display:none">Старый PHP-бот заменён единым асинхронным Python-сервисом с polling, веб-админкой, PostgreSQL и автоматической установкой через deploy.sh.</span><span class="lang-uz" lang="uz" style="display:none">Eski PHP bot polling, web admin, PostgreSQL va tayyor deploy.sh bilan ishlaydigan zamonaviy Python tizimga ko‘chirildi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Single run.py combining aiogram 3 polling + web admin (/docs/admin) + asyncpg PostgreSQL via deploy.sh.</span><span class="lang-ru" style="display:none">run.py (aiogram 3 + веб-админка /docs/admin) + PostgreSQL asyncpg через deploy.sh.</span><span class="lang-uz" style="display:none">deploy.sh orqali o‘rnatiladigan run.py (aiogram 3 + /docs/admin) va asyncpg PostgreSQL.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/wstore.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">WStore</span>
+                <span class="cs-pager-stack">Python · Django · PostgreSQL · Click · Oracle Cloud VPS</span>
+            </a>
+            <a href="/projects/kino-bot.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Kino Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · PostgreSQL (asyncpg) · TMDB API · aiohttp</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

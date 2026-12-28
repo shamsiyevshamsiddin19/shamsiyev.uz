@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,59 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 01 / 11</span><span class="lang-ru" style="display:none">КЕЙС 01 / 11</span><span class="lang-uz" style="display:none">TAHLIL 01 / 11</span></span>
                 <h1><span class="lang-en" lang="en">Subtitr Bot</span><span class="lang-ru" lang="ru" style="display:none">Subtitr Bot</span><span class="lang-uz" lang="uz" style="display:none">Subtitr Bot</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Telegram bot and background video-processing pipeline that transcribes speech, translates lines, extracts vocabulary and burns dual-layer subtitles without blocking bot updates.</span><span class="lang-ru" lang="ru" style="display:none">Telegram-бот и фоновый конвейер обработки видео: распознаёт речь, переводит реплики, собирает словарь и накладывает двухслойные субтитры без блокировки бота.</span><span class="lang-uz" lang="uz" style="display:none">Nutqni matnga o‘giruvchi, tarjima qiluvchi, lug‘at ajratuvchi va bot ishini bloklamasdan ikki qatlamli subtitr chiqaruvchi Telegram bot va fon worker quvuri.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/08-captionflow-video-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/subtitr-bot.jpg" alt="Subtitr Bot" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Dual-layer subtitle pipeline · Bot, Celery worker and Mini App</span><span class="lang-ru" style="display:none">Конвейер двойных субтитров · Бот, Celery worker и Mini App</span><span class="lang-uz" style="display:none">Ikki qatlamli subtitr quvuri · Bot, Celery worker va Mini App</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Async worker queue</span><span class="lang-ru" style="display:none">Очередь задач</span><span class="lang-uz" style="display:none">Fon vazifalar navbati</span></dt>
+                <dd>Celery</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Groq speech-to-text</span><span class="lang-ru" style="display:none">Распознавание речи</span><span class="lang-uz" style="display:none">Nutqni matnga o‘girish</span></dt>
+                <dd>Whisper</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Bilingual subtitles</span><span class="lang-ru" style="display:none">Двойные субтитры</span><span class="lang-uz" style="display:none">Ikki qatlamli subtitr</span></dt>
+                <dd>2-Layer</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Floating vocab mode</span><span class="lang-ru" style="display:none">Плавающий словарь</span><span class="lang-uz" style="display:none">Suzuvchi lug‘at rejimi</span></dt>
+                <dd>Mini App</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · aiogram · Celery · PostgreSQL · FFmpeg · Groq Whisper</dd>
@@ -79,33 +123,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></dt>
-                        <dd><span class="lang-en">Bot · Worker · Mini App</span><span class="lang-ru" style="display:none">Бот · Worker · Mini App</span><span class="lang-uz" style="display:none">Bot · Worker · Mini App</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/08-captionflow-video-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html" class="current" aria-current="page"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Video transcription, translation and FFmpeg rendering take seconds to minutes per job. Handling them inside a Telegram bot required solving three bottlenecks:</span><span class="lang-ru" lang="ru" style="display:none">Распознавание речи, перевод и рендеринг через FFmpeg занимают от секунд до минут. Внутри Telegram-бота нужно было решить три узких места:</span><span class="lang-uz" lang="uz" style="display:none">Videoni transkripsiya, tarjima va FFmpeg orqali render qilish soniyalardan daqiqalargacha vaqt oladi. Bot ichida uchta asosiy muammoni hal qilish kerak edi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Long-running FFmpeg and Whisper calls would freeze polling updates for every other user if executed on the bot event loop.</span><span class="lang-ru" lang="ru" style="display:none">Долгие вызовы FFmpeg и Whisper заморозили бы обработку сообщений остальных пользователей в одном event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Uzoq davom etadigan FFmpeg va Whisper chaqiruvlari bitta event-loop’da qolsa, boshqa foydalanuvchilar javobsiz qoladi.</span></li>
-                    <li><span class="lang-en" lang="en">Each job creates large temporary video, audio and subtitle artifacts that quickly fill VPS disk space without deterministic cleanup.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача создаёт крупные временные видео-, аудио- и субтитр-файлы, которые быстро заполняют диск без надёжной очистки.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa katta vaqtinchalik video, audio va subtitr fayllarini yaratadi; tozalash bo‘lmasa server diski tez to‘ladi.</span></li>
-                    <li><span class="lang-en" lang="en">Tariffs, Click payments, Mini App access and repeated video URLs need consistent PostgreSQL state and result caching.</span><span class="lang-ru" lang="ru" style="display:none">Тарифы, оплаты Click, доступ к Mini App и повторные ссылки на видео требуют согласованного состояния в PostgreSQL и кеша результатов.</span><span class="lang-uz" lang="uz" style="display:none">Tariflar, Click to‘lovlari, Mini App ruxsati va takroriy video havolalari PostgreSQL holati hamda keshni talab qiladi.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Video transcription, translation and FFmpeg rendering take seconds to minutes per job. Handling them inside a Telegram bot required solving three bottlenecks:</span><span class="lang-ru" lang="ru" style="display:none">Распознавание речи, перевод и рендеринг через FFmpeg занимают от секунд до минут. Внутри Telegram-бота нужно было решить три узких места:</span><span class="lang-uz" lang="uz" style="display:none">Videoni transkripsiya, tarjima va FFmpeg orqali render qilish soniyalardan daqiqalargacha vaqt oladi. Bot ichida uchta asosiy muammoni hal qilish kerak edi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Event-loop starvation</span><span class="lang-ru" style="display:none">Блокировка event-loop</span><span class="lang-uz" style="display:none">Event-loop bloklanishi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Long-running FFmpeg and Whisper calls would freeze polling updates for every other user if executed on the bot event loop.</span><span class="lang-ru" lang="ru" style="display:none">Долгие вызовы FFmpeg и Whisper заморозили бы обработку сообщений остальных пользователей в одном event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Uzoq davom etadigan FFmpeg va Whisper chaqiruvlari bitta event-loop’da qolsa, boshqa foydalanuvchilar javobsiz qoladi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Unbounded disk growth</span><span class="lang-ru" style="display:none">Переполнение диска</span><span class="lang-uz" style="display:none">Disk to‘lib ketishi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Each job creates large temporary video, audio and subtitle artifacts that quickly fill VPS disk space without deterministic cleanup.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача создаёт крупные временные видео-, аудио- и субтитр-файлы, которые быстро заполняют диск без надёжной очистки.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa katta vaqtinchalik video, audio va subtitr fayllarini yaratadi; tozalash bo‘lmasa server diski tez to‘ladi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Shared billing & cache</span><span class="lang-ru" style="display:none">Общий биллинг и кеш</span><span class="lang-uz" style="display:none">Yagona to‘lov va kesh</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Tariffs, Click payments, Mini App access and repeated video URLs need consistent PostgreSQL state and result caching.</span><span class="lang-ru" lang="ru" style="display:none">Тарифы, оплаты Click, доступ к Mini App и повторные ссылки на видео требуют согласованного состояния в PostgreSQL и кеша результатов.</span><span class="lang-uz" lang="uz" style="display:none">Tariflar, Click to‘lovlari, Mini App ruxsati va takroriy video havolalari PostgreSQL holati hamda keshni talab qiladi.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 265" role="img" aria-label="Subtitr Bot architecture: Telegram bot and Mini App enqueue jobs to Celery workers using Whisper, translation, vocab and FFmpeg with PostgreSQL and cache">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 265" role="img" aria-label="Subtitr Bot architecture: Telegram bot and Mini App enqueue jobs to Celery workers using Whisper, translation, vocab and FFmpeg with PostgreSQL and cache">
+            <defs><pattern id="subtitr-bot-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="sb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +192,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="265" fill="#000"/>
+            <rect width="860" height="265" fill="#080808"/><rect width="860" height="265" fill="url(#subtitr-bot-dot)"/>
             <rect x="16" y="26" width="152" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="92" y="56" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Bot</text><text x="92" y="78" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bot/main.py</text><text x="92" y="96" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">handlers &amp; access.py</text>
             <rect x="16" y="154" width="152" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
@@ -135,67 +214,195 @@
             <line x1="630" y1="70" x2="671" y2="70" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sb-d)"/>
             <line x1="630" y1="194" x2="671" y2="194" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sb-d)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">Heavy media stages run inside Celery workers isolated by per-job directories, leaving the bot and Mini App responsive.</span><span class="lang-ru" style="display:none">Тяжёлая обработка видео вынесена в Celery worker с отдельными папками на задачу, чтобы бот и Mini App не тормозили.</span><span class="lang-uz" style="display:none">Og‘ir media bosqichlari alohida vazifa papkalariga ega Celery worker’da bajariladi; bot va Mini App tezkor qoladi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Staged async media pipeline</span><span class="lang-ru" style="display:none">Поэтапный конвейер обработки</span><span class="lang-uz" style="display:none">Bosqichli async media quvuri</span></h3>
-                            <span class="cs-code">worker/pipeline.py · celery_app.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>process_video()</code> and <code>process_video_modes()</code> split download, Groq Whisper transcription, translation, vocabulary extraction and subtitle rendering into discrete stages dispatched off the bot process.</span><span class="lang-ru" lang="ru" style="display:none"><code>process_video()</code> и <code>process_video_modes()</code> делят загрузку, транскрипцию Groq Whisper, перевод, извлечение словаря и рендер на отдельные этапы вне процесса бота.</span><span class="lang-uz" lang="uz" style="display:none"><code>process_video()</code> va <code>process_video_modes()</code> yuklash, Groq Whisper transkripsiya, tarjima, lug‘at ajratish va renderlashni bot jarayonidan tashqaridagi bosqichlarga ajratadi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Isolated job workspaces & cleanup</span><span class="lang-ru" style="display:none">Изоляция задач и очистка диска</span><span class="lang-uz" style="display:none">Alohida ish papkasi va tozalash</span></h3>
-                            <span class="cs-code">job_paths() · cleanup_all()</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">Heavy media stages run inside Celery workers isolated by per-job directories, leaving the bot and Mini App responsive.</span><span class="lang-ru" style="display:none">Тяжёлая обработка видео вынесена в Celery worker с отдельными папками на задачу, чтобы бот и Mini App не тормозили.</span><span class="lang-uz" style="display:none">Og‘ir media bosqichlari alohida vazifa papkalariga ega Celery worker’da bajariladi; bot va Mini App tezkor qoladi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Intake & quota</span><span class="lang-ru" style="display:none">Приём и лимит</span><span class="lang-uz" style="display:none">Qabul va kvota</span></h3>
+                            <span class="cs-flow-mod">bot/handlers · access.py</span>
+                            <p><span class="lang-en" lang="en">Validates Telegram file or YouTube link and checks user tariff before enqueueing.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет файл или ссылку YouTube и тариф пользователя до постановки в очередь.</span><span class="lang-uz" lang="uz" style="display:none">Fayl yoki YouTube havola va foydalanuvchi tarifini tekshirib navbatga qo‘yadi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Every processing run gets its own directory layout via <code>job_paths(job_id)</code>. After delivery or failure, <code>cleanup_all(job_id)</code> removes temporary audio, video and ASS artifacts so disk usage stays bounded.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача получает отдельную рабочую папку через <code>job_paths(job_id)</code>. После завершения или ошибки <code>cleanup_all(job_id)</code> удаляет временные файлы.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa <code>job_paths(job_id)</code> orqali o‘z papkasini oladi. Yuborilgandan yoki xatodan keyin <code>cleanup_all(job_id)</code> vaqtinchalik fayllarni tozalaydi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Tariffs, Click & Mini App backend</span><span class="lang-ru" style="display:none">Тарифы, Click и Mini App</span><span class="lang-uz" style="display:none">Tariflar, Click va Mini App</span></h3>
-                            <span class="cs-code">web/click.py · miniapp.py · access.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">STT & translation</span><span class="lang-ru" style="display:none">STT и перевод</span><span class="lang-uz" style="display:none">STT va tarjima</span></h3>
+                            <span class="cs-flow-mod">transcribe.py · translate.py</span>
+                            <p><span class="lang-en" lang="en">Runs Groq Whisper transcription, cleans cues, translates and builds vocabulary data.</span><span class="lang-ru" lang="ru" style="display:none">Запускает Groq Whisper, очищает тайминги, переводит и собирает словарь.</span><span class="lang-uz" lang="uz" style="display:none">Groq Whisper orqali matn oladi, vaqtlarni tozalaydi, tarjima va lug‘at tuzadi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Usage limits, tariffs and Click payment callbacks share the same PostgreSQL CRUD layer as the Mini App and floating vocabulary viewer, with cached intermediate outputs in <code>worker/cache.py</code>.</span><span class="lang-ru" lang="ru" style="display:none">Лимиты, тарифы и коллбэки Click используют общий слой PostgreSQL вместе с Mini App и плавающим словарём, а промежуточные результаты кешируются в <code>worker/cache.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Limitlar, tariflar va Click to‘lovlari Mini App hamda suzuvchi lug‘at bilan bitta PostgreSQL qatlamidan foydalanadi; oraliq natijalar <code>worker/cache.py</code> da saqlanadi.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">Subtitle render</span><span class="lang-ru" style="display:none">Рендер субтитров</span><span class="lang-uz" style="display:none">Subtitr renderlash</span></h3>
+                            <span class="cs-flow-mod">substyle.py · ffmpeg_utils.py</span>
+                            <p><span class="lang-en" lang="en">Formats dual-layer ASS styles and executes FFmpeg inside an isolated job folder.</span><span class="lang-ru" lang="ru" style="display:none">Собирает стили ASS и запускает FFmpeg в отдельной папке задачи.</span><span class="lang-uz" lang="uz" style="display:none">Ikki qatlamli ASS uslubini tayyorlab, alohida papkada FFmpeg ni ishga tushiradi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Delivery & cleanup</span><span class="lang-ru" style="display:none">Выдача и очистка</span><span class="lang-uz" style="display:none">Yetkazish va tozalash</span></h3>
+                            <span class="cs-flow-mod">pipeline.py · cleanup_all()</span>
+                            <p><span class="lang-en" lang="en">Returns the video and Mini App vocab link, caches metadata and deletes temp files.</span><span class="lang-ru" lang="ru" style="display:none">Отправляет видео и ссылку на Mini App, кеширует метаданные и удаляет временные файлы.</span><span class="lang-uz" lang="uz" style="display:none">Video va Mini App havolasini yuboradi, natijani keshlaydi va vaqtinchalik fayllarni o‘chiradi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Separating Telegram handling from media workers keeps chat commands instant while supporting YouTube links, dual-layer subtitles, vocabulary export and paid tiers on one VPS.</span><span class="lang-ru" lang="ru" style="display:none">Разделение обработчиков Telegram и медиа-воркеров сохраняет мгновенный отклик бота при работе с YouTube, двойными субтитрами, словарём и тарифами на одном VPS.</span><span class="lang-uz" lang="uz" style="display:none">Telegram boshqaruvi va media worker’larni ajratish bitta VPS’da YouTube havolalari, ikki qatlamli subtitr, lug‘at va tariflar bilan ham tezkor javobni ta’minlaydi.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Staged async media pipeline</span><span class="lang-ru" style="display:none">Поэтапный конвейер обработки</span><span class="lang-uz" style="display:none">Bosqichli async media quvuri</span></h3>
+                                <span class="cs-code">worker/pipeline.py · celery_app.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>process_video()</code> and <code>process_video_modes()</code> split download, Groq Whisper transcription, translation, vocabulary extraction and subtitle rendering into discrete stages dispatched off the bot process.</span><span class="lang-ru" lang="ru" style="display:none"><code>process_video()</code> и <code>process_video_modes()</code> делят загрузку, транскрипцию Groq Whisper, перевод, извлечение словаря и рендер на отдельные этапы вне процесса бота.</span><span class="lang-uz" lang="uz" style="display:none"><code>process_video()</code> va <code>process_video_modes()</code> yuklash, Groq Whisper transkripsiya, tarjima, lug‘at ajratish va renderlashni bot jarayonidan tashqaridagi bosqichlarga ajratadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Separate Celery workers add queue setup overhead compared to asyncio tasks, but keep polling latency flat when multiple FFmpeg jobs run.</span><span class="lang-ru" lang="ru" style="display:none">Отдельный Celery worker требует настройки очереди, но сохраняет мгновенный отклик бота при параллельном рендере FFmpeg.</span><span class="lang-uz" lang="uz" style="display:none">Alohida Celery worker navbat sozlashni talab qiladi, ammo bir nechta FFmpeg vazifasida bot javobi sekinlashmaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Isolated job workspaces & cleanup</span><span class="lang-ru" style="display:none">Изоляция задач и очистка диска</span><span class="lang-uz" style="display:none">Alohida ish papkasi va tozalash</span></h3>
+                                <span class="cs-code">job_paths() · cleanup_all()</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Every processing run gets its own directory layout via <code>job_paths(job_id)</code>. After delivery or failure, <code>cleanup_all(job_id)</code> removes temporary audio, video and ASS artifacts so disk usage stays bounded.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача получает отдельную рабочую папку через <code>job_paths(job_id)</code>. После завершения или ошибки <code>cleanup_all(job_id)</code> удаляет временные файлы.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa <code>job_paths(job_id)</code> orqali o‘z papkasini oladi. Yuborilgandan yoki xatodan keyin <code>cleanup_all(job_id)</code> vaqtinchalik fayllarni tozalaydi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Deleting raw intermediates right after delivery trades instant re-encoding on old jobs for predictable disk usage on a compact VPS.</span><span class="lang-ru" lang="ru" style="display:none">Удаление исходников сразу после выдачи не даёт мгновенно перекодировать старую задачу, зато удерживает диск VPS в норме.</span><span class="lang-uz" lang="uz" style="display:none">Oraliq fayllarni darhol o‘chirish eski vazifani qayta kodlashni sekinlashtiradi, lekin kichik VPS diskini toza saqlaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Tariffs, Click & Mini App backend</span><span class="lang-ru" style="display:none">Тарифы, Click и Mini App</span><span class="lang-uz" style="display:none">Tariflar, Click va Mini App</span></h3>
+                                <span class="cs-code">web/click.py · miniapp.py · access.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Usage limits, tariffs and Click payment callbacks share the same PostgreSQL CRUD layer as the Mini App and floating vocabulary viewer, with cached intermediate outputs in <code>worker/cache.py</code>.</span><span class="lang-ru" lang="ru" style="display:none">Лимиты, тарифы и коллбэки Click используют общий слой PostgreSQL вместе с Mini App и плавающим словарём, а промежуточные результаты кешируются в <code>worker/cache.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Limitlar, tariflar va Click to‘lovlari Mini App hamda suzuvchi lug‘at bilan bitta PostgreSQL qatlamidan foydalanadi; oraliq natijalar <code>worker/cache.py</code> da saqlanadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Sharing one PostgreSQL CRUD layer avoids duplicating quota logic between the Telegram bot, Mini App and Click webhook handler.</span><span class="lang-ru" lang="ru" style="display:none">Единый слой CRUD в PostgreSQL исключает дублирование лимитов между ботом, Mini App и вебхуком Click.</span><span class="lang-uz" lang="uz" style="display:none">Bitta PostgreSQL CRUD qatlami bot, Mini App va Click webhook o‘rtasida kvota mantiqini takrorlamaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/radioglobe.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> RadioGlobe</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/student-services-bot.html">Student Services Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>worker/pipeline.py</td>
+                                    <td><span class="lang-en" lang="en">Orchestrates job directories, processing modes and cleanup</span><span class="lang-ru" lang="ru" style="display:none">Управляет папками задач, режимами обработки и очисткой</span><span class="lang-uz" lang="uz" style="display:none">Vazifa papkalari, ishlov rejimlari va tozalashni boshqaradi</span></td>
+                                    <td>Python · Celery</td>
+                                </tr>
+                                <tr>
+                                    <td>worker/transcribe.py</td>
+                                    <td><span class="lang-en" lang="en">Speech-to-text transcription and timestamped cues</span><span class="lang-ru" lang="ru" style="display:none">Транскрипция речи и тайминги реплик</span><span class="lang-uz" lang="uz" style="display:none">Nutqni matnga o‘girish va vaqt belgilari</span></td>
+                                    <td>Groq Whisper</td>
+                                </tr>
+                                <tr>
+                                    <td>worker/substyle.py</td>
+                                    <td><span class="lang-en" lang="en">Dual-layer ASS subtitle styling and FFmpeg helpers</span><span class="lang-ru" lang="ru" style="display:none">Оформление двухслойных ASS-субтитров и FFmpeg</span><span class="lang-uz" lang="uz" style="display:none">Ikki qatlamli ASS uslubi va FFmpeg yordamchilari</span></td>
+                                    <td>FFmpeg · ASS</td>
+                                </tr>
+                                <tr>
+                                    <td>web/miniapp.py</td>
+                                    <td><span class="lang-en" lang="en">Serves interactive subtitle and vocabulary Mini App API</span><span class="lang-ru" lang="ru" style="display:none">API интерактивного словаря и Mini App</span><span class="lang-uz" lang="uz" style="display:none">Interaktiv lug‘at va Mini App API</span></td>
+                                    <td>Web · HTTP</td>
+                                </tr>
+                                <tr>
+                                    <td>web/click.py</td>
+                                    <td><span class="lang-en" lang="en">Processes tariff payments and updates PostgreSQL usage</span><span class="lang-ru" lang="ru" style="display:none">Обрабатывает оплату тарифов и обновляет лимиты</span><span class="lang-uz" lang="uz" style="display:none">Tarif to‘lovlari va PostgreSQL limitlarini yangilaydi</span></td>
+                                    <td>Click API · PG</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Repeated YouTube URLs</span><span class="lang-ru" style="display:none">Повторные ссылки YouTube</span><span class="lang-uz" style="display:none">Takroriy YouTube havola</span></h3>
+                            <p><span class="lang-en" lang="en"><code>worker/cache.py</code> reuses previous outputs to avoid burning Whisper and translation tokens twice.</span><span class="lang-ru" lang="ru" style="display:none"><code>worker/cache.py</code> переиспользует прошлые результаты без повторного расхода токенов.</span><span class="lang-uz" lang="uz" style="display:none"><code>worker/cache.py</code> avvalgi natijani qayta ishlatib, Whisper va tarjima xarajatini tejaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Job fails mid-render</span><span class="lang-ru" style="display:none">Сбой во время рендера</span><span class="lang-uz" style="display:none">Render paytidagi xato</span></h3>
+                            <p><span class="lang-en" lang="en"><code>cleanup_all(job_id)</code> clears partial media artifacts so failed runs never leak disk space.</span><span class="lang-ru" lang="ru" style="display:none"><code>cleanup_all(job_id)</code> удаляет неполные файлы, чтобы ошибки не забивали диск.</span><span class="lang-uz" lang="uz" style="display:none"><code>cleanup_all(job_id)</code> chala fayllarni o‘chiradi va disk band bo‘lib qolmaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Long video duration</span><span class="lang-ru" style="display:none">Длинное видео</span><span class="lang-uz" style="display:none">Uzun video davomiyligi</span></h3>
+                            <p><span class="lang-en" lang="en"><code>access.py</code> and <code>worker/usage.py</code> enforce tariff limits before spawning expensive work.</span><span class="lang-ru" lang="ru" style="display:none"><code>access.py</code> и <code>worker/usage.py</code> проверяют лимиты тарифа до запуска обработки.</span><span class="lang-uz" lang="uz" style="display:none"><code>access.py</code> va <code>worker/usage.py</code> og‘ir ish boshlanishidan oldin tarif limitini tekshiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Relay/download failures</span><span class="lang-ru" style="display:none">Ошибки загрузки источника</span><span class="lang-uz" style="display:none">Yuklashdagi uzilish</span></h3>
+                            <p><span class="lang-en" lang="en">Fallback downloaders in <code>worker/rapidapi.py</code> and <code>home_relay.py</code> handle restricted sources.</span><span class="lang-ru" lang="ru" style="display:none">Резервные загрузчики в <code>worker/rapidapi.py</code> и <code>home_relay.py</code> обходят ограничения.</span><span class="lang-uz" lang="uz" style="display:none"><code>worker/rapidapi.py</code> va <code>home_relay.py</code> cheklangan manbalar uchun zaxira bo‘lib ishlaydi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Separating Telegram handling from media workers keeps chat commands instant while supporting YouTube links, dual-layer subtitles, vocabulary export and paid tiers on one VPS.</span><span class="lang-ru" lang="ru" style="display:none">Разделение обработчиков Telegram и медиа-воркеров сохраняет мгновенный отклик бота при работе с YouTube, двойными субтитрами, словарём и тарифами на одном VPS.</span><span class="lang-uz" lang="uz" style="display:none">Telegram boshqaruvi va media worker’larni ajratish bitta VPS’da YouTube havolalari, ikki qatlamli subtitr, lug‘at va tariflar bilan ham tezkor javobni ta’minlaydi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">aiogram polling process + Celery worker queue + PostgreSQL + FFmpeg on Linux VPS.</span><span class="lang-ru" style="display:none">Процесс aiogram polling + очередь Celery worker + PostgreSQL + FFmpeg на Linux VPS.</span><span class="lang-uz" style="display:none">Linux VPS da aiogram polling + Celery worker navbati + PostgreSQL + FFmpeg.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/radioglobe.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">RadioGlobe</span>
+                <span class="cs-pager-stack">Python · FastAPI · Async SQLAlchemy · PostgreSQL · Redis</span>
+            </a>
+            <a href="/projects/student-services-bot.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Student Services Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · FastAPI · PostgreSQL · Claude / OpenAI · python-docx</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>
