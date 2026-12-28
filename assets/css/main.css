@@ -2463,3 +2463,112 @@ body.cursor-ready .preview-toolbar button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     .skill-card [id$="-skill"] { transition: none; line-height: 1.55; }
 }
+
+/* Sahifalar orasida brauzerning o‘z o‘tish animatsiyasi ishlaydi. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 180ms; }
+}
+.stat h3 { font-variant-numeric: tabular-nums; }
+
+.commands-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 9px;
+    border: 1px solid #565656;
+    border-radius: 10px;
+    background: #0c0c0c;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.commands-icon {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    margin-right: 3px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+.commands-icon::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    bottom: -2px;
+    width: 5px;
+    border-top: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+.commands-trigger kbd { color: #c4c4c4; font-size: 11px; }
+.commands-trigger:hover { border-color: var(--accent); }
+@media (max-width: 1100px) {
+    .commands-trigger kbd { display: none; }
+}
+@media (max-width: 960px) {
+    .nav .commands-trigger { min-width: 44px; min-height: 44px; justify-content: center; }
+}
+body:has(#commands[open]) { overflow: hidden; }
+#commands {
+    width: min(500px, calc(100% - 24px));
+    max-height: min(72dvh, 560px);
+    margin: min(14dvh, 100px) auto auto;
+    padding: 18px;
+    border: 1px solid #505050;
+    border-radius: 16px;
+    background: #101010;
+    color: #fff;
+}
+#commands::backdrop { background: rgb(0 0 0 / .76); }
+.commands-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.commands-head h2 { font-size: 1.2rem; }
+.commands-head button {
+    min-width: 40px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: #242424;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+#commands input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #707070;
+    border-radius: 8px;
+    background: #000;
+    color: #fff;
+    font-size: 1rem;
+}
+.commands-results {
+    display: grid;
+    gap: 2px;
+    margin-top: 12px;
+    list-style: none;
+}
+.commands-results :is(a, button) {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    text-align: start;
+    text-decoration: none;
+}
+.commands-results :is(a, button):is(:hover, :focus-visible) { background: #292929; color: var(--accent); }
+.commands-status:not(:empty) { margin-top: 12px; color: #c4c4c4; }
+@media print {
+    .commands-trigger, #commands { display: none !important; }
+}
