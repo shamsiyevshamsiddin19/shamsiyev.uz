@@ -30,6 +30,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('contactForm');
     if (form) {
         const btn = form.querySelector('[type=submit]');
+        const fields = form.elements;
+        function validate() {
+            const messages = I18N[document.documentElement.lang];
+            for (const key of ['name', 'phone', 'message']) {
+                const input = fields.namedItem(key);
+                const invalid = !input.value.trim() || input.validity.patternMismatch;
+                input.setCustomValidity(invalid ? messages['invalid_' + key] : '');
+            }
+        }
+        form.addEventListener('input', validate);
+        document.addEventListener('site-language', validate);
         let restore;
         function status(key) {
             btn.dataset.i18n = key;
@@ -38,16 +49,20 @@ document.addEventListener('DOMContentLoaded', () => {
         form.addEventListener('submit', async e => {
             e.preventDefault();
             if (btn.disabled) return;
+            validate();
+            if (!form.reportValidity()) return;
             clearTimeout(restore);
             btn.disabled = true;
             status('sending');
             const data = new FormData(form);
+            const payload = new FormData();
+            for (const [key, value] of data) payload.append(key, value.trim());
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 15000);
             try {
                 const response = await fetch("https://formsubmit.co/ajax/ad5c1a6b8cec65f29d902ec3c0012c9d", {
                     method: "POST", headers: { Accept: "application/json" },
-                    body: data, signal: controller.signal
+                    body: payload, signal: controller.signal
                 });
                 if (!response.ok || String((await response.json()).success) !== 'true') {
                     throw new Error('Submission failed');
@@ -66,6 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 restore = setTimeout(() => status('btn_send'), 3500);
             }
         });
+        // Keep the form inert if its submit handler or translations fail to load.
+        if (typeof I18N !== 'undefined') form.querySelector('fieldset').disabled = false;
     }
     // Infinite Native Momentum Marquee Setup
     const friendsCarousel = document.querySelector('.friends-carousel');

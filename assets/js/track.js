@@ -11,8 +11,8 @@
         }
         var payload = JSON.stringify({
             v: vid,
-            p: location.pathname + location.search,
-            r: document.referrer || "",
+            p: location.pathname,
+            r: document.referrer.split("?")[0],
             l: navigator.language || "",
             s: (screen.width || 0) + "x" + (screen.height || 0),
             tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || ""
