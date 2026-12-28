@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 — Page not found | Shamsiddin Shamsiyev</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='50' font-weight='bold' fill='%23fff'>SH</text></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='50' font-weight='bold' fill='%23ff7733'>SH</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Outfit', Arial, sans-serif;
-            background: #0a0a0a;
+            background: #000000;
             color: #fff;
             min-height: 100vh;
             display: flex;
@@ -31,10 +31,6 @@
             font-size: clamp(90px, 26vw, 190px);
             font-weight: 800;
             line-height: 1;
-            background: linear-gradient(180deg, #fff 0%, #555 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
         h1 { font-size: 22px; font-weight: 600; margin: 18px 0 10px; letter-spacing: 1px; }
         p { color: #888; max-width: 420px; line-height: 1.7; margin-bottom: 34px; }
@@ -52,9 +48,10 @@
         }
         .btn:hover { background: #fff; color: #000; border-color: #fff; }
     </style>
+    <link rel="stylesheet" href="/assets/css/colors.css?v=1">
 </head>
 
-<body>
+<body class="error-page">
     <div class="logo">SH</div>
     <div class="code">404</div>
     <h1>PAGE NOT FOUND</h1>

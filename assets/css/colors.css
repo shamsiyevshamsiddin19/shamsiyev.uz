@@ -1,0 +1,278 @@
+/* Shared screen palette. Document print styles stay independent. */
+@media screen {
+  :root {
+    color-scheme: dark;
+    --bg:#000;
+    --bg-2:#000;
+    --surface:#0c0c0c;
+    --surface-2:#111;
+    --surface-3:#181818;
+    --text:#fff;
+    --text-2:#c4c4c4;
+    --text-3:#a6a6a6;
+    --edge:#6d6d6d;
+    --border:#292929;
+    --border-2:#444;
+    --tone:#ff7733;
+    --accent:var(--tone);
+    --accent-2:var(--tone);
+    --accent-3:var(--tone);
+    --grad:var(--tone);
+  }
+  body,
+  .header,
+  .doc-container,
+  .hero::before,
+  .hero-aurora::before,
+  .hero-aurora::after,
+  .cursor-glow,
+  .spot::after,
+  .carousel-wrapper::before,
+  .carousel-wrapper::after {
+    background-image: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  ::selection {
+    color: #000;
+    background: var(--tone);
+  }
+  html,
+  body,
+  .hero,
+  .header,
+  .nav,
+  .section,
+  .footer,
+  .preloader,
+  .error-page,
+  .side-panel,
+  .doc-container {
+    background-color: #000 !important;
+    color: var(--text);
+    backdrop-filter: none !important;
+  }
+  .header::after {
+    background: #252525;
+    opacity: 1;
+  }
+  .header::before,
+  .hero::before,
+  .hero-aurora,
+  .cursor-glow,
+  .spot::after,
+  .carousel-wrapper::before,
+  .carousel-wrapper::after {
+    display: none !important;
+  }
+  .main-title,
+  .logo,
+  .footer-logo,
+  .stat h3,
+  .doc-container > .doc-text:first-child,
+  .doc-header h1,
+  .error-page .code {
+    background: transparent !important;
+    -webkit-text-fill-color: currentColor;
+    color: var(--tone);
+  }
+  .main-title {
+    color: var(--text);
+  }
+  .nav a,
+  .site-lang-btn,
+  .social-links a,
+  .scroll-indicator span,
+  .footer-tagline,
+  .footer-loc,
+  .footer-nav a,
+  .footer-connect a,
+  .footer-bottom,
+  .footer-top,
+  .back-btn,
+  .doc-toolbar .lang-btn {
+    color: var(--text-2);
+  }
+  .site-lang {
+    background: #080808;
+    border-color: #343434;
+  }
+  .site-lang-btn.active,
+  .btn,
+  .btn:hover,
+  .contact-form .btn,
+  .contact-form .btn:hover,
+  .skip-link {
+    background: var(--tone) !important;
+    color: #000 !important;
+    border-color: var(--tone) !important;
+  }
+  .btn.btn-ghost,
+  .print-btn {
+    background: #000 !important;
+    color: var(--text) !important;
+    border-color: #747474 !important;
+  }
+  .btn.btn-ghost:hover,
+  .print-btn:hover {
+    color: var(--tone) !important;
+    border-color: var(--tone) !important;
+    background: #101010 !important;
+  }
+  .small-text,
+  .tw-cursor,
+  .nav a.active,
+  .nav a:hover,
+  .site-lang-btn:not(.active):hover,
+  .doc-toolbar .lang-btn.active,
+  .doc-toolbar .lang-btn:hover,
+  .portfolio-info p,
+  .project-link,
+  .network-link,
+  .detail-item a,
+  .back-btn:hover,
+  .footer-top:hover,
+  .footer-nav a:hover,
+  .footer-connect a:hover,
+  .footer-loc i,
+  .doc-container .doc-text a,
+  .contact-row a:hover,
+  .education h3 a:hover,
+  .error-page .code {
+    color: var(--tone) !important;
+  }
+  .hero .bottom-text,
+  .scroll-indicator span {
+    color: var(--text-2) !important;
+  }
+  .scroll-indicator .line {
+    background: #666;
+  }
+  .scroll-indicator .line::after,
+  .scroll-progress,
+  .preloader-logo::after,
+  .nav a::after,
+  .spot-dot.active,
+  .doc-section h2::after,
+  .portfolio-info h2::after,
+  .skills-container h2::after,
+  .about-text h2::after {
+    background: var(--tone) !important;
+  }
+  .cursor-ring {
+    border-color: var(--tone);
+  }
+  .about-text p,
+  .stat span,
+  .network-card p,
+  .doc-text:not(.doc-container > .doc-text:first-child),
+  .project-meta,
+  .skill-card div,
+  .error-page p {
+    color: var(--text-2) !important;
+  }
+  .skill-card i,
+  .doc-container i,
+  .doc-toolbar i {
+    color: var(--tone) !important;
+    filter: none !important;
+  }
+  .skill-card,
+  .network-card,
+  .friend-card,
+  .contact-form,
+  .pcard,
+  .blog-card,
+  .lang-item {
+    background: #0d0d0d !important;
+    border-color: #303030;
+  }
+  .skill-card:hover,
+  .network-card:hover,
+  .about-image:hover,
+  .blog-card:hover {
+    background: #141414 !important;
+    border-color: var(--tone);
+  }
+  .pcard {
+    --accent:var(--tone) !important;
+  }
+  .pcard[data-front="1"] {
+    border-color: #444;
+  }
+  .pcard-index,
+  .pcard .project-link {
+    color: var(--tone);
+  }
+  .pcard-cover {
+    border-color: #303030;
+    background: #000;
+  }
+  .tag,
+  .pcard-body .tag {
+    background: #171717;
+    color: var(--text-2);
+    border-color: #333;
+  }
+  .pdeck-arrow,
+  .pdeck-arrow:hover {
+    background: #000;
+    color: #fff;
+    border-color: var(--edge);
+  }
+  .pdeck-arrow:hover,
+  .network-card:hover .network-avatar {
+    border-color: var(--tone);
+    color: var(--tone);
+  }
+  .network-avatar {
+    border-color: var(--border-2);
+  }
+  .spot-dot:not(.active) {
+    background: var(--edge);
+  }
+  .input-group input,
+  .input-group textarea {
+    background: #000;
+    border-color: var(--edge);
+    caret-color: var(--tone);
+  }
+  .input-group :is(input, textarea)::placeholder {
+    color: var(--text-3);
+    opacity: 1;
+  }
+  .input-group :is(input, textarea):focus {
+    border-color: var(--tone);
+    background: #000;
+  }
+  :focus-visible {
+    outline-color: var(--tone);
+  }
+  .footer-name,
+  .footer h4,
+  .network-link:hover,
+  .project-link:hover,
+  .doc-container a:hover {
+    color: var(--text);
+  }
+  .doc-container hr,
+  .doc-container a {
+    border-color: var(--border-2) !important;
+  }
+  .doc-toolbar .lang-switcher span {
+    color: var(--text-3) !important;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--tone);
+  }
+}
