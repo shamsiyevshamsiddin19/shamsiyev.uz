@@ -52,7 +52,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=38">
     <link rel="stylesheet" href="assets/css/colors.css?v=2">
     <noscript><link rel="stylesheet" href="assets/css/no-js.css?v=3"></noscript>
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
@@ -128,6 +128,7 @@
                     <div class="about-meta">
                         <span data-i18n="about_role">Python Backend Developer</span>
                         <span><i class="ri-map-pin-line" aria-hidden="true"></i><span data-i18n="about_city">Tashkent</span></span>
+                        <span class="about-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="about_status">Open to Backend roles · UTC+5</span></span>
                     </div>
                     <p data-i18n="about_p1">I started coding in August 2024. My backend mentor is Ne’matulloh Uktamov. I build APIs in Python and run them on Linux servers.</p>
                     <p data-i18n="about_p2">One of my projects, Subtitr Bot, puts subtitles in two languages on a video so you can compare them as you watch.</p>
@@ -153,28 +154,28 @@
                 <h2 data-i18n="skills_h">MY SKILLS</h2>
                 <div class="skills-grid">
                     <div class="skill-card">
-                        <i class="ri-code-box-line"></i>
+                        <i class="ri-code-box-line" aria-hidden="true"></i>
                         <h3>Python</h3>
                         <div id="py-skill"
                             style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">
                             Django</div>
                     </div>
                     <div class="skill-card">
-                        <i class="ri-database-2-line"></i>
+                        <i class="ri-database-2-line" aria-hidden="true"></i>
                         <h3 data-i18n="skill_database">Database</h3>
                         <div id="sql-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">PostgreSQL</div>
                     </div>
                     <div class="skill-card">
-                        <i class="ri-javascript-line"></i>
+                        <i class="ri-javascript-line" aria-hidden="true"></i>
                         <h3 data-i18n="skill_webdev">Web Dev</h3>
                         <div id="web-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">HTML</div>
                     </div>
                     <div class="skill-card">
-                        <i class="ri-tools-fill"></i>
+                        <i class="ri-tools-fill" aria-hidden="true"></i>
                         <h3 data-i18n="skill_tools">Tools & Services</h3>
                         <div id="tools-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">Docker</div>
                     </div>
-                    <div class="skill-card"><i class="ri-git-merge-line"></i>
+                    <div class="skill-card"><i class="ri-git-merge-line" aria-hidden="true"></i>
                         <h3 data-i18n="skill_git">Git & GitHub</h3>
                         <div id="git-skill" style="font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; letter-spacing: 1px;">Version Control</div>
                     </div>
@@ -395,6 +396,15 @@
                             <h3 data-i18n="lbl_email">E-mail</h3>
                             <p><a href="mailto:shamsiyevshamsiddin19@gmail.com">shamsiyevshamsiddin19@gmail.com</a></p>
                         </div>
+                        <div class="detail-item api-snippet">
+                            <h3 data-i18n="lbl_api">Profile API</h3>
+                            <div class="api-cmd-row">
+                                <code class="api-cmd">curl https://shamsiyev.uz/api/profile</code>
+                                <button type="button" class="api-copy-btn" data-copy="curl https://shamsiyev.uz/api/profile" data-i18n-label="copy_api" aria-label="Copy curl command"><i class="ri-file-copy-line" aria-hidden="true"></i></button>
+                                <a href="/api/profile" target="_blank" rel="noopener" class="api-json-link">JSON</a>
+                            </div>
+                            <span class="api-copy-status" role="status" aria-live="polite"></span>
+                        </div>
                     </div>
                 </div>
                 <div class="contact-form">
@@ -458,9 +468,9 @@
     </main>
 
     <script src="assets/js/track.js?v=3" defer></script>
-    <script src="assets/js/i18n.min.js?v=13" defer></script>
-    <script src="assets/js/showcase.min.js?v=20" defer></script>
-    <script src="assets/js/script.min.js?v=25" defer></script>
+    <script src="assets/js/i18n.min.js?v=14" defer></script>
+    <script src="assets/js/showcase.min.js?v=21" defer></script>
+    <script src="assets/js/script.min.js?v=26" defer></script>
     <script src="assets/js/cursor.min.js?v=3" defer></script>
     <script src="assets/js/commands.min.js?v=3" defer></script>
 
