@@ -1353,12 +1353,12 @@ html { scroll-padding-top: 0; }
     .hero-content > * {
         opacity: 0;
         transform: translateY(30px);
-        animation: heroUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: heroUp .52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .hero-content > *:nth-child(1) { animation-delay: 0.20s; }
-    .hero-content > *:nth-child(2) { animation-delay: 0.35s; }
-    .hero-content > *:nth-child(3) { animation-delay: 0.50s; }
-    .hero-content > *:nth-child(4) { animation-delay: 0.70s; }
+    .hero-content > *:nth-child(1) { animation-delay: 0s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.06s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.12s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.18s; }
 
     .hero::before {
         content: '';
@@ -1380,30 +1380,6 @@ html { scroll-padding-top: 0; }
 @keyframes glowPulse {
     0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
     50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18); }
-}
-
-/* Gradient sheen on the big title, with a slow light sweep (supported browsers only) */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .main-title {
-        background: linear-gradient(100deg, #ffffff 0%, #ffffff 34%, #cfe8ff 50%, #ffffff 66%, #c9c9c9 100%);
-        background-size: 220% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-        /* Keep the hero entrance (heroUp reveals opacity 0 -> 1) AND add the
-           shimmer. A lone `animation` here would clobber heroUp and leave the
-           name stuck at opacity:0 (invisible). */
-        .main-title {
-            animation: heroUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards,
-                       titleShimmer 7s ease-in-out 1.4s infinite;
-        }
-    }
-}
-@keyframes titleShimmer {
-    0%, 100% { background-position: 0% 0; }
-    50%      { background-position: 100% 0; }
 }
 
 /* --- Hero aurora: slow drifting colour glows behind the name --- */
@@ -2461,3 +2437,9 @@ body.cursor-ready .preview-toolbar button { cursor: pointer; }
     cursor: zoom-in;
 }
 .preview-image.enlarged img { width: max(185%, 1000px); max-height: none; cursor: zoom-out; }
+
+.scroll-indicator.at-end { display: none; }
+.skill-card [id$="-skill"] { transition: opacity .5s ease-in-out; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+    .skill-card [id$="-skill"] { transition: none; line-height: 1.55; }
+}
