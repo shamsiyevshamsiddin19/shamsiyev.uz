@@ -1515,7 +1515,7 @@ html { scroll-padding-top: 0; }
     to   { transform: translate(-14%, -10%) scale(0.9); }
 }
 
-/* Halqa va aniq bosish nuqtasi. Qora kontur oq va aksent fonlarda ham ko‘rinadi. */
+/* Halqaning qora konturi oq va aksent fonlarda ham ko‘rinadi. */
 .cursor-ring {
     position: fixed;
     top: 0; left: 0;
@@ -1527,26 +1527,15 @@ html { scroll-padding-top: 0; }
     color: var(--accent);
     contain: layout style;
 }
-.cursor-ring::before,
-.cursor-ring::after {
+.cursor-ring::before {
     content: "";
     position: absolute;
     border-radius: 50%;
     outline: 1px solid rgba(0, 0, 0, .78);
-}
-.cursor-ring::before {
     inset: 0;
     border: 1px solid currentColor;
     translate: var(--offset, 0px 0px);
     transition: inset 210ms cubic-bezier(.2, .85, .25, 1.25), background-color 150ms ease;
-}
-.cursor-ring::after {
-    inset: 7px;
-    background: currentColor;
-}
-body:has(.btn:not(.btn-ghost):hover, .site-lang-btn.active:hover, .skip-link:hover) .cursor-ring::after {
-    background: #000;
-    outline-color: currentColor;
 }
 .cursor-ring.over-action::before {
     inset: -5px;
