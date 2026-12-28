@@ -6,7 +6,7 @@
     <title>WHost Case Study — Shamsiddin Shamsiyev</title>
     <meta name="description" content="Backend architecture case study for WHost: one-time Ed25519 SSH key provisioning, owner-scoped DRF access, key revocation and 27 automated tests.">
     <meta property="og:title" content="WHost Case Study — Shamsiddin Shamsiyev">
-    <meta property="og:description" content="Backend architecture case study for WHost: Ed25519 SSH key provisioning, owner-scoped API and revocation on soft delete.">
+    <meta property="og:description" content="Backend architecture case study for WHost: one-time Ed25519 SSH key provisioning, owner-scoped DRF access, key revocation and 27 automated tests.">
     <meta property="og:url" content="https://shamsiyev.uz/projects/whost.html">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
@@ -14,25 +14,25 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="WHost Case Study — Shamsiddin Shamsiyev">
-    <meta name="twitter:description" content="One-time Ed25519 SSH key delivery, owner-scoped server operations and 27 automated security tests.">
+    <meta name="twitter:description" content="Backend architecture case study for WHost: one-time Ed25519 SSH key provisioning, owner-scoped DRF access, key revocation and 27 automated tests.">
     <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://shamsiyev.uz/projects/whost.html">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "WHost — Hosting Platform Backend Case Study",
-      "description": "One-time Ed25519 SSH key provisioning, owner-scoped web and DRF operations, key revocation on rotation or soft delete, and server quotas.",
-      "url": "https://shamsiyev.uz/projects/whost.html",
-      "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
-      "author": {
-        "@type": "Person",
-        "name": "Shamsiddin Shamsiyev",
-        "url": "https://shamsiyev.uz/"
-      }
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "WHost — Hosting Platform — Backend Case Study",
+  "description": "Backend architecture case study for WHost: one-time Ed25519 SSH key provisioning, owner-scoped DRF access, key revocation and 27 automated tests.",
+  "url": "https://shamsiyev.uz/projects/whost.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
     </script>
     <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -40,7 +40,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/main.min.css?v=36">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
     <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
@@ -63,12 +63,10 @@
     <main class="cs-main" id="main">
         <article>
             <header class="cs-hero">
-                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 02 / 03</span><span class="lang-ru" style="display:none">КЕЙС 02 / 03</span><span class="lang-uz" style="display:none">TAHLIL 02 / 03</span></span>
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 10 / 11</span><span class="lang-ru" style="display:none">КЕЙС 10 / 11</span><span class="lang-uz" style="display:none">TAHLIL 10 / 11</span></span>
                 <h1><span class="lang-en" lang="en">WHost — Hosting Platform</span><span class="lang-ru" lang="ru" style="display:none">WHost — Хостинг-платформа</span><span class="lang-uz" lang="uz" style="display:none">WHost — Hosting platformasi</span></h1>
                 <p class="cs-lead">
-                    <span class="lang-en" lang="en">Control-plane backend for managing user servers with Ed25519 SSH key provisioning, strict owner isolation across web and API views, and automatic key revocation.</span>
-                    <span class="lang-ru" lang="ru" style="display:none">Backend панели управления серверами с выпуском SSH-ключей Ed25519, строгой изоляцией владельцев в вебе и API, а также автоматическим отзывом ключей.</span>
-                    <span class="lang-uz" lang="uz" style="display:none">Foydalanuvchi serverlarini boshqarish backendi: Ed25519 SSH kalitlarini yaratish, web va API’da qat’iy egalik cheklovi hamda kalitlarni avtomatik bekor qilish.</span>
+                    <span class="lang-en" lang="en">Control-plane backend for managing user servers with Ed25519 SSH key provisioning, strict owner isolation across web and API views, and automatic key revocation.</span><span class="lang-ru" lang="ru" style="display:none">Backend панели управления серверами с выпуском SSH-ключей Ed25519, строгой изоляцией владельцев в вебе и API, а также автоматическим отзывом ключей.</span><span class="lang-uz" lang="uz" style="display:none">Foydalanuvchi serverlarini boshqarish backendi: Ed25519 SSH kalitlarini yaratish, web va API’da qat’iy egalik cheklovi hamda kalitlarni avtomatik bekor qilish.</span>
                 </p>
 
                 <dl class="cs-meta">
@@ -87,7 +85,7 @@
                 </dl>
 
                 <div class="cs-actions">
-                    <a href="https://whost.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-global-line" aria-hidden="true"></i> whost.uz</a>
+                    <a href="https://whost.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-global-line" aria-hidden="true"></i> <span class="lang-en">whost.uz</span><span class="lang-ru" style="display:none">whost.uz</span><span class="lang-uz" style="display:none">whost.uz</span></a>
                     <a href="https://github.com/shamsiyevshamsiddin19/whost.uz" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
                 </div>
             </header>
@@ -95,14 +93,12 @@
             <section class="cs-section">
                 <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
                 <p>
-                    <span class="lang-en" lang="en">A multi-user hosting control plane manages credentials and domain routing directly. Three security constraints shaped the backend:</span>
-                    <span class="lang-ru" lang="ru" style="display:none">Многопользовательская панель хостинга напрямую управляет ключами доступа и поддоменами. Архитектуру определили три требования безопасности:</span>
-                    <span class="lang-uz" lang="uz" style="display:none">Ko‘p foydalanuvchili hosting paneli kalitlar va subdomenlarni bevosita boshqaradi. Backend uchta xavfsizlik talabiga tayanadi:</span>
+                    <span class="lang-en" lang="en">A multi-user hosting control plane manages credentials and domain routing directly. Three security constraints shaped the backend:</span><span class="lang-ru" lang="ru" style="display:none">Многопользовательская панель хостинга напрямую управляет ключами доступа и поддоменами. Архитектуру определили три требования безопасности:</span><span class="lang-uz" lang="uz" style="display:none">Ko‘p foydalanuvchili hosting paneli kalitlar va subdomenlarni bevosita boshqaradi. Backend uchta xavfsizlik talabiga tayanadi:</span>
                 </p>
                 <ul class="cs-list">
                     <li><span class="lang-en" lang="en">Private SSH keys must never be persisted in the database — the user receives the private key once and only the public key and fingerprint stay stored.</span><span class="lang-ru" lang="ru" style="display:none">Закрытые ключи SSH нельзя сохранять в базе — пользователь получает ключ один раз, в БД остаются только открытый ключ и fingerprint.</span><span class="lang-uz" lang="uz" style="display:none">SSH yopiq kaliti bazada saqlanmasligi kerak — u faqat bir marta beriladi, bazada esa ochiq kalit va fingerprint qoladi.</span></li>
-                    <li><span class="lang-en" lang="en">No user may read, rotate or delete another user's server through either HTML views or DRF API endpoints.</span><span class="lang-ru" lang="ru" style="display:none">Ни один пользователь не должен видеть, обновлять или удалять чужие серверы через веб-интерфейс или DRF API.</span><span class="lang-uz" style="display:none" lang="uz">Hech bir foydalanuvchi web panel yoki DRF API orqali boshqa odamning serverini ko‘rmasligi va boshqarmasligi kerak.</span></li>
-                    <li><span class="lang-en" lang="en">Key rotation and soft deletion must revoke stale keys immediately, while reserved subdomains and per-user server quotas prevent abuse.</span><span class="lang-ru" lang="ru" style="display:none">Смена ключа и удаление сервера должны сразу отзывать старые ключи, а защита поддоменов и квоты ограничивать злоупотребления.</span><span class="lang-uz" style="display:none" lang="uz">Kalit almashganda va server o‘chirilganda eski kalitlar darhol bekor qilinishi, zahiralangan subdomen va server kvotalari esa suiste’molni cheklashi kerak.</span></li>
+                    <li><span class="lang-en" lang="en">No user may read, rotate or delete another user's server through either HTML views or DRF API endpoints.</span><span class="lang-ru" lang="ru" style="display:none">Ни один пользователь не должен видеть, обновлять или удалять чужие серверы через веб-интерфейс или DRF API.</span><span class="lang-uz" lang="uz" style="display:none">Hech bir foydalanuvchi web panel yoki DRF API orqali boshqa odamning serverini ko‘rmasligi va boshqarmasligi kerak.</span></li>
+                    <li><span class="lang-en" lang="en">Key rotation and soft deletion must revoke stale keys immediately, while reserved subdomains and per-user server quotas prevent abuse.</span><span class="lang-ru" lang="ru" style="display:none">Смена ключа и удаление сервера должны сразу отзывать старые ключи, а защита поддоменов и квоты ограничивать злоупотребления.</span><span class="lang-uz" lang="uz" style="display:none">Kalit almashganda va server o‘chirilganda eski kalitlar darhol bekor qilinishi, zahiralangan subdomen va server kvotalari esa suiste’molni cheklashi kerak.</span></li>
                 </ul>
             </section>
 
@@ -110,51 +106,33 @@
                 <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
                 <div class="cs-diagram">
                     <svg viewBox="0 0 860 220" role="img" aria-label="WHost auth, owner-scoped DRF and web views, Ed25519 one-time key provisioning and revocation flow">
-                        <defs>
-                            <marker id="wh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
-                            </marker>
-                            <marker id="wh-arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
-                            </marker>
-                        </defs>
-                        <rect width="860" height="220" fill="#000"/>
-                        <!-- Auth -->
-                        <rect x="16" y="68" width="150" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
-                        <text x="91" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="13" font-weight="600">User Auth</text>
-                        <text x="91" y="118" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Email · Google</text>
-                        <text x="91" y="135" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">GitHub (allauth)</text>
-                        <!-- Scoped layer -->
-                        <rect x="208" y="64" width="184" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
-                        <text x="300" y="94" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Web &amp; DRF API</text>
-                        <text x="300" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">owner-scoped queries</text>
-                        <text x="300" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">subdomain + quota checks</text>
-                        <!-- services.py -->
-                        <rect x="434" y="64" width="182" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
-                        <text x="525" y="94" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">services.py</text>
-                        <text x="525" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Ed25519 keypair</text>
-                        <text x="525" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">fingerprint_for()</text>
-                        <!-- One-time response -->
-                        <rect x="658" y="20" width="186" height="78" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
-                        <text x="751" y="48" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12" font-weight="600">One-Time Response</text>
-                        <text x="751" y="68" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">private key delivered</text>
-                        <text x="751" y="84" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">never persisted</text>
-                        <!-- DB -->
-                        <rect x="658" y="122" width="186" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
-                        <text x="751" y="150" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12" font-weight="600">Database State</text>
-                        <text x="751" y="170" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">public key · fingerprint</text>
-                        <text x="751" y="186" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">rotate/delete → revoke</text>
-                        <!-- Arrows -->
-                        <line x1="166" y1="110" x2="205" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-arrow)"/>
-                        <line x1="392" y1="110" x2="431" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-arrow)"/>
-                        <path d="M 616 96 L 637 96 L 637 59 L 655 59" fill="none" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-arrow)"/>
-                        <path d="M 616 126 L 637 126 L 637 161 L 655 161" fill="none" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#wh-arrow-dim)"/>
-                    </svg>
+            <defs>
+        <marker id="wh-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="wh-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="220" fill="#000"/>
+            <rect x="16" y="68" width="150" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="91" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">User Auth</text><text x="91" y="120" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Email · Google</text><text x="91" y="138" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">GitHub (allauth)</text>
+            <rect x="208" y="64" width="184" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="300" y="94" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Web &amp; DRF API</text><text x="300" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">owner-scoped queries</text><text x="300" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">subdomain + quota checks</text>
+            <rect x="434" y="64" width="182" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="525" y="94" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">services.py</text><text x="525" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Ed25519 keypair</text><text x="525" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">fingerprint_for()</text>
+            <rect x="658" y="20" width="186" height="78" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="751" y="50" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">One-Time Response</text><text x="751" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">private key delivered</text><text x="751" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">never persisted</text>
+            <rect x="658" y="122" width="186" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="751" y="152" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Database State</text><text x="751" y="174" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">public key · fingerprint</text><text x="751" y="192" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">rotate/delete → revoke</text>
+            <line x1="166" y1="110" x2="205" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-a)"/>
+            <line x1="392" y1="110" x2="431" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-a)"/>
+            <path d="M 616 96 L 637 96 L 637 59 L 655 59" fill="none" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-a)"/>
+            <path d="M 616 126 L 637 126 L 637 161 L 655 161" fill="none" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#wh-d)"/>
+        </svg>
                 </div>
                 <p class="cs-diagram-caption">
-                    <span class="lang-en">Only the public key and fingerprint enter the database; the private key exists only during the initial response.</span>
-                    <span class="lang-ru" style="display:none">В базу записываются только открытый ключ и fingerprint; закрытый ключ существует лишь в первом ответе.</span>
-                    <span class="lang-uz" style="display:none">Bazaga faqat ochiq kalit va fingerprint yoziladi; yopiq kalit faqat dastlabki javobda mavjud bo‘ladi.</span>
+                    <span class="lang-en">Only the public key and fingerprint enter the database; the private key exists only during the initial response.</span><span class="lang-ru" style="display:none">В базу записываются только открытый ключ и fingerprint; закрытый ключ существует лишь в первом ответе.</span><span class="lang-uz" style="display:none">Bazaga faqat ochiq kalit va fingerprint yoziladi; yopiq kalit faqat dastlabki javobda mavjud bo‘ladi.</span>
                 </p>
             </section>
 
@@ -167,42 +145,34 @@
                             <span class="cs-code">backend/apps/servers/services.py</span>
                         </div>
                         <p>
-                            <span class="lang-en" lang="en"><code>generate_keypair()</code> and <code>fingerprint_for()</code> create Ed25519 keys on demand. The private key is rendered once in <code>key_ready.html</code> and discarded; rotating a key revokes the previous record immediately.</span>
-                            <span class="lang-ru" lang="ru" style="display:none"><code>generate_keypair()</code> и <code>fingerprint_for()</code> создают ключи Ed25519 по запросу. Закрытый ключ показывается один раз на <code>key_ready.html</code> и не сохраняется; при замене старый ключ сразу отзывается.</span>
-                            <span class="lang-uz" lang="uz" style="display:none"><code>generate_keypair()</code> va <code>fingerprint_for()</code> Ed25519 kalitlarini so‘rov paytida yaratadi. Yopiq kalit <code>key_ready.html</code> da bir marta beriladi va saqlanmaydi; almashtirilganda eskisi darhol bekor qilinadi.</span>
+                            <span class="lang-en" lang="en"><code>generate_keypair()</code> and <code>fingerprint_for()</code> create Ed25519 keys on demand. The private key is rendered once in <code>key_ready.html</code> and discarded; rotating a key revokes the previous record immediately.</span><span class="lang-ru" lang="ru" style="display:none"><code>generate_keypair()</code> и <code>fingerprint_for()</code> создают ключи Ed25519 по запросу. Закрытый ключ показывается один раз на <code>key_ready.html</code> и не сохраняется; при замене старый ключ сразу отзывается.</span><span class="lang-uz" lang="uz" style="display:none"><code>generate_keypair()</code> va <code>fingerprint_for()</code> Ed25519 kalitlarini so‘rov paytida yaratadi. Yopiq kalit <code>key_ready.html</code> da bir marta beriladi va saqlanmaydi; almashtirilganda eskisi darhol bekor qilinadi.</span>
                         </p>
                     </div>
                     <div class="cs-decision">
                         <div class="cs-decision-head">
-                            <h3><span class="lang-en">Owner isolation &amp; soft-delete</span><span class="lang-ru" style="display:none">Изоляция владельцев и удаление</span><span class="lang-uz" style="display:none">Egalik cheklovi va bekor qilish</span></h3>
+                            <h3><span class="lang-en">Owner isolation & soft-delete</span><span class="lang-ru" style="display:none">Изоляция владельцев и удаление</span><span class="lang-uz" style="display:none">Egalik cheklovi va bekor qilish</span></h3>
                             <span class="cs-code">views.py · api.py · models.py</span>
                         </div>
                         <p>
-                            <span class="lang-en" lang="en">Every web view and DRF API endpoint filters records strictly by the authenticated owner, blocking cross-user access. Soft-deleting a server automatically revokes all linked SSH keys so old credentials cannot linger.</span>
-                            <span class="lang-ru" lang="ru" style="display:none">Каждое веб-представление и DRF-эндпоинт фильтруют данные по текущему владельцу. При мягком удалении сервера все связанные SSH-ключи автоматически отзываются.</span>
-                            <span class="lang-uz" lang="uz" style="display:none">Har bir web sahifa va DRF endpoint so‘rovni joriy egasiga cheklaydi. Server soft-delete qilinganda unga tegishli barcha SSH kalitlar avtomatik bekor qilinadi.</span>
+                            <span class="lang-en" lang="en">Every web view and DRF API endpoint filters records strictly by the authenticated owner, blocking cross-user access. Soft-deleting a server automatically revokes all linked SSH keys so old credentials cannot linger.</span><span class="lang-ru" lang="ru" style="display:none">Каждое веб-представление и DRF-эндпоинт фильтруют данные по текущему владельцу. При мягком удалении сервера все связанные SSH-ключи автоматически отзываются.</span><span class="lang-uz" lang="uz" style="display:none">Har bir web sahifa va DRF endpoint so‘rovni joriy egasiga cheklaydi. Server soft-delete qilinganda unga tegishli barcha SSH kalitlar avtomatik bekor qilinadi.</span>
                         </p>
                     </div>
                     <div class="cs-decision">
                         <div class="cs-decision-head">
-                            <h3><span class="lang-en">Auth, subdomains &amp; quotas</span><span class="lang-ru" style="display:none">Вход, поддомены и квоты</span><span class="lang-uz" style="display:none">Kirish, subdomen va kvotalar</span></h3>
+                            <h3><span class="lang-en">Auth, subdomains & quotas</span><span class="lang-ru" style="display:none">Вход, поддомены и квоты</span><span class="lang-uz" style="display:none">Kirish, subdomen va kvotalar</span></h3>
                             <span class="cs-code">validators.py · middleware.py</span>
                         </div>
                         <p>
-                            <span class="lang-en" lang="en">Account onboarding supports email, Google and GitHub through <code>django-allauth</code>. Subdomain allocation blocks reserved system names, and per-account server quotas cap resource usage cleanly.</span>
-                            <span class="lang-ru" lang="ru" style="display:none">Вход работает через email, Google и GitHub с помощью <code>django-allauth</code>. Выделение поддоменов блокирует зарезервированные имена, а квоты ограничивают число серверов на аккаунт.</span>
-                            <span class="lang-uz" lang="uz" style="display:none">Kirish <code>django-allauth</code> orqali email, Google va GitHub bilan ishlaydi. Subdomen ajratish zahiralangan nomlarni bloklaydi, kvotalar esa akkaunt bo‘yicha server sonini cheklaydi.</span>
+                            <span class="lang-en" lang="en">Account onboarding supports email, Google and GitHub through <code>django-allauth</code>. Subdomain allocation blocks reserved system names, and per-account server quotas cap resource usage cleanly.</span><span class="lang-ru" lang="ru" style="display:none">Вход работает через email, Google и GitHub с помощью <code>django-allauth</code>. Выделение поддоменов блокирует зарезервированные имена, а квоты ограничивают число серверов на аккаунт.</span><span class="lang-uz" lang="uz" style="display:none">Kirish <code>django-allauth</code> orqali email, Google va GitHub bilan ishlaydi. Subdomen ajratish zahiralangan nomlarni bloklaydi, kvotalar esa akkaunt bo‘yicha server sonini cheklaydi.</span>
                         </p>
                     </div>
                 </div>
             </section>
 
             <section class="cs-section">
-                <h2><span class="lang-en">04 · Verification &amp; Outcome</span><span class="lang-ru" style="display:none">04 · Проверка и результат</span><span class="lang-uz" style="display:none">04 · Tekshiruv va natija</span></h2>
+                <h2><span class="lang-en">04 · Verification & Outcome</span><span class="lang-ru" style="display:none">04 · Проверка и результат</span><span class="lang-uz" style="display:none">04 · Tekshiruv va natija</span></h2>
                 <p>
-                    <span class="lang-en" lang="en">Security invariants are verified by 27 automated tests in <code>backend/apps/servers/tests.py</code>, covering:</span>
-                    <span class="lang-ru" lang="ru" style="display:none">Правила безопасности проверены 27 автоматическими тестами в <code>backend/apps/servers/tests.py</code>:</span>
-                    <span class="lang-uz" lang="uz" style="display:none">Xavfsizlik qoidalari <code>backend/apps/servers/tests.py</code> dagi 27 ta avtomatik test bilan tekshirilgan:</span>
+                    <span class="lang-en" lang="en">Security invariants are verified by 27 automated tests in <code>backend/apps/servers/tests.py</code>, covering:</span><span class="lang-ru" lang="ru" style="display:none">Правила безопасности проверены 27 автоматическими тестами в <code>backend/apps/servers/tests.py</code>:</span><span class="lang-uz" lang="uz" style="display:none">Xavfsizlik qoidalari <code>backend/apps/servers/tests.py</code> dagi 27 ta avtomatik test bilan tekshirilgan:</span>
                 </p>
                 <ul class="cs-list">
                     <li><span class="lang-en">One-time private-key response with zero private-key persistence in the database.</span><span class="lang-ru" style="display:none">Однократная выдача закрытого ключа без сохранения в базе данных.</span><span class="lang-uz" style="display:none">Yopiq kalit bir marta berilishi va bazada saqlanmasligi.</span></li>
@@ -213,7 +183,7 @@
         </article>
 
         <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/wstore.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> WStore</a>
+            <a href="/projects/session-prep-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Session Prep Bot</a>
             <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
             <a href="/projects/radioglobe.html">RadioGlobe <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
         </nav>
@@ -226,6 +196,6 @@
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
-    <script src="/assets/js/commands.min.js?v=2" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
 </body>
 </html>
