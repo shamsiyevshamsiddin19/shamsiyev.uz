@@ -2667,39 +2667,6 @@ body:has(#commands[open]) { overflow: hidden; }
     flex-shrink: 0;
 }
 
-/* Hero editorial rhythm — strictly fits inside 100dvh */
-.hero {
-    padding-block: 92px 34px;
-}
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    margin-bottom: 18px;
-    border: 1px solid var(--border-2);
-    border-radius: 999px;
-    background: #0d0d0d;
-    color: var(--text-2);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    max-width: 100%;
-    text-align: center;
-}
-.hero .main-title {
-    font-size: clamp(2.5rem, 11.2vw, 11rem);
-    line-height: 1.04;
-    margin: 8px 0 10px;
-}
-.hero-stack {
-    margin-top: 16px;
-    color: var(--text-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: clamp(11px, 1vw, 13px);
-    letter-spacing: 0.04em;
-    max-width: 60ch;
-}
 .hero-actions {
     margin-top: 26px;
     display: flex;
@@ -2946,18 +2913,6 @@ body:has(#commands[open]) { overflow: hidden; }
     color: var(--accent);
 }
 @media (max-width: 800px) {
-    .hero {
-        padding: 88px 18px 30px;
-    }
-    .hero-badge {
-        font-size: 10.5px;
-        padding: 5px 12px;
-        margin-bottom: 14px;
-    }
-    .hero-stack {
-        font-size: 11px;
-        line-height: 1.5;
-    }
     .hero-cases-link {
         margin-top: 16px;
         font-size: 12px;
