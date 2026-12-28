@@ -70,6 +70,84 @@ function enableSectionWheel() {
     }, { passive: false });
 }
 
+// Show only whole cards. Grid columns and paging share the same breakpoint.
+function setupDevelopers() {
+    const row = document.getElementById('developers');
+    if (!row || !row.children.length) return;
+    const cards = [...row.children];
+    const wrapper = row.closest('.carousel-wrapper');
+    const controls = wrapper.querySelector('.developer-controls');
+    const [prev, next] = controls.querySelectorAll('button');
+    const count = controls.querySelector('.developer-page');
+    let page = 0, size = 0, pages = 0;
+    let timer, start, running = false, hovering = false;
+
+    function show(index) {
+        page = (index + pages) % pages;
+        cards.forEach((card, i) => { card.hidden = Math.floor(i / size) !== page; });
+        count.textContent = (page + 1) + ' / ' + pages;
+    }
+
+    function resize() {
+        const columns = parseInt(getComputedStyle(row).getPropertyValue('--per-page'), 10) || cards.length;
+        if (columns === size) return;
+        const focus = cards.indexOf(document.activeElement);
+        const first = focus < 0 ? page * size : focus;
+        size = columns;
+        pages = Math.ceil(cards.length / size);
+        controls.hidden = pages < 2;
+        show(Math.floor(first / size));
+    }
+    resize();
+    new ResizeObserver(resize).observe(wrapper);
+
+    function sync() {
+        clearInterval(timer);
+        if (running && !hovering && !start && !wrapper.contains(document.activeElement)) {
+            timer = setInterval(() => show(page + 1), 6000);
+        }
+    }
+    prev.addEventListener('click', () => show(page - 1));
+    next.addEventListener('click', () => show(page + 1));
+    wrapper.addEventListener('mouseenter', () => { hovering = true; sync(); });
+    wrapper.addEventListener('mouseleave', () => { hovering = false; sync(); });
+    wrapper.addEventListener('focusin', sync);
+    wrapper.addEventListener('focusout', () => queueMicrotask(sync));
+    row.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 ? event.touches[0] : null;
+        sync();
+    }, { passive: true });
+    row.addEventListener('touchcancel', () => { start = null; sync(); });
+    row.addEventListener('touchend', event => {
+        if (!start) return;
+        const dx = event.changedTouches[0].clientX - start.clientX;
+        const dy = event.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(page + (dx < 0 ? 1 : -1));
+        start = null;
+        sync();
+    }, { passive: true });
+
+    function loadPortraits() {
+        row.querySelectorAll('img[data-avatar]').forEach(img => {
+            img.addEventListener('error', () => {
+                const initials = img.alt.split(' ').map(word => word[0]).join('');
+                img.parentElement.textContent = initials;
+            }, { once: true });
+            img.src = img.dataset.avatar;
+            img.removeAttribute('data-avatar');
+        });
+    }
+    if (window.IntersectionObserver) {
+        const portraits = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            portraits.disconnect();
+            loadPortraits();
+        }, { rootMargin: '500px' });
+        portraits.observe(row);
+    } else loadPortraits();
+    watchMotion(wrapper, active => { running = active; sync(); });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     enableSectionWheel();
     const sections = document.querySelectorAll('main > section[id]');
@@ -163,80 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Keep the form inert if its submit handler or translations fail to load.
         if (typeof I18N !== 'undefined') form.querySelector('fieldset').disabled = false;
     }
-    // Infinite Native Momentum Marquee Setup
-    const friendsCarousel = document.querySelector('.friends-carousel');
-    if (friendsCarousel) {
-        const cards = Array.from(friendsCarousel.children);
-        if (cards.length > 0) {
-            const group = document.createElement('div');
-            group.className = 'marquee-group';
-            cards.forEach(card => group.appendChild(card));
-            const content = document.createElement('div');
-            content.className = 'marquee-content';
-            // We use 3 groups to allow endless scrolling in both directions safely
-            content.appendChild(group.cloneNode(true));
-            content.appendChild(group);
-            content.appendChild(group.cloneNode(true));
-            [content.firstElementChild, content.lastElementChild].forEach(copy => {
-                copy.setAttribute('aria-hidden', 'true');
-                copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-            });
-            friendsCarousel.appendChild(content);
-            // Only fetch external portraits when the carousel is near the viewport.
-            function loadPortraits() {
-                content.querySelectorAll('img[data-avatar]').forEach(img => {
-                    img.src = img.dataset.avatar;
-                    img.removeAttribute('data-avatar');
-                });
-            }
-            if (window.IntersectionObserver) {
-                const portraits = new IntersectionObserver(([entry]) => {
-                    if (!entry.isIntersecting) return;
-                    portraits.disconnect();
-                    loadPortraits();
-                }, { rootMargin: '500px' });
-                portraits.observe(friendsCarousel);
-            } else loadPortraits();
-            let width = group.offsetWidth;
-            let frame = 0, last = 0, position = width;
-            let running = false, touching = false, hovering = false;
-            friendsCarousel.scrollLeft = width;
-            new ResizeObserver(() => { width = group.offsetWidth; }).observe(group);
-            function wrap() {
-                if (!width) return;
-                const x = friendsCarousel.scrollLeft;
-                if (x >= width * 2 || x <= 0) {
-                    const shift = x <= 0 ? width : -width;
-                    friendsCarousel.scrollLeft += shift;
-                    position += shift;
-                }
-            }
-            function tick(now) {
-                position += last ? Math.min(now - last, 50) * 0.06 : 0;
-                last = now;
-                friendsCarousel.scrollLeft = position;
-                wrap();
-                frame = requestAnimationFrame(tick);
-            }
-            function sync() {
-                cancelAnimationFrame(frame);
-                if (!running || hovering || touching || friendsCarousel.contains(document.activeElement)) return;
-                last = 0;
-                position = friendsCarousel.scrollLeft;
-                frame = requestAnimationFrame(tick);
-            }
-            friendsCarousel.addEventListener('scroll', wrap, { passive: true });
-            friendsCarousel.addEventListener('mouseenter', () => { hovering = true; sync(); });
-            friendsCarousel.addEventListener('mouseleave', () => { hovering = false; sync(); });
-            friendsCarousel.addEventListener('touchstart', () => { touching = true; sync(); }, { passive: true });
-            for (const event of ['touchend', 'touchcancel']) {
-                friendsCarousel.addEventListener(event, () => { touching = false; sync(); });
-            }
-            friendsCarousel.addEventListener('focusin', sync);
-            friendsCarousel.addEventListener('focusout', () => queueMicrotask(sync));
-            watchMotion(friendsCarousel, active => { running = active; sync(); });
-        }
-    }
+    setupDevelopers();
     const skills = document.querySelector('.skills-grid');
     if (skills) {
         const rotators = [
