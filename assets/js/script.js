@@ -258,7 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'py-skill', items: ['Django', 'FastAPI', 'Flask'] },
             { id: 'web-skill', items: ['Node.js', 'HTML', 'CSS', 'TypeScript'] },
             { id: 'tools-skill', items: ['Docker', 'Redis', 'Celery'] },
-            { id: 'cpp-skill', items: ['OOP', 'Data Structures', 'Algorithms'] },
             { id: 'git-skill', items: ['Version Control', 'CI/CD', 'GitHub Actions'] },
         ];
         let interval, fade, index = 0;
