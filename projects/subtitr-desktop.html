@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,59 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 04 / 11</span><span class="lang-ru" style="display:none">КЕЙС 04 / 11</span><span class="lang-uz" style="display:none">TAHLIL 04 / 11</span></span>
                 <h1><span class="lang-en" lang="en">Subtitr Desktop</span><span class="lang-ru" lang="ru" style="display:none">Subtitr Desktop</span><span class="lang-uz" lang="uz" style="display:none">Subtitr Desktop</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Cross-platform desktop studio (Flutter GUI + Python backend) for generating, editing and burning dual-language subtitles offline with hardware acceleration and a Chrome extension.</span><span class="lang-ru" lang="ru" style="display:none">Кроссплатформенное настольное приложение (Flutter GUI + Python backend) для создания, редактирования и встраивания двойных субтитров офлайн с аппаратным ускорением и расширением Chrome.</span><span class="lang-uz" lang="uz" style="display:none">Oflayn rejimda ikki qatlamli subtitr yaratish, tahrirlash va video kadriga qo‘shish uchun Flutter GUI + Python backend desktop ilova va Chrome kengaytmasi.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/19-captionflow-desktop-studio" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/subtitr-desktop.jpg" alt="Subtitr Desktop" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Offline studio · Flutter GUI + Python + hardware FFmpeg</span><span class="lang-ru" style="display:none">Офлайн-студия · Flutter GUI + Python + аппаратный FFmpeg</span><span class="lang-uz" style="display:none">Oflayn studiya · Flutter GUI + Python + apparat FFmpeg</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Linux · Windows · macOS</span><span class="lang-ru" style="display:none">Linux · Windows · macOS</span><span class="lang-uz" style="display:none">Linux · Windows · macOS</span></dt>
+                <dd>3 OS</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">NVENC · QSV · AMF GPU</span><span class="lang-ru" style="display:none">Ускорение GPU</span><span class="lang-uz" style="display:none">GPU apparat kodlash</span></dt>
+                <dd>NVENC</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">OpenAI · Claude · Gemini · Groq</span><span class="lang-ru" style="display:none">Мульти-LLM перевод</span><span class="lang-uz" style="display:none">Ko‘p provayderli tarjima</span></dt>
+                <dd>4 LLMs</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">faster-whisper + cache</span><span class="lang-ru" style="display:none">faster-whisper + кеш</span><span class="lang-uz" style="display:none">faster-whisper + kesh</span></dt>
+                <dd>Offline</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · Flutter GUI · FFmpeg (NVENC/QSV/AMF) · faster-whisper · Chrome Ext</dd>
@@ -79,33 +123,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Platforms</span><span class="lang-ru" style="display:none">Платформы</span><span class="lang-uz" style="display:none">Platformalar</span></dt>
-                        <dd><span class="lang-en">Linux · Windows · macOS</span><span class="lang-ru" style="display:none">Linux · Windows · macOS</span><span class="lang-uz" style="display:none">Linux · Windows · macOS</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/19-captionflow-desktop-studio" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html" class="current" aria-current="page"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Processing full-length movies and episodes on a user's machine shifts compute, GPU compatibility and caching concerns onto the local backend:</span><span class="lang-ru" lang="ru" style="display:none">Обработка полных фильмов и серий на компьютере пользователя требует решать вопросы производительности, GPU-кодирования и локального кеша:</span><span class="lang-uz" lang="uz" style="display:none">To‘liq film va seriallarni foydalanuvchi kompyuterida qayta ishlash lokal backendga tezlik, GPU mosligi va keshlash talablarini qo‘yadi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">CPU-only subtitle burn-in is painfully slow on HD/4K videos; the app must detect and use NVENC, QSV or AMF when available.</span><span class="lang-ru" lang="ru" style="display:none">Кодирование на одном CPU слишком медленное для HD/4K видео; приложение должно использовать NVENC, QSV или AMF.</span><span class="lang-uz" lang="uz" style="display:none">HD/4K videoda faqat CPU bilan subtitr kuydirish sekin; ilova NVENC, QSV yoki AMF apparat tezlatishini ishlata olishi kerak.</span></li>
-                    <li><span class="lang-en" lang="en">Re-running transcription or translation after tweaking subtitle styles wastes time and API tokens without local caching.</span><span class="lang-ru" lang="ru" style="display:none">Повторная транскрипция или перевод при смене стиля субтитров тратят время и токены без локального кеша.</span><span class="lang-uz" lang="uz" style="display:none">Subtitr uslubini o‘zgartirganda transkripsiya va tarjimani qaytadan bajarish kesh bo‘lmasa vaqt va token sarflaydi.</span></li>
-                    <li><span class="lang-en" lang="en">Packaging a Python + FFmpeg + Flutter stack cleanly across Linux, Windows and macOS requires reproducible build scripts.</span><span class="lang-ru" lang="ru" style="display:none">Сборка стека Python + FFmpeg + Flutter для Linux, Windows и macOS требует воспроизводимых скриптов упаковки.</span><span class="lang-uz" lang="uz" style="display:none">Python + FFmpeg + Flutter stekini Linux, Windows va macOS uchun yig‘ish takrorlanadigan build skriptlarini talab qiladi.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Processing full-length movies and episodes on a user's machine shifts compute, GPU compatibility and caching concerns onto the local backend:</span><span class="lang-ru" lang="ru" style="display:none">Обработка полных фильмов и серий на компьютере пользователя требует решать вопросы производительности, GPU-кодирования и локального кеша:</span><span class="lang-uz" lang="uz" style="display:none">To‘liq film va seriallarni foydalanuvchi kompyuterida qayta ishlash lokal backendga tezlik, GPU mosligi va keshlash talablarini qo‘yadi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Slow CPU video encoding</span><span class="lang-ru" style="display:none">Медленное CPU-кодирование</span><span class="lang-uz" style="display:none">CPU kodlashning sekinligi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">CPU-only subtitle burn-in is painfully slow on HD/4K videos; the app must detect and use NVENC, QSV or AMF when available.</span><span class="lang-ru" lang="ru" style="display:none">Кодирование на одном CPU слишком медленное для HD/4K видео; приложение должно использовать NVENC, QSV или AMF.</span><span class="lang-uz" lang="uz" style="display:none">HD/4K videoda faqat CPU bilan subtitr kuydirish sekin; ilova NVENC, QSV yoki AMF apparat tezlatishini ishlata olishi kerak.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Wasted STT/LLM reruns</span><span class="lang-ru" style="display:none">Повторные вызовы STT/LLM</span><span class="lang-uz" style="display:none">Takroriy STT/LLM xarajati</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Re-running transcription or translation after tweaking subtitle styles wastes time and API tokens without local caching.</span><span class="lang-ru" lang="ru" style="display:none">Повторная транскрипция или перевод при смене стиля субтитров тратят время и токены без локального кеша.</span><span class="lang-uz" lang="uz" style="display:none">Subtitr uslubini o‘zgartirganda transkripsiya va tarjimani qaytadan bajarish kesh bo‘lmasa vaqt va token sarflaydi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Cross-platform packaging</span><span class="lang-ru" style="display:none">Кроссплатформенная сборка</span><span class="lang-uz" style="display:none">3 OS uchun paketlash</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Packaging a Python + FFmpeg + Flutter stack cleanly across Linux, Windows and macOS requires reproducible build scripts.</span><span class="lang-ru" lang="ru" style="display:none">Сборка стека Python + FFmpeg + Flutter для Linux, Windows и macOS требует воспроизводимых скриптов упаковки.</span><span class="lang-uz" lang="uz" style="display:none">Python + FFmpeg + Flutter stekini Linux, Windows va macOS uchun yig‘ish takrorlanadigan build skriptlarini talab qiladi.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 250" role="img" aria-label="Subtitr Desktop architecture: Flutter GUI and Chrome extension drive desktop_processor.py with Whisper/LLM providers, local JSON cache, FFmpeg hardware encoders and PDF/MD/MKV export">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 250" role="img" aria-label="Subtitr Desktop architecture: Flutter GUI and Chrome extension drive desktop_processor.py with Whisper/LLM providers, local JSON cache, FFmpeg hardware encoders and PDF/MD/MKV export">
+            <defs><pattern id="subtitr-desktop-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="sd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +192,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="250" fill="#000"/>
+            <rect width="860" height="250" fill="#080808"/><rect width="860" height="250" fill="url(#subtitr-desktop-dot)"/>
             <rect x="16" y="26" width="152" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="92" y="56" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Flutter GUI</text><text x="92" y="78" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">subtitr_app/</text><text x="92" y="96" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">live preview &amp; editor</text>
             <rect x="16" y="142" width="152" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
@@ -135,67 +214,195 @@
             <line x1="636" y1="65" x2="677" y2="65" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sd-d)"/>
             <line x1="636" y1="183" x2="677" y2="183" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sd-a)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">Cached transcription and translation JSON files allow instant style tweaks, soft-sub muxing and study export generation.</span><span class="lang-ru" style="display:none">Локальный кеш транскрипции и перевода позволяет мгновенно менять стиль, собирать softsub и экспортировать учебные материалы.</span><span class="lang-uz" style="display:none">Saqlangan transkripsiya va tarjima JSON keshlari uslubni tez o‘zgartirish, softsub yig‘ish va o‘quv materiallarini eksport qilish imkonini beradi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Offline STT & multi-LLM layer</span><span class="lang-ru" style="display:none">Офлайн-STT и несколько LLM</span><span class="lang-uz" style="display:none">Oflayn STT va bir nechta LLM</span></h3>
-                            <span class="cs-code">desktop_processor.py · subtitr/</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en">Supports local <code>faster-whisper</code> or Groq Whisper for transcription, and OpenAI, Claude, Gemini or Groq for translation, with results cached per video in <code>cache/</code>.</span><span class="lang-ru" lang="ru" style="display:none">Поддерживает локальный <code>faster-whisper</code> или Groq Whisper для транскрипции и OpenAI, Claude, Gemini или Groq для перевода с кешированием в <code>cache/</code>.</span><span class="lang-uz" lang="uz" style="display:none">Transkripsiya uchun lokal <code>faster-whisper</code> yoki Groq Whisper, tarjima uchun OpenAI, Claude, Gemini yoki Groq ni qo‘llaydi; natijalar <code>cache/</code> da saqlanadi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Hardware FFmpeg & soft/hard subs</span><span class="lang-ru" style="display:none">Аппаратный FFmpeg и soft/hard sub</span><span class="lang-uz" style="display:none">Apparat FFmpeg va soft/hard subtitr</span></h3>
-                            <span class="cs-code">NVENC · QSV · AMF · .ass/.mkv</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">Cached transcription and translation JSON files allow instant style tweaks, soft-sub muxing and study export generation.</span><span class="lang-ru" style="display:none">Локальный кеш транскрипции и перевода позволяет мгновенно менять стиль, собирать softsub и экспортировать учебные материалы.</span><span class="lang-uz" style="display:none">Saqlangan transkripsiya va tarjima JSON keshlari uslubni tez o‘zgartirish, softsub yig‘ish va o‘quv materiallarini eksport qilish imkonini beradi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Media import</span><span class="lang-ru" style="display:none">Импорт медиа</span><span class="lang-uz" style="display:none">Media kiritish</span></h3>
+                            <span class="cs-flow-mod">subtitr_app/ · yt-dlp</span>
+                            <p><span class="lang-en" lang="en">Loads local video/audio or pulls URLs via yt-dlp and the Chrome extension.</span><span class="lang-ru" lang="ru" style="display:none">Открывает локальный файл или скачивает ссылку через yt-dlp и расширение Chrome.</span><span class="lang-uz" lang="uz" style="display:none">Lokal faylni ochadi yoki yt-dlp va Chrome kengaytmasi orqali yuklaydi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Outputs both burned-in dual subtitles using hardware encoders (NVENC/QSV/AMF) and soft-muxed <code>.mkv</code>/<code>.ass</code> tracks so players can toggle languages without re-encoding.</span><span class="lang-ru" lang="ru" style="display:none">Создаёт как вшитые двойные субтитры с аппаратным кодированием (NVENC/QSV/AMF), так и мягкие дорожки <code>.mkv</code>/<code>.ass</code> без повторного кодирования.</span><span class="lang-uz" lang="uz" style="display:none">Apparat kodlash (NVENC/QSV/AMF) bilan kuydirilgan ikki qatorli subtitr ham, qayta kodlamasdan o‘chiriladigan <code>.mkv</code>/<code>.ass</code> softsub ham yaratadi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Desktop packaging & Chrome ext</span><span class="lang-ru" style="display:none">Сборка и расширение Chrome</span><span class="lang-uz" style="display:none">O‘rnatuvchilar va Chrome kengaytmasi</span></h3>
-                            <span class="cs-code">linux/ · windows/ · macos/ · chrome-extension/</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Cached STT</span><span class="lang-ru" style="display:none">STT с кешем</span><span class="lang-uz" style="display:none">Keshli STT</span></h3>
+                            <span class="cs-flow-mod">faster-whisper · cache/</span>
+                            <p><span class="lang-en" lang="en">Transcribes offline or via Groq Whisper and saves transcription.json locally.</span><span class="lang-ru" lang="ru" style="display:none">Распознаёт локально или через Groq Whisper с сохранением transcription.json.</span><span class="lang-uz" lang="uz" style="display:none">Oflayn yoki Groq Whisper bilan matn olib, transcription.json ni saqlaydi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Platform scripts package Linux archives, Windows one-click installers and macOS <code>.dmg</code> builds, paired with a Chrome extension and A4 PDF / <code>.md</code> vocabulary export.</span><span class="lang-ru" lang="ru" style="display:none">Скрипты собирают пакеты для Linux, установщик Windows и образ macOS <code>.dmg</code>, дополненные расширением Chrome и экспортом A4 PDF / <code>.md</code>.</span><span class="lang-uz" lang="uz" style="display:none">Alohida skriptlar Linux arxivi, Windows o‘rnatuvchisi va macOS <code>.dmg</code> paketini yig‘adi; yonida Chrome kengaytmasi va A4 PDF / <code>.md</code> eksporti bor.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">Multi-LLM & edit</span><span class="lang-ru" style="display:none">Перевод и правка</span><span class="lang-uz" style="display:none">Tarjima va tahrir</span></h3>
+                            <span class="cs-flow-mod">desktop_processor.py</span>
+                            <p><span class="lang-en" lang="en">Translates lines, extracts lemmas and supports live click-to-seek editing in Flutter.</span><span class="lang-ru" lang="ru" style="display:none">Переводит реплики, строит словарь и позволяет править с предпросмотром в Flutter.</span><span class="lang-uz" lang="uz" style="display:none">Gaplarni tarjima qiladi, lug‘at tuzadi va Flutter’da jonli tahrir beradi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Mux & export</span><span class="lang-ru" style="display:none">Сборка и экспорт</span><span class="lang-uz" style="display:none">Yig‘ish va eksport</span></h3>
+                            <span class="cs-flow-mod">FFmpeg · PDF · .md</span>
+                            <p><span class="lang-en" lang="en">Burns subs via GPU FFmpeg or muxes soft .mkv/.ass plus A4 PDF / .md study sheets.</span><span class="lang-ru" lang="ru" style="display:none">Вшивает субтитры через GPU FFmpeg или собирает .mkv/.ass и учебный A4 PDF / .md.</span><span class="lang-uz" lang="uz" style="display:none">GPU FFmpeg bilan subtitr kuydiradi yoki .mkv/.ass va A4 PDF / .md chiqaradi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Tested on Ubuntu 24.04 and Windows 10/11 with automated native builds for Linux and macOS, plus full subtitle, softsub and study-material outputs.</span><span class="lang-ru" lang="ru" style="display:none">Проверено на Ubuntu 24.04 и Windows 10/11, с нативной автоматической сборкой для Linux и macOS и экспортом субтитров и учебных материалов.</span><span class="lang-uz" lang="uz" style="display:none">Ubuntu 24.04 va Windows 10/11 da sinovdan o‘tgan; Linux va macOS uchun native build, softsub va o‘quv materiallari eksporti tayyor.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Offline STT & multi-LLM layer</span><span class="lang-ru" style="display:none">Офлайн-STT и несколько LLM</span><span class="lang-uz" style="display:none">Oflayn STT va bir nechta LLM</span></h3>
+                                <span class="cs-code">desktop_processor.py · subtitr/</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Supports local <code>faster-whisper</code> or Groq Whisper for transcription, and OpenAI, Claude, Gemini or Groq for translation, with results cached per video in <code>cache/</code>.</span><span class="lang-ru" lang="ru" style="display:none">Поддерживает локальный <code>faster-whisper</code> или Groq Whisper для транскрипции и OpenAI, Claude, Gemini или Groq для перевода с кешированием в <code>cache/</code>.</span><span class="lang-uz" lang="uz" style="display:none">Transkripsiya uchun lokal <code>faster-whisper</code> yoki Groq Whisper, tarjima uchun OpenAI, Claude, Gemini yoki Groq ni qo‘llaydi; natijalar <code>cache/</code> da saqlanadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Supporting both soft-muxed <code>.mkv/.ass</code> and burned-in output doubles export paths, but lets learners toggle languages instantaneously without re-encoding.</span><span class="lang-ru" lang="ru" style="display:none">Поддержка и softsub <code>.mkv/.ass</code>, и hardsub увеличивает код экспорта, зато позволяет отключать дорожки без перекодирования.</span><span class="lang-uz" lang="uz" style="display:none">Ham <code>.mkv/.ass</code> softsub, ham kuydirilgan subtitr chiqarish kodni ko‘paytiradi, ammo foydalanuvchiga tilni qayta kodlamasdan o‘chirish imkonini beradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Hardware FFmpeg & soft/hard subs</span><span class="lang-ru" style="display:none">Аппаратный FFmpeg и soft/hard sub</span><span class="lang-uz" style="display:none">Apparat FFmpeg va soft/hard subtitr</span></h3>
+                                <span class="cs-code">NVENC · QSV · AMF · .ass/.mkv</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Outputs both burned-in dual subtitles using hardware encoders (NVENC/QSV/AMF) and soft-muxed <code>.mkv</code>/<code>.ass</code> tracks so players can toggle languages without re-encoding.</span><span class="lang-ru" lang="ru" style="display:none">Создаёт как вшитые двойные субтитры с аппаратным кодированием (NVENC/QSV/AMF), так и мягкие дорожки <code>.mkv</code>/<code>.ass</code> без повторного кодирования.</span><span class="lang-uz" lang="uz" style="display:none">Apparat kodlash (NVENC/QSV/AMF) bilan kuydirilgan ikki qatorli subtitr ham, qayta kodlamasdan o‘chiriladigan <code>.mkv</code>/<code>.ass</code> softsub ham yaratadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Keeping raw transcription and translation JSON per video consumes small local storage, yet makes font/layout re-renders nearly instant.</span><span class="lang-ru" lang="ru" style="display:none">Хранение JSON транскрипции и перевода занимает немного места на диске, но делает смену шрифта и стиля мгновенной.</span><span class="lang-uz" lang="uz" style="display:none">Har video uchun JSON kesh saqlash ozgina joy oladi, lekin shrift/uslub o‘zgartirishni juda tezlashtiradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Desktop packaging & Chrome ext</span><span class="lang-ru" style="display:none">Сборка и расширение Chrome</span><span class="lang-uz" style="display:none">O‘rnatuvchilar va Chrome kengaytmasi</span></h3>
+                                <span class="cs-code">linux/ · windows/ · macos/ · chrome-extension/</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Platform scripts package Linux archives, Windows one-click installers and macOS <code>.dmg</code> builds, paired with a Chrome extension and A4 PDF / <code>.md</code> vocabulary export.</span><span class="lang-ru" lang="ru" style="display:none">Скрипты собирают пакеты для Linux, установщик Windows и образ macOS <code>.dmg</code>, дополненные расширением Chrome и экспортом A4 PDF / <code>.md</code>.</span><span class="lang-uz" lang="uz" style="display:none">Alohida skriptlar Linux arxivi, Windows o‘rnatuvchisi va macOS <code>.dmg</code> paketini yig‘adi; yonida Chrome kengaytmasi va A4 PDF / <code>.md</code> eksporti bor.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Building from source natively on Linux and macOS takes longer in CI than shipping scripts, but avoids unsigned binary friction.</span><span class="lang-ru" lang="ru" style="display:none">Нативная сборка в CI занимает больше времени, зато даёт чистые пакеты Linux и macOS <code>.dmg</code>.</span><span class="lang-uz" lang="uz" style="display:none">Linux va macOS uchun native CI build ko‘proq vaqt oladi, ammo tayyor o‘rnatish paketini beradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/tatu-lms-bots.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> TATU LMS Bots</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/quiz-bot.html">Quiz Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>desktop_processor.py</td>
+                                    <td><span class="lang-en" lang="en">Coordinates transcription, translation, caching and exports</span><span class="lang-ru" lang="ru" style="display:none">Координирует STT, перевод, кеш и экспорт</span><span class="lang-uz" lang="uz" style="display:none">STT, tarjima, kesh va eksportni boshqaradi</span></td>
+                                    <td>Python</td>
+                                </tr>
+                                <tr>
+                                    <td>subtitr_app/</td>
+                                    <td><span class="lang-en" lang="en">Desktop GUI with click-to-seek live subtitle preview</span><span class="lang-ru" lang="ru" style="display:none">GUI с живым предпросмотром и переходом по строке</span><span class="lang-uz" lang="uz" style="display:none">Jonli ko‘rish va qator bo‘yicha sakrashli GUI</span></td>
+                                    <td>Flutter</td>
+                                </tr>
+                                <tr>
+                                    <td>chrome-extension/</td>
+                                    <td><span class="lang-en" lang="en">Captures web video URLs and bridges browser playback</span><span class="lang-ru" lang="ru" style="display:none">Передаёт ссылки и субтитры из браузера</span><span class="lang-uz" lang="uz" style="display:none">Brauzerdagi video havolalarni ilovaga uzatadi</span></td>
+                                    <td>Chrome Ext</td>
+                                </tr>
+                                <tr>
+                                    <td>cache/</td>
+                                    <td><span class="lang-en" lang="en">Per-video transcription.json and translation_*.json store</span><span class="lang-ru" lang="ru" style="display:none">Локальный кеш транскрипции и переводов</span><span class="lang-uz" lang="uz" style="display:none">Har bir video uchun JSON kesh ombori</span></td>
+                                    <td>JSON</td>
+                                </tr>
+                                <tr>
+                                    <td>linux/ · windows/ · macos/</td>
+                                    <td><span class="lang-en" lang="en">Native installers and reproducible CI build scripts</span><span class="lang-ru" lang="ru" style="display:none">Установщики и скрипты нативной сборки под 3 ОС</span><span class="lang-uz" lang="uz" style="display:none">3 ta OS uchun o‘rnatuvchi va build skriptlari</span></td>
+                                    <td>Shell · CI</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Missing GPU encoder</span><span class="lang-ru" style="display:none">Нет аппаратного кодера</span><span class="lang-uz" style="display:none">GPU kodlovchi yo‘qligi</span></h3>
+                            <p><span class="lang-en" lang="en">Checks NVENC/QSV/AMF availability and falls back gracefully to software FFmpeg encoding.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет доступность NVENC/QSV/AMF и при необходимости переключается на CPU FFmpeg.</span><span class="lang-uz" lang="uz" style="display:none">NVENC/QSV/AMF mavjudligini tekshiradi, bo‘lmasa CPU FFmpeg ga tushadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">ASS escape sequences</span><span class="lang-ru" style="display:none">Управляющие символы ASS</span><span class="lang-uz" style="display:none">ASS boshqaruv kodlari</span></h3>
+                            <p><span class="lang-en" lang="en">Escapes line-break sequences cleanly so literal text never splits subtitle lines unexpectedly.</span><span class="lang-ru" lang="ru" style="display:none">Корректно экранирует спецпоследовательности ASS, чтобы текст не рвался на лишние строки.</span><span class="lang-uz" lang="uz" style="display:none">ASS boshqaruv belgilarini xavfsiz ajratib, matn kutilmaganda bo‘linib ketishining oldini oladi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Long episodes / series</span><span class="lang-ru" style="display:none">Длинные серии и фильмы</span><span class="lang-uz" style="display:none">Uzun film va seriallar</span></h3>
+                            <p><span class="lang-en" lang="en">Per-video cache folders isolate multi-episode translations and preserve progress across restarts.</span><span class="lang-ru" lang="ru" style="display:none">Отдельные папки кеша изолируют серии и сохраняют прогресс после закрытия.</span><span class="lang-uz" lang="uz" style="display:none">Alohida kesh papkalari har bir epizod natijasini saqlab qoladi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">No internet access</span><span class="lang-ru" style="display:none">Работа без интернета</span><span class="lang-uz" style="display:none">Internetsiz rejim</span></h3>
+                            <p><span class="lang-en" lang="en">Local <code>faster-whisper</code> runs offline without depending on remote STT endpoints.</span><span class="lang-ru" lang="ru" style="display:none">Локальный <code>faster-whisper</code> работает офлайн без удалённого API.</span><span class="lang-uz" lang="uz" style="display:none">Lokal <code>faster-whisper</code> tashqi API siz oflayn ishlaydi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Tested on Ubuntu 24.04 and Windows 10/11 with automated native builds for Linux and macOS, plus full subtitle, softsub and study-material outputs.</span><span class="lang-ru" lang="ru" style="display:none">Проверено на Ubuntu 24.04 и Windows 10/11, с нативной автоматической сборкой для Linux и macOS и экспортом субтитров и учебных материалов.</span><span class="lang-uz" lang="uz" style="display:none">Ubuntu 24.04 va Windows 10/11 da sinovdan o‘tgan; Linux va macOS uchun native build, softsub va o‘quv materiallari eksporti tayyor.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Tested native builds on Ubuntu 24.04 and Windows 10/11, plus GitHub Actions macOS .dmg artifacts.</span><span class="lang-ru" style="display:none">Проверено на Ubuntu 24.04 и Windows 10/11, плюс нативные артефакты macOS .dmg в GitHub Actions.</span><span class="lang-uz" style="display:none">Ubuntu 24.04 va Windows 10/11 da sinalgan; macOS .dmg GitHub Actions’da yig‘iladi.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/tatu-lms-bots.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">TATU LMS Bots</span>
+                <span class="cs-pager-stack">Python · aiogram · httpx · lxml · Fernet · APScheduler · aiosqlite</span>
+            </a>
+            <a href="/projects/quiz-bot.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Quiz Bot</span>
+                <span class="cs-pager-stack">Python · aiogram · PostgreSQL · aiohttp Web Admin</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

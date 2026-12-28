@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,84 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 10 / 11</span><span class="lang-ru" style="display:none">КЕЙС 10 / 11</span><span class="lang-uz" style="display:none">TAHLIL 10 / 11</span></span>
                 <h1><span class="lang-en" lang="en">WHost — Hosting Platform</span><span class="lang-ru" lang="ru" style="display:none">WHost — Хостинг-платформа</span><span class="lang-uz" lang="uz" style="display:none">WHost — Hosting platformasi</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Control-plane backend for managing user servers with Ed25519 SSH key provisioning, strict owner isolation across web and API views, and automatic key revocation.</span><span class="lang-ru" lang="ru" style="display:none">Backend панели управления серверами с выпуском SSH-ключей Ed25519, строгой изоляцией владельцев в вебе и API, а также автоматическим отзывом ключей.</span><span class="lang-uz" lang="uz" style="display:none">Foydalanuvchi serverlarini boshqarish backendi: Ed25519 SSH kalitlarini yaratish, web va API’da qat’iy egalik cheklovi hamda kalitlarni avtomatik bekor qilish.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://whost.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-global-line" aria-hidden="true"></i> <span class="lang-en">whost.uz</span><span class="lang-ru" style="display:none">whost.uz</span><span class="lang-uz" style="display:none">whost.uz</span></a>
+                    <a href="https://github.com/shamsiyevshamsiddin19/whost.uz" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="WHost Ed25519 SSH control-plane schematic">
+    <defs>
+        <pattern id="wh-cgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#222"/>
+        </pattern>
+    </defs>
+    <rect width="640" height="400" fill="#060606"/>
+    <rect width="640" height="400" fill="url(#wh-cgrid)"/>
+    <rect x="44" y="44" width="552" height="312" rx="10" fill="#0a0a0a" stroke="#262626"/>
+    <line x1="44" y1="88" x2="596" y2="88" stroke="#262626"/>
+    <circle cx="70" cy="66" r="5" fill="#ff7733"/>
+    <circle cx="88" cy="66" r="5" fill="#333"/>
+    <circle cx="106" cy="66" r="5" fill="#333"/>
+    <text x="572" y="70" text-anchor="end" fill="#888" font-family="ui-monospace, monospace" font-size="11">whost.uz · control-plane</text>
+    <text x="72" y="132" fill="#ff7733" font-family="ui-monospace, monospace" font-size="12">$ ssh-keygen -t ed25519 (in-memory)</text>
+    <text x="72" y="164" fill="#c4c4c4" font-family="ui-monospace, monospace" font-size="12">fingerprint: SHA256:•••••• stored</text>
+    <text x="72" y="192" fill="#c4c4c4" font-family="ui-monospace, monospace" font-size="12">private_key: delivered once → discarded</text>
+    <line x1="72" y1="220" x2="568" y2="220" stroke="#222"/>
+    <text x="72" y="256" fill="#fff" font-family="ui-monospace, monospace" font-size="13" font-weight="600">OWNER ISOLATION</text>
+    <text x="72" y="282" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="11.5">web views + DRF API → filter(owner=request.user)</text>
+    <text x="72" y="308" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="11.5">soft_delete(server) → revoke_all_keys()</text>
+    <rect x="440" y="246" width="128" height="72" rx="6" fill="#0d0d0d" stroke="#ff7733"/>
+    <text x="504" y="278" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="22" font-weight="700">27</text>
+    <text x="504" y="300" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">security tests</text>
+</svg>
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Control-plane schematic · live at whost.uz · Ed25519 + DRF</span><span class="lang-ru" style="display:none">Схема панели управления · whost.uz · Ed25519 + DRF</span><span class="lang-uz" style="display:none">Boshqaruv paneli sxemasi · whost.uz · Ed25519 + DRF</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Security tests</span><span class="lang-ru" style="display:none">Тестов безопасности</span><span class="lang-uz" style="display:none">Xavfsizlik testi</span></dt>
+                <dd>27</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">SSH key generation</span><span class="lang-ru" style="display:none">Генерация SSH</span><span class="lang-uz" style="display:none">SSH kalit turi</span></dt>
+                <dd>Ed25519</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Stored private keys</span><span class="lang-ru" style="display:none">Сохранённых приватных</span><span class="lang-uz" style="display:none">Saqlangan yopiq kalit</span></dt>
+                <dd>0</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Auth providers</span><span class="lang-ru" style="display:none">Способа входа</span><span class="lang-uz" style="display:none">Kirish usuli</span></dt>
+                <dd>3</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · Django · DRF · django-allauth</dd>
@@ -79,34 +148,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Verification</span><span class="lang-ru" style="display:none">Проверка</span><span class="lang-uz" style="display:none">Tekshiruv</span></dt>
-                        <dd><span class="lang-en">27 automated tests</span><span class="lang-ru" style="display:none">27 автотестов</span><span class="lang-uz" style="display:none">27 ta avtomatik test</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://whost.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-global-line" aria-hidden="true"></i> <span class="lang-en">whost.uz</span><span class="lang-ru" style="display:none">whost.uz</span><span class="lang-uz" style="display:none">whost.uz</span></a>
-                    <a href="https://github.com/shamsiyevshamsiddin19/whost.uz" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html" class="current" aria-current="page"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">A multi-user hosting control plane manages credentials and domain routing directly. Three security constraints shaped the backend:</span><span class="lang-ru" lang="ru" style="display:none">Многопользовательская панель хостинга напрямую управляет ключами доступа и поддоменами. Архитектуру определили три требования безопасности:</span><span class="lang-uz" lang="uz" style="display:none">Ko‘p foydalanuvchili hosting paneli kalitlar va subdomenlarni bevosita boshqaradi. Backend uchta xavfsizlik talabiga tayanadi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Private SSH keys must never be persisted in the database — the user receives the private key once and only the public key and fingerprint stay stored.</span><span class="lang-ru" lang="ru" style="display:none">Закрытые ключи SSH нельзя сохранять в базе — пользователь получает ключ один раз, в БД остаются только открытый ключ и fingerprint.</span><span class="lang-uz" lang="uz" style="display:none">SSH yopiq kaliti bazada saqlanmasligi kerak — u faqat bir marta beriladi, bazada esa ochiq kalit va fingerprint qoladi.</span></li>
-                    <li><span class="lang-en" lang="en">No user may read, rotate or delete another user's server through either HTML views or DRF API endpoints.</span><span class="lang-ru" lang="ru" style="display:none">Ни один пользователь не должен видеть, обновлять или удалять чужие серверы через веб-интерфейс или DRF API.</span><span class="lang-uz" lang="uz" style="display:none">Hech bir foydalanuvchi web panel yoki DRF API orqali boshqa odamning serverini ko‘rmasligi va boshqarmasligi kerak.</span></li>
-                    <li><span class="lang-en" lang="en">Key rotation and soft deletion must revoke stale keys immediately, while reserved subdomains and per-user server quotas prevent abuse.</span><span class="lang-ru" lang="ru" style="display:none">Смена ключа и удаление сервера должны сразу отзывать старые ключи, а защита поддоменов и квоты ограничивать злоупотребления.</span><span class="lang-uz" lang="uz" style="display:none">Kalit almashganda va server o‘chirilganda eski kalitlar darhol bekor qilinishi, zahiralangan subdomen va server kvotalari esa suiste’molni cheklashi kerak.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">A multi-user hosting control plane manages credentials and domain routing directly. Three security constraints shaped the backend:</span><span class="lang-ru" lang="ru" style="display:none">Многопользовательская панель хостинга напрямую управляет ключами доступа и поддоменами. Архитектуру определили три требования безопасности:</span><span class="lang-uz" lang="uz" style="display:none">Ko‘p foydalanuvchili hosting paneli kalitlar va subdomenlarni bevosita boshqaradi. Backend uchta xavfsizlik talabiga tayanadi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Private-key persistence risk</span><span class="lang-ru" style="display:none">Риск хранения приватных ключей</span><span class="lang-uz" style="display:none">Yopiq kalit saqlash xavfi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Private SSH keys must never be persisted in the database — the user receives the private key once and only the public key and fingerprint stay stored.</span><span class="lang-ru" lang="ru" style="display:none">Закрытые ключи SSH нельзя сохранять в базе — пользователь получает ключ один раз, в БД остаются только открытый ключ и fingerprint.</span><span class="lang-uz" lang="uz" style="display:none">SSH yopiq kaliti bazada saqlanmasligi kerak — u faqat bir marta beriladi, bazada esa ochiq kalit va fingerprint qoladi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Cross-user server access</span><span class="lang-ru" style="display:none">Доступ к чужим серверам</span><span class="lang-uz" style="display:none">Begona serverga kirish</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">No user may read, rotate or delete another user's server through either HTML views or DRF API endpoints.</span><span class="lang-ru" lang="ru" style="display:none">Ни один пользователь не должен видеть, обновлять или удалять чужие серверы через веб-интерфейс или DRF API.</span><span class="lang-uz" lang="uz" style="display:none">Hech bir foydalanuvchi web panel yoki DRF API orqali boshqa odamning serverini ko‘rmasligi va boshqarmasligi kerak.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Stale keys & abuse</span><span class="lang-ru" style="display:none">Устаревшие ключи и квоты</span><span class="lang-uz" style="display:none">Eski kalit va kvota nazorati</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Key rotation and soft deletion must revoke stale keys immediately, while reserved subdomains and per-user server quotas prevent abuse.</span><span class="lang-ru" lang="ru" style="display:none">Смена ключа и удаление сервера должны сразу отзывать старые ключи, а защита поддоменов и квоты ограничивать злоупотребления.</span><span class="lang-uz" lang="uz" style="display:none">Kalit almashganda va server o‘chirilganda eski kalitlar darhol bekor qilinishi, zahiralangan subdomen va server kvotalari esa suiste’molni cheklashi kerak.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 220" role="img" aria-label="WHost auth, owner-scoped DRF and web views, Ed25519 one-time key provisioning and revocation flow">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 220" role="img" aria-label="WHost auth, owner-scoped DRF and web views, Ed25519 one-time key provisioning and revocation flow">
+            <defs><pattern id="whost-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="wh-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -114,7 +217,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="220" fill="#000"/>
+            <rect width="860" height="220" fill="#080808"/><rect width="860" height="220" fill="url(#whost-dot)"/>
             <rect x="16" y="68" width="150" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="91" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">User Auth</text><text x="91" y="120" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Email · Google</text><text x="91" y="138" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">GitHub (allauth)</text>
             <rect x="208" y="64" width="184" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
@@ -130,72 +233,200 @@
             <path d="M 616 96 L 637 96 L 637 59 L 655 59" fill="none" stroke="#ff7733" stroke-width="1.5" marker-end="url(#wh-a)"/>
             <path d="M 616 126 L 637 126 L 637 161 L 655 161" fill="none" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#wh-d)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">Only the public key and fingerprint enter the database; the private key exists only during the initial response.</span><span class="lang-ru" style="display:none">В базу записываются только открытый ключ и fingerprint; закрытый ключ существует лишь в первом ответе.</span><span class="lang-uz" style="display:none">Bazaga faqat ochiq kalit va fingerprint yoziladi; yopiq kalit faqat dastlabki javobda mavjud bo‘ladi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">One-time Ed25519 SSH keys</span><span class="lang-ru" style="display:none">Однократная выдача Ed25519</span><span class="lang-uz" style="display:none">Bir martalik Ed25519 kalitlar</span></h3>
-                            <span class="cs-code">backend/apps/servers/services.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>generate_keypair()</code> and <code>fingerprint_for()</code> create Ed25519 keys on demand. The private key is rendered once in <code>key_ready.html</code> and discarded; rotating a key revokes the previous record immediately.</span><span class="lang-ru" lang="ru" style="display:none"><code>generate_keypair()</code> и <code>fingerprint_for()</code> создают ключи Ed25519 по запросу. Закрытый ключ показывается один раз на <code>key_ready.html</code> и не сохраняется; при замене старый ключ сразу отзывается.</span><span class="lang-uz" lang="uz" style="display:none"><code>generate_keypair()</code> va <code>fingerprint_for()</code> Ed25519 kalitlarini so‘rov paytida yaratadi. Yopiq kalit <code>key_ready.html</code> da bir marta beriladi va saqlanmaydi; almashtirilganda eskisi darhol bekor qilinadi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Owner isolation & soft-delete</span><span class="lang-ru" style="display:none">Изоляция владельцев и удаление</span><span class="lang-uz" style="display:none">Egalik cheklovi va bekor qilish</span></h3>
-                            <span class="cs-code">views.py · api.py · models.py</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">Only the public key and fingerprint enter the database; the private key exists only during the initial response.</span><span class="lang-ru" style="display:none">В базу записываются только открытый ключ и fingerprint; закрытый ключ существует лишь в первом ответе.</span><span class="lang-uz" style="display:none">Bazaga faqat ochiq kalit va fingerprint yoziladi; yopiq kalit faqat dastlabki javobda mavjud bo‘ladi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Identity & quota</span><span class="lang-ru" style="display:none">Вход и квота</span><span class="lang-uz" style="display:none">Kirish va kvota</span></h3>
+                            <span class="cs-flow-mod">django-allauth · validators.py</span>
+                            <p><span class="lang-en" lang="en">Authenticates via email, Google or GitHub and checks reserved subdomains & limits.</span><span class="lang-ru" lang="ru" style="display:none">Авторизует через email, Google или GitHub, проверяет поддомен и лимит серверов.</span><span class="lang-uz" lang="uz" style="display:none">Email, Google yoki GitHub orqali kirib, subdomen va server kvotasini tekshiradi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Every web view and DRF API endpoint filters records strictly by the authenticated owner, blocking cross-user access. Soft-deleting a server automatically revokes all linked SSH keys so old credentials cannot linger.</span><span class="lang-ru" lang="ru" style="display:none">Каждое веб-представление и DRF-эндпоинт фильтруют данные по текущему владельцу. При мягком удалении сервера все связанные SSH-ключи автоматически отзываются.</span><span class="lang-uz" lang="uz" style="display:none">Har bir web sahifa va DRF endpoint so‘rovni joriy egasiga cheklaydi. Server soft-delete qilinganda unga tegishli barcha SSH kalitlar avtomatik bekor qilinadi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Auth, subdomains & quotas</span><span class="lang-ru" style="display:none">Вход, поддомены и квоты</span><span class="lang-uz" style="display:none">Kirish, subdomen va kvotalar</span></h3>
-                            <span class="cs-code">validators.py · middleware.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Generate keypair</span><span class="lang-ru" style="display:none">Генерация пары</span><span class="lang-uz" style="display:none">Kalit jufti yaratish</span></h3>
+                            <span class="cs-flow-mod">services.py</span>
+                            <p><span class="lang-en" lang="en">Creates Ed25519 keypair in memory and computes the public key fingerprint.</span><span class="lang-ru" lang="ru" style="display:none">Создаёт пару Ed25519 в памяти и вычисляет fingerprint открытого ключа.</span><span class="lang-uz" lang="uz" style="display:none">Xotirada Ed25519 kalit juftini yaratib, ochiq kalit fingerprintini oladi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Account onboarding supports email, Google and GitHub through <code>django-allauth</code>. Subdomain allocation blocks reserved system names, and per-account server quotas cap resource usage cleanly.</span><span class="lang-ru" lang="ru" style="display:none">Вход работает через email, Google и GitHub с помощью <code>django-allauth</code>. Выделение поддоменов блокирует зарезервированные имена, а квоты ограничивают число серверов на аккаунт.</span><span class="lang-uz" lang="uz" style="display:none">Kirish <code>django-allauth</code> orqali email, Google va GitHub bilan ishlaydi. Subdomen ajratish zahiralangan nomlarni bloklaydi, kvotalar esa akkaunt bo‘yicha server sonini cheklaydi.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">One-time handoff</span><span class="lang-ru" style="display:none">Разовая выдача</span><span class="lang-uz" style="display:none">Bir martalik berish</span></h3>
+                            <span class="cs-flow-mod">key_ready.html</span>
+                            <p><span class="lang-en" lang="en">Sends private key once in the response; database keeps only public key & fingerprint.</span><span class="lang-ru" lang="ru" style="display:none">Отдаёт приватный ключ один раз; в БД остаются только публичный ключ и fingerprint.</span><span class="lang-uz" lang="uz" style="display:none">Yopiq kalit bir marta javobda beriladi; bazada faqat ochiq kalit va fingerprint qoladi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Rotate / revoke</span><span class="lang-ru" style="display:none">Ротация и отзыв</span><span class="lang-uz" style="display:none">Yangilash va bekor</span></h3>
+                            <span class="cs-flow-mod">views.py · api.py · models.py</span>
+                            <p><span class="lang-en" lang="en">Owner-scoped rotation or soft deletion revokes all linked keys immediately.</span><span class="lang-ru" lang="ru" style="display:none">Ротация или удаление владельцем сразу отзывают все связанные SSH-ключи.</span><span class="lang-uz" lang="uz" style="display:none">Egasi kalitni yangilasa yoki serverni o‘chirsa eski kalitlar darhol bekor qilinadi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Verification & Outcome</span><span class="lang-ru" style="display:none">04 · Проверка и результат</span><span class="lang-uz" style="display:none">04 · Tekshiruv va natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Security invariants are verified by 27 automated tests in <code>backend/apps/servers/tests.py</code>, covering:</span><span class="lang-ru" lang="ru" style="display:none">Правила безопасности проверены 27 автоматическими тестами в <code>backend/apps/servers/tests.py</code>:</span><span class="lang-uz" lang="uz" style="display:none">Xavfsizlik qoidalari <code>backend/apps/servers/tests.py</code> dagi 27 ta avtomatik test bilan tekshirilgan:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en">One-time private-key response with zero private-key persistence in the database.</span><span class="lang-ru" style="display:none">Однократная выдача закрытого ключа без сохранения в базе данных.</span><span class="lang-uz" style="display:none">Yopiq kalit bir marta berilishi va bazada saqlanmasligi.</span></li>
-                    <li><span class="lang-en">Cross-user access denial across both HTML views and DRF API routes.</span><span class="lang-ru" style="display:none">Запрет доступа к чужим серверам в веб-панели и DRF API.</span><span class="lang-uz" style="display:none">Web panel va DRF API’da begona serverlarga kirish bloklanishi.</span></li>
-                    <li><span class="lang-en">Key revocation on rotation and soft deletion, reserved subdomain blocking and server quota enforcement.</span><span class="lang-ru" style="display:none">Отзыв ключей при замене и удалении, блокировка системных поддоменов и лимиты серверов.</span><span class="lang-uz" style="display:none">Rotatsiya va o‘chirishda kalit bekor qilinishi, himoyalangan subdomenlar va server limiti nazorati.</span></li>
-                </ul>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">One-time Ed25519 SSH keys</span><span class="lang-ru" style="display:none">Однократная выдача Ed25519</span><span class="lang-uz" style="display:none">Bir martalik Ed25519 kalitlar</span></h3>
+                                <span class="cs-code">backend/apps/servers/services.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>generate_keypair()</code> and <code>fingerprint_for()</code> create Ed25519 keys on demand. The private key is rendered once in <code>key_ready.html</code> and discarded; rotating a key revokes the previous record immediately.</span><span class="lang-ru" lang="ru" style="display:none"><code>generate_keypair()</code> и <code>fingerprint_for()</code> создают ключи Ed25519 по запросу. Закрытый ключ показывается один раз на <code>key_ready.html</code> и не сохраняется; при замене старый ключ сразу отзывается.</span><span class="lang-uz" lang="uz" style="display:none"><code>generate_keypair()</code> va <code>fingerprint_for()</code> Ed25519 kalitlarini so‘rov paytida yaratadi. Yopiq kalit <code>key_ready.html</code> da bir marta beriladi va saqlanmaydi; almashtirilganda eskisi darhol bekor qilinadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Never persisting private keys prevents database breaches from compromising servers, even though users must regenerate if they lose the downloaded file.</span><span class="lang-ru" lang="ru" style="display:none">Отказ от хранения приватных ключей защищает серверы при утечке БД, хотя при утере файл нужно перевыпустить.</span><span class="lang-uz" lang="uz" style="display:none">Yopiq kalitni saqlamaslik baza sizib chiqsa ham serverni himoyalaydi; fayl yo‘qolsa yangisi yaratiladi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Owner isolation & soft-delete</span><span class="lang-ru" style="display:none">Изоляция владельцев и удаление</span><span class="lang-uz" style="display:none">Egalik cheklovi va bekor qilish</span></h3>
+                                <span class="cs-code">views.py · api.py · models.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Every web view and DRF API endpoint filters records strictly by the authenticated owner, blocking cross-user access. Soft-deleting a server automatically revokes all linked SSH keys so old credentials cannot linger.</span><span class="lang-ru" lang="ru" style="display:none">Каждое веб-представление и DRF-эндпоинт фильтруют данные по текущему владельцу. При мягком удалении сервера все связанные SSH-ключи автоматически отзываются.</span><span class="lang-uz" lang="uz" style="display:none">Har bir web sahifa va DRF endpoint so‘rovni joriy egasiga cheklaydi. Server soft-delete qilinganda unga tegishli barcha SSH kalitlar avtomatik bekor qilinadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Using soft deletion instead of hard row drops preserves audit traceability while still revoking active SSH keys immediately.</span><span class="lang-ru" lang="ru" style="display:none">Мягкое удаление сохраняет историю аудита, но сразу отзывает действующие SSH-ключи.</span><span class="lang-uz" lang="uz" style="display:none">Soft-delete tarixni saqlaydi, shu bilan birga faol SSH kalitlarni darhol bekor qiladi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Auth, subdomains & quotas</span><span class="lang-ru" style="display:none">Вход, поддомены и квоты</span><span class="lang-uz" style="display:none">Kirish, subdomen va kvotalar</span></h3>
+                                <span class="cs-code">validators.py · middleware.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Account onboarding supports email, Google and GitHub through <code>django-allauth</code>. Subdomain allocation blocks reserved system names, and per-account server quotas cap resource usage cleanly.</span><span class="lang-ru" lang="ru" style="display:none">Вход работает через email, Google и GitHub с помощью <code>django-allauth</code>. Выделение поддоменов блокирует зарезервированные имена, а квоты ограничивают число серверов на аккаунт.</span><span class="lang-uz" lang="uz" style="display:none">Kirish <code>django-allauth</code> orqali email, Google va GitHub bilan ishlaydi. Subdomen ajratish zahiralangan nomlarni bloklaydi, kvotalar esa akkaunt bo‘yicha server sonini cheklaydi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Mirroring owner checks across both HTML views and DRF viewsets avoids relying on UI hiding for tenant isolation.</span><span class="lang-ru" lang="ru" style="display:none">Дублирование проверок владельца в веб-слое и DRF исключает обход через прямой API-запрос.</span><span class="lang-uz" lang="uz" style="display:none">Egalik tekshiruvini web va DRF da birdek qo‘llash to‘g‘ridan-to‘g‘ri API orqali chetlab o‘tishni bloklaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/session-prep-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Session Prep Bot</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/radioglobe.html">RadioGlobe <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>backend/apps/servers/services.py</td>
+                                    <td><span class="lang-en" lang="en">Ed25519 keypair generation and fingerprint computation</span><span class="lang-ru" lang="ru" style="display:none">Генерация ключей Ed25519 и расчёт fingerprint</span><span class="lang-uz" lang="uz" style="display:none">Ed25519 kalit yaratish va fingerprint hisoblash</span></td>
+                                    <td>Cryptography</td>
+                                </tr>
+                                <tr>
+                                    <td>backend/apps/servers/views.py</td>
+                                    <td><span class="lang-en" lang="en">Owner-scoped web dashboard and one-time key delivery</span><span class="lang-ru" lang="ru" style="display:none">Веб-панель владельца и разовая выдача ключа</span><span class="lang-uz" lang="uz" style="display:none">Egasiga cheklangan panel va bir martalik kalit</span></td>
+                                    <td>Django</td>
+                                </tr>
+                                <tr>
+                                    <td>backend/apps/servers/api.py</td>
+                                    <td><span class="lang-en" lang="en">DRF endpoints strictly filtered by authenticated owner</span><span class="lang-ru" lang="ru" style="display:none">DRF-эндпоинты с жёсткой изоляцией владельцев</span><span class="lang-uz" lang="uz" style="display:none">Egasi bo‘yicha qat’iy ajratilgan DRF endpointlar</span></td>
+                                    <td>DRF</td>
+                                </tr>
+                                <tr>
+                                    <td>backend/apps/servers/validators.py</td>
+                                    <td><span class="lang-en" lang="en">Reserved subdomain protection and quota rules</span><span class="lang-ru" lang="ru" style="display:none">Блокировка системных поддоменов и квоты</span><span class="lang-uz" lang="uz" style="display:none">Zahiralangan subdomen va kvota tekshiruvi</span></td>
+                                    <td>Django Validators</td>
+                                </tr>
+                                <tr>
+                                    <td>backend/apps/servers/tests.py</td>
+                                    <td><span class="lang-en" lang="en">27 automated tests verifying all security invariants</span><span class="lang-ru" lang="ru" style="display:none">27 автотестов правил безопасности</span><span class="lang-uz" lang="uz" style="display:none">27 ta xavfsizlik qoidalarini tekshiruvchi test</span></td>
+                                    <td>Django TestCase</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Lost private key</span><span class="lang-ru" style="display:none">Утерян приватный ключ</span><span class="lang-uz" style="display:none">Yo‘qolgan yopiq kalit</span></h3>
+                            <p><span class="lang-en" lang="en">User rotates the key — old public key is revoked and a fresh keypair is shown once.</span><span class="lang-ru" lang="ru" style="display:none">Пользователь выполняет ротацию — старый ключ отзывается, новый выдаётся один раз.</span><span class="lang-uz" lang="uz" style="display:none">Kalit yangilanadi: eskisi bekor qilinib, yangi juftlik bir marta ko‘rsatiladi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Foreign server ID in API</span><span class="lang-ru" style="display:none">Чужой ID сервера в API</span><span class="lang-uz" style="display:none">API da begona server ID</span></h3>
+                            <p><span class="lang-en" lang="en">Owner-scoped queryset denies read, rotate and delete operations consistently.</span><span class="lang-ru" lang="ru" style="display:none">Выборка по владельцу отклоняет чтение, ротацию и удаление чужого сервера.</span><span class="lang-uz" lang="uz" style="display:none">Egasi bo‘yicha filter ko‘rish, yangilash va o‘chirishni bloklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Reserved subdomain request</span><span class="lang-ru" style="display:none">Запрос системного поддомена</span><span class="lang-uz" style="display:none">Zahiralangan subdomen</span></h3>
+                            <p><span class="lang-en" lang="en"><code>validators.py</code> blocks protected names such as admin/api/mail before allocation.</span><span class="lang-ru" lang="ru" style="display:none"><code>validators.py</code> блокирует защищённые имена до выделения поддомена.</span><span class="lang-uz" lang="uz" style="display:none"><code>validators.py</code> tizim nomlarini ajratishdan oldin bloklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Soft-deleted server key</span><span class="lang-ru" style="display:none">Ключ удалённого сервера</span><span class="lang-uz" style="display:none">O‘chirilgan server kaliti</span></h3>
+                            <p><span class="lang-en" lang="en">Deletion revokes every attached SSH key in the same lifecycle operation.</span><span class="lang-ru" lang="ru" style="display:none">Удаление отзывает все привязанные ключи в рамках одной операции.</span><span class="lang-uz" lang="uz" style="display:none">O‘chirish jarayoni barcha bog‘langan SSH kalitlarni birga bekor qiladi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Verification & Outcome</span><span class="lang-ru" style="display:none">Проверка и результат</span><span class="lang-uz" style="display:none">Tekshiruv va natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Security invariants are verified by 27 automated tests in <code>backend/apps/servers/tests.py</code>, covering:</span><span class="lang-ru" lang="ru" style="display:none">Правила безопасности проверены 27 автоматическими тестами в <code>backend/apps/servers/tests.py</code>:</span><span class="lang-uz" lang="uz" style="display:none">Xavfsizlik qoidalari <code>backend/apps/servers/tests.py</code> dagi 27 ta avtomatik test bilan tekshirilgan:</span></p>
+                    <ul class="cs-list">
+                        <li><span class="lang-en">One-time private-key response with zero private-key persistence in the database.</span><span class="lang-ru" style="display:none">Однократная выдача закрытого ключа без сохранения в базе данных.</span><span class="lang-uz" style="display:none">Yopiq kalit bir marta berilishi va bazada saqlanmasligi.</span></li>
+                        <li><span class="lang-en">Cross-user access denial across both HTML views and DRF API routes.</span><span class="lang-ru" style="display:none">Запрет доступа к чужим серверам в веб-панели и DRF API.</span><span class="lang-uz" style="display:none">Web panel va DRF API’da begona serverlarga kirish bloklanishi.</span></li>
+                        <li><span class="lang-en">Key revocation on rotation and soft deletion, reserved subdomain blocking and server quota enforcement.</span><span class="lang-ru" style="display:none">Отзыв ключей при замене и удалении, блокировка системных поддоменов и лимиты серверов.</span><span class="lang-uz" style="display:none">Rotatsiya va o‘chirishda kalit bekor qilinishi, himoyalangan subdomenlar va server limiti nazorati.</span></li>
+                    </ul>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Live platform at whost.uz — Django + DRF + django-allauth control plane backed by 27 automated tests.</span><span class="lang-ru" style="display:none">Действующая платформа whost.uz — панель Django + DRF + django-allauth с 27 автотестами.</span><span class="lang-uz" style="display:none">whost.uz jonli platformasi — 27 ta avtomatik testli Django + DRF + django-allauth backendi.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/session-prep-bot.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">Session Prep Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · PostgreSQL (asyncpg) · Click API · HWID</span>
+            </a>
+            <a href="/projects/radioglobe.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">RadioGlobe</span>
+                <span class="cs-pager-stack">Python · FastAPI · Async SQLAlchemy · PostgreSQL · Redis</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

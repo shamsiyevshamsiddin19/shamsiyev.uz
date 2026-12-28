@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,59 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 03 / 11</span><span class="lang-ru" style="display:none">КЕЙС 03 / 11</span><span class="lang-uz" style="display:none">TAHLIL 03 / 11</span></span>
                 <h1><span class="lang-en" lang="en">TATU LMS Bots</span><span class="lang-ru" lang="ru" style="display:none">Боты TATU LMS</span><span class="lang-uz" lang="uz" style="display:none">TATU LMS Botlari</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Telegram bot suite built around a shared core that integrates with lms.tuit.uz to deliver schedules, grades, course data and deadline reminders.</span><span class="lang-ru" lang="ru" style="display:none">Набор Telegram-ботов на общем ядре, интегрированный с lms.tuit.uz для доставки расписания, оценок, курсов и напоминаний о дедлайнах.</span><span class="lang-uz" lang="uz" style="display:none">Umumiy yadro asosidagi Telegram botlar to‘plami: lms.tuit.uz bilan ulanib jadval, baholar, fan ma’lumotlari va deadline eslatmalarini yetkazadi.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/09-campusmate-lms-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/tatu-bots.jpg" alt="TATU LMS Bots" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Shared-core university LMS integration with encrypted credentials</span><span class="lang-ru" style="display:none">Общее ядро интеграции с LMS и шифрованием доступов</span><span class="lang-uz" style="display:none">Shifrlangan kirishli umumiy yadro asosida TATU LMS integratsiyasi</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Encrypted passwords</span><span class="lang-ru" style="display:none">Шифрование паролей</span><span class="lang-uz" style="display:none">Parol shifrlash</span></dt>
+                <dd>Fernet</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Typed HTML parser</span><span class="lang-ru" style="display:none">Типизированный парсер</span><span class="lang-uz" style="display:none">Tipga ajratilgan parser</span></dt>
+                <dd>lxml</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Morning & deadline alerts</span><span class="lang-ru" style="display:none">Утренние и дедлайн-пуши</span><span class="lang-uz" style="display:none">Ertalabki va deadline push</span></dt>
+                <dd>Cron</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">systemd monitoring</span><span class="lang-ru" style="display:none">Контроль systemd</span><span class="lang-uz" style="display:none">systemd kuzatuvi</span></dt>
+                <dd>Watchdog</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · aiogram · httpx · lxml · Fernet · APScheduler · aiosqlite</dd>
@@ -79,33 +123,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Credential Storage</span><span class="lang-ru" style="display:none">Хранение доступов</span><span class="lang-uz" style="display:none">Kalit xavfsizligi</span></dt>
-                        <dd><span class="lang-en">Fernet encrypted</span><span class="lang-ru" style="display:none">Шифрование Fernet</span><span class="lang-uz" style="display:none">Fernet shifrlangan</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/09-campusmate-lms-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html" class="current" aria-current="page"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">University portals do not expose a public REST API for students. Delivering reliable notifications in Telegram required solving three practical constraints:</span><span class="lang-ru" lang="ru" style="display:none">Университетский портал не предоставляет открытого REST API для студентов. Чтобы стабильно присылать данные в Telegram, нужно было решить три задачи:</span><span class="lang-uz" lang="uz" style="display:none">Universitet LMS portalida talabalar uchun ochiq REST API yo‘q. Telegram’da ishonchli ma’lumot va eslatma berish uchun uchta masala yechildi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Students' LMS logins and passwords must never sit in plaintext inside the bot database.</span><span class="lang-ru" lang="ru" style="display:none">Логины и пароли студентов от LMS нельзя хранить в базе данных бота в открытом виде.</span><span class="lang-uz" lang="uz" style="display:none">Talabalarning LMS login va parollari bot bazasida ochiq matn ko‘rinishida saqlanmasligi shart.</span></li>
-                    <li><span class="lang-en" lang="en">Cookie-based HTML sessions expire, so fetching schedules and grades requires clean session renewal and typed parsing.</span><span class="lang-ru" lang="ru" style="display:none">Сессии на cookie истекают, поэтому для расписания и оценок нужны обновление сессии и типизированный парсинг.</span><span class="lang-uz" lang="uz" style="display:none">Cookie asosidagi sessiyalar eskiradi, shuning uchun jadval va baholarni olishda sessiyani yangilash va aniq modelga ajratish kerak.</span></li>
-                    <li><span class="lang-en" lang="en">Morning schedules and upcoming deadline alerts must fire reliably alongside an admin web dashboard and watchdog.</span><span class="lang-ru" lang="ru" style="display:none">Утреннее расписание и напоминания о дедлайнах должны работать стабильно вместе с веб-админкой и watchdog.</span><span class="lang-uz" lang="uz" style="display:none">Ertalabki dars jadvali va deadline eslatmalari web admin panel hamda watchdog bilan birga uzluksiz ishlashi kerak.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">University portals do not expose a public REST API for students. Delivering reliable notifications in Telegram required solving three practical constraints:</span><span class="lang-ru" lang="ru" style="display:none">Университетский портал не предоставляет открытого REST API для студентов. Чтобы стабильно присылать данные в Telegram, нужно было решить три задачи:</span><span class="lang-uz" lang="uz" style="display:none">Universitet LMS portalida talabalar uchun ochiq REST API yo‘q. Telegram’da ishonchli ma’lumot va eslatma berish uchun uchta masala yechildi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Plaintext password risk</span><span class="lang-ru" style="display:none">Риск хранения паролей</span><span class="lang-uz" style="display:none">Parol ochiq qolish xavfi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Students' LMS logins and passwords must never sit in plaintext inside the bot database.</span><span class="lang-ru" lang="ru" style="display:none">Логины и пароли студентов от LMS нельзя хранить в базе данных бота в открытом виде.</span><span class="lang-uz" lang="uz" style="display:none">Talabalarning LMS login va parollari bot bazasida ochiq matn ko‘rinishida saqlanmasligi shart.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Expiring cookie sessions</span><span class="lang-ru" style="display:none">Истечение cookie-сессий</span><span class="lang-uz" style="display:none">Cookie-sessiya eskirishi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Cookie-based HTML sessions expire, so fetching schedules and grades requires clean session renewal and typed parsing.</span><span class="lang-ru" lang="ru" style="display:none">Сессии на cookie истекают, поэтому для расписания и оценок нужны обновление сессии и типизированный парсинг.</span><span class="lang-uz" lang="uz" style="display:none">Cookie asosidagi sessiyalar eskiradi, shuning uchun jadval va baholarni olishda sessiyani yangilash va aniq modelga ajratish kerak.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Unreliable alert delivery</span><span class="lang-ru" style="display:none">Стабильность уведомлений</span><span class="lang-uz" style="display:none">Eslatma barqarorligi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Morning schedules and upcoming deadline alerts must fire reliably alongside an admin web dashboard and watchdog.</span><span class="lang-ru" lang="ru" style="display:none">Утреннее расписание и напоминания о дедлайнах должны работать стабильно вместе с веб-админкой и watchdog.</span><span class="lang-uz" lang="uz" style="display:none">Ertalabki dars jadvali va deadline eslatmalari web admin panel hamda watchdog bilan birga uzluksiz ishlashi kerak.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 245" role="img" aria-label="TATU LMS Bots architecture: Telegram bot and APScheduler use Fernet-encrypted credentials in SQLite and httpx session client plus lxml parser to sync with lms.tuit.uz">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 245" role="img" aria-label="TATU LMS Bots architecture: Telegram bot and APScheduler use Fernet-encrypted credentials in SQLite and httpx session client plus lxml parser to sync with lms.tuit.uz">
+            <defs><pattern id="tatu-lms-bots-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="tl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +192,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="245" fill="#000"/>
+            <rect width="860" height="245" fill="#080808"/><rect width="860" height="245" fill="url(#tatu-lms-bots-dot)"/>
             <rect x="16" y="26" width="160" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="96" y="56" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Bot</text><text x="96" y="78" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bots/lms_bot.py</text><text x="96" y="96" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">inline.py · menus</text>
             <rect x="16" y="140" width="160" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
@@ -132,67 +211,195 @@
             <line x1="640" y1="108" x2="683" y2="72" stroke="#ff7733" stroke-width="1.5" marker-end="url(#tl-a)"/>
             <line x1="640" y1="140" x2="683" y2="174" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#tl-d)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">The shared core keeps credential encryption, cookie-session management and HTML parsing isolated from bot handlers.</span><span class="lang-ru" style="display:none">Общее ядро изолирует шифрование доступов, управление cookie-сессиями и HTML-парсинг от обработчиков бота.</span><span class="lang-uz" style="display:none">Umumiy yadro parol shifrlash, cookie-sessiya boshqaruvi va HTML tahlilini bot handlerlaridan ajratib turadi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Fernet-encrypted credentials</span><span class="lang-ru" style="display:none">Шифрование доступов через Fernet</span><span class="lang-uz" style="display:none">Fernet bilan shifrlangan kirish</span></h3>
-                            <span class="cs-code">core/crypto.py · core/db.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en">LMS passwords are encrypted symmetrically with <code>FERNET_KEY</code> before being stored in SQLite (<code>aiosqlite</code>), and decrypted only in memory when establishing a session.</span><span class="lang-ru" lang="ru" style="display:none">Пароли LMS шифруются ключом <code>FERNET_KEY</code> перед записью в SQLite (<code>aiosqlite</code>) и расшифровываются только в памяти при создании сессии.</span><span class="lang-uz" lang="uz" style="display:none">LMS parollari SQLite (<code>aiosqlite</code>) ga yozishdan oldin <code>FERNET_KEY</code> bilan shifrlanadi va faqat sessiya ochish paytida xotirada ochiladi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Session client & typed HTML parser</span><span class="lang-ru" style="display:none">HTTP-клиент и типизированный парсер</span><span class="lang-uz" style="display:none">Sessiya klienti va HTML parser</span></h3>
-                            <span class="cs-code">lms/client.py · parse.py · models.py</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">The shared core keeps credential encryption, cookie-session management and HTML parsing isolated from bot handlers.</span><span class="lang-ru" style="display:none">Общее ядро изолирует шифрование доступов, управление cookie-сессиями и HTML-парсинг от обработчиков бота.</span><span class="lang-uz" style="display:none">Umumiy yadro parol shifrlash, cookie-sessiya boshqaruvi va HTML tahlilini bot handlerlaridan ajratib turadi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Encrypted login</span><span class="lang-ru" style="display:none">Шифрование входа</span><span class="lang-uz" style="display:none">Shifrlangan kirish</span></h3>
+                            <span class="cs-flow-mod">core/crypto.py</span>
+                            <p><span class="lang-en" lang="en">Student enters LMS credentials once; Fernet encrypts them before writing to SQLite.</span><span class="lang-ru" lang="ru" style="display:none">Студент вводит логин и пароль один раз; Fernet шифрует их до записи в SQLite.</span><span class="lang-uz" lang="uz" style="display:none">Talaba login/parolni bir marta kiritadi; Fernet uni SQLite ga yozishdan oldin shifrlaydi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>httpx</code> manages cookie-authenticated requests while <code>lxml</code> parses pages into explicit dataclasses (<code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code>) and grade summaries in <code>lms/stats.py</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>httpx</code> поддерживает cookie-сессии, а <code>lxml</code> преобразует HTML в модели <code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code> и расчёт статистики в <code>lms/stats.py</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>httpx</code> cookie-sessiyani boshqaradi, <code>lxml</code> esa sahifani <code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code> modellariga va <code>lms/stats.py</code> statistikasiga o‘giradi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Scheduled alerts & smoke checks</span><span class="lang-ru" style="display:none">Планировщик и проверка работы</span><span class="lang-uz" style="display:none">Rejali eslatmalar va watchdog</span></h3>
-                            <span class="cs-code">bots/scheduler.py · scripts/smoke_lms.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Session renewal</span><span class="lang-ru" style="display:none">Сессия LMS</span><span class="lang-uz" style="display:none">LMS sessiyasi</span></h3>
+                            <span class="cs-flow-mod">lms/client.py · session.py</span>
+                            <p><span class="lang-en" lang="en">Maintains httpx cookie sessions against lms.tuit.uz and re-authenticates on expiry.</span><span class="lang-ru" lang="ru" style="display:none">Поддерживает cookie-сессии httpx с lms.tuit.uz и обновляет их при истечении.</span><span class="lang-uz" lang="uz" style="display:none">lms.tuit.uz bilan httpx cookie-sessiyani ushlab turadi va eskirsa qayta ulanadi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>APScheduler</code> delivers morning schedule pushes and deadline warnings, paired with an <code>aiohttp</code> admin panel, systemd watchdog config and <code>smoke_lms.py</code> for manual portal verification.</span><span class="lang-ru" lang="ru" style="display:none"><code>APScheduler</code> отправляет утреннее расписание и уведомления о дедлайнах вместе с админ-панелью на <code>aiohttp</code>, watchdog и скриптом <code>smoke_lms.py</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>APScheduler</code> ertalabki jadval va deadline ogohlantirishlarini yuboradi; yonida <code>aiohttp</code> admin panel, systemd watchdog va <code>smoke_lms.py</code> tekshiruv skripti bor.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">HTML → models</span><span class="lang-ru" style="display:none">HTML в модели</span><span class="lang-uz" style="display:none">HTML → modellar</span></h3>
+                            <span class="cs-flow-mod">lms/parse.py · models.py</span>
+                            <p><span class="lang-en" lang="en">lxml extracts schedules, courses, grades and finals into typed Python dataclasses.</span><span class="lang-ru" lang="ru" style="display:none">lxml извлекает расписание, курсы, оценки и экзамены в dataclass-модели.</span><span class="lang-uz" lang="uz" style="display:none">lxml jadval, fan, baho va yakuniylarni Python dataclass modellariga o‘giradi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Push & stats</span><span class="lang-ru" style="display:none">Уведомления и сводка</span><span class="lang-uz" style="display:none">Push va statistika</span></h3>
+                            <span class="cs-flow-mod">bots/scheduler.py · stats.py</span>
+                            <p><span class="lang-en" lang="en">APScheduler pushes morning lessons and upcoming deadlines with grade summaries.</span><span class="lang-ru" lang="ru" style="display:none">APScheduler отправляет утреннее расписание, дедлайны и сводку оценок.</span><span class="lang-uz" lang="uz" style="display:none">APScheduler ertalabki darslar, deadlinelar va baho statistikasini yuboradi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Students check schedules, scores and upcoming deadlines directly inside Telegram without re-logging into the web portal, while keeping parsing changes contained in lms/parse.py.</span><span class="lang-ru" lang="ru" style="display:none">Студенты получают расписание, баллы и дедлайны прямо в Telegram без повторного входа на сайт, а любые изменения вёрстки локализованы в lms/parse.py.</span><span class="lang-uz" lang="uz" style="display:none">Talabalar saytga qayta-qayta kirmasdan jadval, ball va deadlinelarni Telegram’da ko‘radi; portal o‘zgarsa faqat lms/parse.py yangilanadi.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Fernet-encrypted credentials</span><span class="lang-ru" style="display:none">Шифрование доступов через Fernet</span><span class="lang-uz" style="display:none">Fernet bilan shifrlangan kirish</span></h3>
+                                <span class="cs-code">core/crypto.py · core/db.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">LMS passwords are encrypted symmetrically with <code>FERNET_KEY</code> before being stored in SQLite (<code>aiosqlite</code>), and decrypted only in memory when establishing a session.</span><span class="lang-ru" lang="ru" style="display:none">Пароли LMS шифруются ключом <code>FERNET_KEY</code> перед записью в SQLite (<code>aiosqlite</code>) и расшифровываются только в памяти при создании сессии.</span><span class="lang-uz" lang="uz" style="display:none">LMS parollari SQLite (<code>aiosqlite</code>) ga yozishdan oldin <code>FERNET_KEY</code> bilan shifrlanadi va faqat sessiya ochish paytida xotirada ochiladi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Symmetric Fernet encryption allows re-login when LMS cookies expire, whereas one-way hashing would force students to retype passwords daily.</span><span class="lang-ru" lang="ru" style="display:none">Симметричное шифрование Fernet позволяет автоматически обновлять истёкшие cookie без повторного ввода пароля.</span><span class="lang-uz" lang="uz" style="display:none">Simmetrik Fernet shifrlash cookie eskirganda talabadan parolni qayta so‘ramasdan sessiyani tiklash imkonini beradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Session client & typed HTML parser</span><span class="lang-ru" style="display:none">HTTP-клиент и типизированный парсер</span><span class="lang-uz" style="display:none">Sessiya klienti va HTML parser</span></h3>
+                                <span class="cs-code">lms/client.py · parse.py · models.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>httpx</code> manages cookie-authenticated requests while <code>lxml</code> parses pages into explicit dataclasses (<code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code>) and grade summaries in <code>lms/stats.py</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>httpx</code> поддерживает cookie-сессии, а <code>lxml</code> преобразует HTML в модели <code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code> и расчёт статистики в <code>lms/stats.py</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>httpx</code> cookie-sessiyani boshqaradi, <code>lxml</code> esa sahifani <code>Profile</code>, <code>Course</code>, <code>ScheduleItem</code>, <code>Final</code> modellariga va <code>lms/stats.py</code> statistikasiga o‘giradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Keeping SQLite (<code>aiosqlite</code>) reduces RAM overhead for student bot deployments on a small server while remaining easy to back up.</span><span class="lang-ru" lang="ru" style="display:none">SQLite (<code>aiosqlite</code>) снижает расход памяти на небольшом сервере и упрощает резервное копирование.</span><span class="lang-uz" lang="uz" style="display:none">SQLite (<code>aiosqlite</code>) kichik serverda RAM sarfini kamaytiradi va zaxiralashni soddalashtiradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Scheduled alerts & smoke checks</span><span class="lang-ru" style="display:none">Планировщик и проверка работы</span><span class="lang-uz" style="display:none">Rejali eslatmalar va watchdog</span></h3>
+                                <span class="cs-code">bots/scheduler.py · scripts/smoke_lms.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>APScheduler</code> delivers morning schedule pushes and deadline warnings, paired with an <code>aiohttp</code> admin panel, systemd watchdog config and <code>smoke_lms.py</code> for manual portal verification.</span><span class="lang-ru" lang="ru" style="display:none"><code>APScheduler</code> отправляет утреннее расписание и уведомления о дедлайнах вместе с админ-панелью на <code>aiohttp</code>, watchdog и скриптом <code>smoke_lms.py</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>APScheduler</code> ertalabki jadval va deadline ogohlantirishlarini yuboradi; yonida <code>aiohttp</code> admin panel, systemd watchdog va <code>smoke_lms.py</code> tekshiruv skripti bor.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Centralizing HTML selectors inside <code>lms/parse.py</code> isolates portal markup changes away from Telegram bot handlers.</span><span class="lang-ru" lang="ru" style="display:none">Вынос селекторов в <code>lms/parse.py</code> изолирует изменения вёрстки портала от обработчиков бота.</span><span class="lang-uz" lang="uz" style="display:none">HTML selektorlarni <code>lms/parse.py</code> da jamlash portal o‘zgarganda bot kodiga tegmaslikka yordam beradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/student-services-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Student Services Bot</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/subtitr-desktop.html">Subtitr Desktop <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>core/crypto.py</td>
+                                    <td><span class="lang-en" lang="en">Fernet symmetric encryption for stored LMS credentials</span><span class="lang-ru" lang="ru" style="display:none">Симметричное шифрование доступов LMS через Fernet</span><span class="lang-uz" lang="uz" style="display:none">LMS kirish ma’lumotlarini Fernet bilan shifrlash</span></td>
+                                    <td>cryptography</td>
+                                </tr>
+                                <tr>
+                                    <td>lms/client.py</td>
+                                    <td><span class="lang-en" lang="en">Async HTTP cookie-session client for lms.tuit.uz</span><span class="lang-ru" lang="ru" style="display:none">Асинхронный cookie-клиент для lms.tuit.uz</span><span class="lang-uz" lang="uz" style="display:none">lms.tuit.uz uchun async cookie-sessiya klienti</span></td>
+                                    <td>httpx</td>
+                                </tr>
+                                <tr>
+                                    <td>lms/parse.py</td>
+                                    <td><span class="lang-en" lang="en">Converts portal HTML into Profile/Course/Schedule models</span><span class="lang-ru" lang="ru" style="display:none">Парсит HTML в модели Profile/Course/Schedule</span><span class="lang-uz" lang="uz" style="display:none">HTML ni Profile/Course/Schedule modellariga ajratadi</span></td>
+                                    <td>lxml</td>
+                                </tr>
+                                <tr>
+                                    <td>bots/scheduler.py</td>
+                                    <td><span class="lang-en" lang="en">Morning schedule pushes and deadline reminders</span><span class="lang-ru" lang="ru" style="display:none">Утренние уведомления и напоминания о дедлайнах</span><span class="lang-uz" lang="uz" style="display:none">Ertalabki jadval va deadline eslatmalari</span></td>
+                                    <td>APScheduler</td>
+                                </tr>
+                                <tr>
+                                    <td>scripts/smoke_lms.py</td>
+                                    <td><span class="lang-en" lang="en">Manual smoke check for portal layout changes</span><span class="lang-ru" lang="ru" style="display:none">Ручная проверка изменений вёрстки портала</span><span class="lang-uz" lang="uz" style="display:none">Portal tuzilishi o‘zgarishini tekshiruvchi skript</span></td>
+                                    <td>CLI check</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Expired portal cookie</span><span class="lang-ru" style="display:none">Истёкший cookie портала</span><span class="lang-uz" style="display:none">Eskirgan portal cookie</span></h3>
+                            <p><span class="lang-en" lang="en"><code>lms/session.py</code> detects redirects to login and refreshes the authenticated session transparently.</span><span class="lang-ru" lang="ru" style="display:none"><code>lms/session.py</code> определяет редирект на вход и прозрачно обновляет сессию.</span><span class="lang-uz" lang="uz" style="display:none"><code>lms/session.py</code> login sahifasiga redirectni sezib, sessiyani qayta tiklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Unsafe HTML in course titles</span><span class="lang-ru" style="display:none">Спецсимволы в названиях</span><span class="lang-uz" style="display:none">Nomlardagi HTML belgilar</span></h3>
+                            <p><span class="lang-en" lang="en"><code>core/util.py</code> escapes untrusted portal strings before formatting Telegram messages.</span><span class="lang-ru" lang="ru" style="display:none"><code>core/util.py</code> экранирует текст с портала перед отправкой в Telegram.</span><span class="lang-uz" lang="uz" style="display:none"><code>core/util.py</code> Telegram xabaridan oldin barcha matnlarni xavfsiz escape qiladi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Process stall or crash</span><span class="lang-ru" style="display:none">Зависание или падение процесса</span><span class="lang-uz" style="display:none">Jarayon to‘xtab qolishi</span></h3>
+                            <p><span class="lang-en" lang="en"><code>deploy/watchdog</code> paired with systemd restarts unhealthy bot instances automatically.</span><span class="lang-ru" lang="ru" style="display:none"><code>deploy/watchdog</code> вместе с systemd автоматически перезапускает процесс при сбое.</span><span class="lang-uz" lang="uz" style="display:none"><code>deploy/watchdog</code> va systemd nosoz jarayonni avtomatik qayta ishga tushiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Portal DOM updates</span><span class="lang-ru" style="display:none">Изменение разметки LMS</span><span class="lang-uz" style="display:none">LMS sahifa o‘zgarishi</span></h3>
+                            <p><span class="lang-en" lang="en"><code>scripts/smoke_lms.py</code> verifies parsers against live markup without spamming users.</span><span class="lang-ru" lang="ru" style="display:none"><code>scripts/smoke_lms.py</code> проверяет парсеры без рассылки уведомлений пользователям.</span><span class="lang-uz" lang="uz" style="display:none"><code>scripts/smoke_lms.py</code> foydalanuvchilarga xabar yubormasdan parserni tekshiradi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Students check schedules, scores and upcoming deadlines directly inside Telegram without re-logging into the web portal, while keeping parsing changes contained in lms/parse.py.</span><span class="lang-ru" lang="ru" style="display:none">Студенты получают расписание, баллы и дедлайны прямо в Telegram без повторного входа на сайт, а любые изменения вёрстки локализованы в lms/parse.py.</span><span class="lang-uz" lang="uz" style="display:none">Talabalar saytga qayta-qayta kirmasdan jadval, ball va deadlinelarni Telegram’da ko‘radi; portal o‘zgarsa faqat lms/parse.py yangilanadi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Single run.py hosting polling + aiohttp admin + APScheduler, supervised by systemd and watchdog.</span><span class="lang-ru" style="display:none">Единый run.py (polling + aiohttp admin + APScheduler) под управлением systemd и watchdog.</span><span class="lang-uz" style="display:none">systemd va watchdog nazoratida run.py (polling + aiohttp admin + APScheduler).</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/student-services-bot.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">Student Services Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · FastAPI · PostgreSQL · Claude / OpenAI · python-docx</span>
+            </a>
+            <a href="/projects/subtitr-desktop.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Subtitr Desktop</span>
+                <span class="cs-pager-stack">Python · Flutter GUI · FFmpeg (NVENC/QSV/AMF) · faster-whisper · Chrome Ext</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

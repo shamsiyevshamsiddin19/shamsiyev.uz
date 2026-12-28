@@ -41,11 +41,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
-    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
 </head>
 <body>
+    <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="header doc-toolbar">
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
@@ -60,16 +61,59 @@
         </div>
     </header>
 
-    <main class="cs-main" id="main">
-        <article>
-            <header class="cs-hero">
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
                 <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 08 / 11</span><span class="lang-ru" style="display:none">КЕЙС 08 / 11</span><span class="lang-uz" style="display:none">TAHLIL 08 / 11</span></span>
                 <h1><span class="lang-en" lang="en">Kino Bot</span><span class="lang-ru" lang="ru" style="display:none">Kino Bot</span><span class="lang-uz" lang="uz" style="display:none">Kino Bot</span></h1>
                 <p class="cs-lead">
                     <span class="lang-en" lang="en">Movie and series search bot migrated from PHP/MySQL to Python (aiogram 3) + PostgreSQL, adding inline search, TMDB lookup and a web admin panel.</span><span class="lang-ru" lang="ru" style="display:none">Бот для поиска фильмов и сериалов, перенесённый с PHP/MySQL на Python (aiogram 3) и PostgreSQL с inline-поиском, TMDB и веб-админкой.</span><span class="lang-uz" lang="uz" style="display:none">PHP/MySQL dan Python (aiogram 3) va PostgreSQL ga ko‘chirilgan kino bot: inline qidiruv, TMDB integratsiyasi va web admin panel bilan.</span>
                 </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/04-cinehub-movie-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/kino-bot.jpg" alt="Kino Bot" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Movie catalog bot · PHP/MySQL rewritten to aiogram 3 + PostgreSQL</span><span class="lang-ru" style="display:none">Кинобот · переписан с PHP/MySQL на aiogram 3 + PostgreSQL</span><span class="lang-uz" style="display:none">Kino boti · PHP/MySQL dan aiogram 3 + PostgreSQL ga ko‘chirilgan</span></figcaption>
+            </figure>
+        </header>
 
-                <dl class="cs-meta">
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Instant chat search</span><span class="lang-ru" style="display:none">Мгновенный inline-поиск</span><span class="lang-uz" style="display:none">Tezkor inline qidiruv</span></dt>
+                <dd>Inline</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Metadata integration</span><span class="lang-ru" style="display:none">Интеграция метаданных</span><span class="lang-uz" style="display:none">TMDB integratsiyasi</span></dt>
+                <dd>TMDB</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">asyncpg connection pool</span><span class="lang-ru" style="display:none">Пул asyncpg</span><span class="lang-uz" style="display:none">asyncpg ulanish pooli</span></dt>
+                <dd>PG</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Zero code-loss migration</span><span class="lang-ru" style="display:none">Перенос с сохранением кодов</span><span class="lang-uz" style="display:none">Kodlar saqlangan migratsiya</span></dt>
+                <dd>PHP → Py</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
                     <div>
                         <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
                         <dd>Python · aiogram 3 · PostgreSQL (asyncpg) · TMDB API · aiohttp</dd>
@@ -79,33 +123,68 @@
                         <dd>2026</dd>
                     </div>
                     <div>
-                        <dt><span class="lang-en">Migration</span><span class="lang-ru" style="display:none">Миграция</span><span class="lang-uz" style="display:none">Migratsiya</span></dt>
-                        <dd><span class="lang-en">PHP/MySQL → aiogram 3</span><span class="lang-ru" style="display:none">PHP/MySQL → aiogram 3</span><span class="lang-uz" style="display:none">PHP/MySQL → aiogram 3</span></dd>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
                     </div>
                 </dl>
-
-                <div class="cs-actions">
-                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/04-cinehub-movie-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/subtitr-bot.html"><span>01</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>02</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>03</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>04</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>05</span>Quiz Bot</a></li>
+                    <li><a href="/projects/wstore.html"><span>06</span>WStore</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>07</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html" class="current" aria-current="page"><span>08</span>Kino Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>09</span>Session Prep Bot</a></li>
+                    <li><a href="/projects/whost.html"><span>10</span>WHost</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>11</span>RadioGlobe</a></li>
+                    </ul>
                 </div>
-            </header>
+            </aside>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Maintaining a legacy PHP movie bot made inline search, async PostgreSQL queries and multi-bot web administration brittle. The rewrite focused on three goals:</span><span class="lang-ru" lang="ru" style="display:none">Поддержка старого PHP-бота усложняла inline-поиск, работу с PostgreSQL и веб-админку. Переписывание решило три задачи:</span><span class="lang-uz" lang="uz" style="display:none">Eski PHP kino botida inline qidiruv, asinxron baza va web adminni kengaytirish qiyin edi. Qayta yozishda uchta maqsad qo‘yildi:</span>
-                </p>
-                <ul class="cs-list">
-                    <li><span class="lang-en" lang="en">Fast movie lookups by code or inline query without blocking concurrent users or mandatory-subscription checks.</span><span class="lang-ru" lang="ru" style="display:none">Быстрый поиск по коду и inline-запросам без блокировки параллельных пользователей и проверки подписки.</span><span class="lang-uz" lang="uz" style="display:none">Kod yoki inline qidiruv orqali kino topish parallel foydalanuvchilar va obuna tekshiruvini sekinlashtirmasligi kerak.</span></li>
-                    <li><span class="lang-en" lang="en">Migrating existing movie records and users from MySQL/JSON without losing catalog codes.</span><span class="lang-ru" lang="ru" style="display:none">Перенос существующих фильмов и пользователей из MySQL/JSON без потери кодов каталога.</span><span class="lang-uz" lang="uz" style="display:none">Mavjud kino va foydalanuvchilarni MySQL/JSON dan kodlarini yo‘qotmasdan ko‘chirish.</span></li>
-                    <li><span class="lang-en" lang="en">Sharing a unified web-admin visual theme and bot selector alongside the Telegram admin workflow.</span><span class="lang-ru" lang="ru" style="display:none">Единая веб-админка с переключением ботов дополняет добавление контента через Telegram.</span><span class="lang-uz" lang="uz" style="display:none">Telegram admin bilan bir qatorda umumiy dizayn va bot tanlashga ega web admin panel kerak edi.</span></li>
-                </ul>
-            </section>
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Maintaining a legacy PHP movie bot made inline search, async PostgreSQL queries and multi-bot web administration brittle. The rewrite focused on three goals:</span><span class="lang-ru" lang="ru" style="display:none">Поддержка старого PHP-бота усложняла inline-поиск, работу с PostgreSQL и веб-админку. Переписывание решило три задачи:</span><span class="lang-uz" lang="uz" style="display:none">Eski PHP kino botida inline qidiruv, asinxron baza va web adminni kengaytirish qiyin edi. Qayta yozishda uchta maqsad qo‘yildi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Fast search & concurrency</span><span class="lang-ru" style="display:none">Скорость поиска</span><span class="lang-uz" style="display:none">Tezkor qidiruv va parallellik</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Fast movie lookups by code or inline query without blocking concurrent users or mandatory-subscription checks.</span><span class="lang-ru" lang="ru" style="display:none">Быстрый поиск по коду и inline-запросам без блокировки параллельных пользователей и проверки подписки.</span><span class="lang-uz" lang="uz" style="display:none">Kod yoki inline qidiruv orqali kino topish parallel foydalanuvchilar va obuna tekshiruvini sekinlashtirmasligi kerak.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Legacy catalog migration</span><span class="lang-ru" style="display:none">Перенос старого каталога</span><span class="lang-uz" style="display:none">Eski katalogni ko‘chirish</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Migrating existing movie records and users from MySQL/JSON without losing catalog codes.</span><span class="lang-ru" lang="ru" style="display:none">Перенос существующих фильмов и пользователей из MySQL/JSON без потери кодов каталога.</span><span class="lang-uz" lang="uz" style="display:none">Mavjud kino va foydalanuvchilarni MySQL/JSON dan kodlarini yo‘qotmasdan ko‘chirish.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Unified fleet admin UI</span><span class="lang-ru" style="display:none">Единая админ-панель</span><span class="lang-uz" style="display:none">Yagona admin interfeys</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Sharing a unified web-admin visual theme and bot selector alongside the Telegram admin workflow.</span><span class="lang-ru" lang="ru" style="display:none">Единая веб-админка с переключением ботов дополняет добавление контента через Telegram.</span><span class="lang-uz" lang="uz" style="display:none">Telegram admin bilan bir qatorda umumiy dizayn va bot tanlashga ega web admin panel kerak edi.</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
-                <div class="cs-diagram">
-                    <svg viewBox="0 0 860 220" role="img" aria-label="Kino Bot architecture: aiogram bot handlers (user, inline, callbacks, admin) connect to asyncpg PostgreSQL, TMDB API and aiohttp web admin">
-            <defs>
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 220" role="img" aria-label="Kino Bot architecture: aiogram bot handlers (user, inline, callbacks, admin) connect to asyncpg PostgreSQL, TMDB API and aiohttp web admin">
+            <defs><pattern id="kino-bot-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
         <marker id="kb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
         </marker>
@@ -113,7 +192,7 @@
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
         </marker>
     </defs>
-            <rect width="860" height="220" fill="#000"/>
+            <rect width="860" height="220" fill="#080808"/><rect width="860" height="220" fill="url(#kino-bot-dot)"/>
             <rect x="16" y="66" width="154" height="88" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
     <text x="93" y="96" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Users</text><text x="93" y="118" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">code · inline query</text><text x="93" y="136" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">subscription check</text>
             <rect x="216" y="60" width="198" height="100" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
@@ -129,67 +208,195 @@
             <line x1="414" y1="128" x2="457" y2="160" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#kb-d)"/>
             <line x1="638" y1="62" x2="681" y2="96" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#kb-d)"/>
         </svg>
-                </div>
-                <p class="cs-diagram-caption">
-                    <span class="lang-en">Modular handlers keep inline search, subscription checks and web administration cleanly separated over one asyncpg pool.</span><span class="lang-ru" style="display:none">Модульные обработчики разделяют inline-поиск, проверку подписки и веб-админку поверх общего пула asyncpg.</span><span class="lang-uz" style="display:none">Modulli handlerlar inline qidiruv, obuna tekshiruvi va web adminni bitta asyncpg pool ustida ajratib turadi.</span>
-                </p>
-            </section>
-
-            <section class="cs-section">
-                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
-                <div class="cs-decisions">
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Modular aiogram 3 + inline mode</span><span class="lang-ru" style="display:none">Модульный aiogram 3 и inline</span><span class="lang-uz" style="display:none">Modulli aiogram 3 va inline</span></h3>
-                            <span class="cs-code">handlers/inline.py · user.py · callbacks.py</span>
-                        </div>
-                        <p>
-                            <span class="lang-en" lang="en">Separates code lookup, ratings, random pick, inline search and join-request/subscription callbacks with explicit FSM states in <code>states.py</code> and keyboards in <code>keyboards.py</code>.</span><span class="lang-ru" lang="ru" style="display:none">Разделяет поиск по коду, рейтинг, случайный фильм, inline-режим и проверку подписки с явными состояниями FSM в <code>states.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Kod bo‘yicha qidiruv, reyting, tasodifiy kino, inline rejim va obuna callbacklarini <code>states.py</code> FSM bilan alohida modullarga ajratadi.</span>
-                        </p>
                     </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">TMDB lookup & asyncpg migration</span><span class="lang-ru" style="display:none">TMDB и миграция в PostgreSQL</span><span class="lang-uz" style="display:none">TMDB va PostgreSQL migratsiya</span></h3>
-                            <span class="cs-code">tmdb.py · migrate_mysql_to_pg.py</span>
+                    <p class="cs-diagram-caption"><span class="lang-en">Modular handlers keep inline search, subscription checks and web administration cleanly separated over one asyncpg pool.</span><span class="lang-ru" style="display:none">Модульные обработчики разделяют inline-поиск, проверку подписки и веб-админку поверх общего пула asyncpg.</span><span class="lang-uz" style="display:none">Modulli handlerlar inline qidiruv, obuna tekshiruvi va web adminni bitta asyncpg pool ustida ajratib turadi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Query / code</span><span class="lang-ru" style="display:none">Код или inline-запрос</span><span class="lang-uz" style="display:none">Kod yoki inline qidiruv</span></h3>
+                            <span class="cs-flow-mod">handlers/user.py · inline.py</span>
+                            <p><span class="lang-en" lang="en">Receives movie codes, random picks or inline queries from any Telegram chat.</span><span class="lang-ru" lang="ru" style="display:none">Принимает коды фильмов, случайный выбор и inline-запросы из любого чата.</span><span class="lang-uz" lang="uz" style="display:none">Kino kodi, tasodifiy tanlov yoki istalgan chatdagi inline so‘rovni oladi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en"><code>tmdb.py</code> enriches movie metadata on demand. <code>migrate_mysql_to_pg.py</code> and <code>migrate_from_json.py</code> migrate legacy PHP catalogs into <code>asyncpg</code> PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none"><code>tmdb.py</code> подгружает данные о фильмах. Скрипты <code>migrate_mysql_to_pg.py</code> и <code>migrate_from_json.py</code> переносят старую базу в <code>asyncpg</code> PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none"><code>tmdb.py</code> kino ma’lumotlarini qidiradi; <code>migrate_mysql_to_pg.py</code> va <code>migrate_from_json.py</code> eski bazani <code>asyncpg</code> PostgreSQL ga ko‘chiradi.</span>
-                        </p>
-                    </div>
-                    <div class="cs-decision">
-                        <div class="cs-decision-head">
-                            <h3><span class="lang-en">Unified aiohttp web admin</span><span class="lang-ru" style="display:none">Веб-админка на aiohttp</span><span class="lang-uz" style="display:none">Yagona aiohttp web admin</span></h3>
-                            <span class="cs-code">web/server.py · admin.py · theme.py</span>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Access gate</span><span class="lang-ru" style="display:none">Проверка доступа</span><span class="lang-uz" style="display:none">Obuna tekshiruvi</span></h3>
+                            <span class="cs-flow-mod">callbacks.py · utils.py</span>
+                            <p><span class="lang-en" lang="en">Checks channel membership and join-request callbacks before delivering media.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет подписку и заявки в каналы перед выдачей видео.</span><span class="lang-uz" lang="uz" style="display:none">Videoni berishdan oldin obuna va guruh so‘rovini tekshiradi.</span></p>
                         </div>
-                        <p>
-                            <span class="lang-en" lang="en">Runs alongside bot polling inside <code>bot.py</code>, exposing extended statistics and a bot-switcher theme matching the rest of the bot fleet.</span><span class="lang-ru" lang="ru" style="display:none">Запускается вместе с polling внутри <code>bot.py</code>, предоставляя расширенную статистику и общую тему с переключением ботов.</span><span class="lang-uz" lang="uz" style="display:none"><code>bot.py</code> ichida polling bilan birga ishlaydi va kengaytirilgan statistika hamda boshqa botlar bilan mos dizaynni beradi.</span>
-                        </p>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">DB & TMDB</span><span class="lang-ru" style="display:none">Поиск в БД и TMDB</span><span class="lang-uz" style="display:none">Baza va TMDB</span></h3>
+                            <span class="cs-flow-mod">db.py · tmdb.py</span>
+                            <p><span class="lang-en" lang="en">Queries PostgreSQL via asyncpg and enriches titles with TMDB metadata when needed.</span><span class="lang-ru" lang="ru" style="display:none">Ищет в PostgreSQL через asyncpg и дополняет карточки через TMDB.</span><span class="lang-uz" lang="uz" style="display:none">asyncpg bilan PostgreSQL dan qidiradi va kerak bo‘lsa TMDB dan boyitadi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Web & TG admin</span><span class="lang-ru" style="display:none">Управление каталогом</span><span class="lang-uz" style="display:none">Katalog boshqaruvi</span></h3>
+                            <span class="cs-flow-mod">web/server.py · admin.py</span>
+                            <p><span class="lang-en" lang="en">Content admins add movies in Telegram while stats run in the themed aiohttp panel.</span><span class="lang-ru" lang="ru" style="display:none">Контент добавляется в Telegram, статистика и настройки — в aiohttp веб-панели.</span><span class="lang-uz" lang="uz" style="display:none">Kontent Telegram’da qo‘shiladi, statistika aiohttp web panelda ko‘rinadi.</span></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="cs-section">
-                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
-                <p>
-                    <span class="lang-en" lang="en">Moved the catalog cleanly from PHP/MySQL to async Python with inline search, TMDB integration and web-based management.</span><span class="lang-ru" lang="ru" style="display:none">Каталог переведён с PHP/MySQL на асинхронный Python с inline-поиском, TMDB и веб-управлением.</span><span class="lang-uz" lang="uz" style="display:none">Katalog PHP/MySQL dan inline qidiruv, TMDB va web admin panelga ega asinxron Python tizimga ko‘chirildi.</span>
-                </p>
-            </section>
-        </article>
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Modular aiogram 3 + inline mode</span><span class="lang-ru" style="display:none">Модульный aiogram 3 и inline</span><span class="lang-uz" style="display:none">Modulli aiogram 3 va inline</span></h3>
+                                <span class="cs-code">handlers/inline.py · user.py · callbacks.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Separates code lookup, ratings, random pick, inline search and join-request/subscription callbacks with explicit FSM states in <code>states.py</code> and keyboards in <code>keyboards.py</code>.</span><span class="lang-ru" lang="ru" style="display:none">Разделяет поиск по коду, рейтинг, случайный фильм, inline-режим и проверку подписки с явными состояниями FSM в <code>states.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Kod bo‘yicha qidiruv, reyting, tasodifiy kino, inline rejim va obuna callbacklarini <code>states.py</code> FSM bilan alohida modullarga ajratadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Running both Telegram polling and the aiohttp web server in one entrypoint simplifies small VPS hosting, at the cost of coupling restarts.</span><span class="lang-ru" lang="ru" style="display:none">Запуск polling и aiohttp в одном процессе упрощает деплой на малом VPS, но связывает перезапуски.</span><span class="lang-uz" lang="uz" style="display:none">Polling va aiohttp ni bitta jarayonda yurgizish kichik VPS da oson, lekin restart birga bo‘ladi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">TMDB lookup & asyncpg migration</span><span class="lang-ru" style="display:none">TMDB и миграция в PostgreSQL</span><span class="lang-uz" style="display:none">TMDB va PostgreSQL migratsiya</span></h3>
+                                <span class="cs-code">tmdb.py · migrate_mysql_to_pg.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>tmdb.py</code> enriches movie metadata on demand. <code>migrate_mysql_to_pg.py</code> and <code>migrate_from_json.py</code> migrate legacy PHP catalogs into <code>asyncpg</code> PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none"><code>tmdb.py</code> подгружает данные о фильмах. Скрипты <code>migrate_mysql_to_pg.py</code> и <code>migrate_from_json.py</code> переносят старую базу в <code>asyncpg</code> PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none"><code>tmdb.py</code> kino ma’lumotlarini qidiradi; <code>migrate_mysql_to_pg.py</code> va <code>migrate_from_json.py</code> eski bazani <code>asyncpg</code> PostgreSQL ga ko‘chiradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Supporting both <code>migrate_mysql_to_pg.py</code> and <code>migrate_from_json.py</code> covered legacy exports cleanly without manual SQL editing.</span><span class="lang-ru" lang="ru" style="display:none">Два скрипта миграции (MySQL и JSON) позволили без ручной правки SQL перенести все старые данные.</span><span class="lang-uz" lang="uz" style="display:none">Ikkita migratsiya skripti (MySQL va JSON) eski ma’lumotlarni qo‘lda SQL yozmasdan ko‘chirishni ta’minladi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Unified aiohttp web admin</span><span class="lang-ru" style="display:none">Веб-админка на aiohttp</span><span class="lang-uz" style="display:none">Yagona aiohttp web admin</span></h3>
+                                <span class="cs-code">web/server.py · admin.py · theme.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Runs alongside bot polling inside <code>bot.py</code>, exposing extended statistics and a bot-switcher theme matching the rest of the bot fleet.</span><span class="lang-ru" lang="ru" style="display:none">Запускается вместе с polling внутри <code>bot.py</code>, предоставляя расширенную статистику и общую тему с переключением ботов.</span><span class="lang-uz" lang="uz" style="display:none"><code>bot.py</code> ichida polling bilan birga ishlaydi va kengaytirilgan statistika hamda boshqa botlar bilan mos dizaynni beradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Separating <code>handlers/inline.py</code> from <code>user.py</code> keeps inline response formatting lean and fast for Telegram timeouts.</span><span class="lang-ru" lang="ru" style="display:none">Выделение <code>handlers/inline.py</code> удерживает inline-ответы короткими и быстрыми для таймаутов Telegram.</span><span class="lang-uz" lang="uz" style="display:none"><code>handlers/inline.py</code> ni ajratish inline javoblarni tez va Telegram timeoutiga mos saqlaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-        <nav class="cs-pager" aria-label="Case study navigation">
-            <a href="/projects/document-convertor-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Document Convertor Bot</a>
-            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
-            <a href="/projects/session-prep-bot.html">Session Prep Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>handlers/inline.py</td>
+                                    <td><span class="lang-en" lang="en">Inline movie search directly inside any chat</span><span class="lang-ru" lang="ru" style="display:none">Inline-поиск фильмов в любом чате</span><span class="lang-uz" lang="uz" style="display:none">Istalgan chat ichida inline kino qidiruv</span></td>
+                                    <td>aiogram 3</td>
+                                </tr>
+                                <tr>
+                                    <td>db.py</td>
+                                    <td><span class="lang-en" lang="en">Async PostgreSQL pool and movie/user queries</span><span class="lang-ru" lang="ru" style="display:none">Пул PostgreSQL и запросы фильмов/пользователей</span><span class="lang-uz" lang="uz" style="display:none">PostgreSQL pool va kino/foydalanuvchi so‘rovlari</span></td>
+                                    <td>asyncpg</td>
+                                </tr>
+                                <tr>
+                                    <td>tmdb.py</td>
+                                    <td><span class="lang-en" lang="en">Fetches movie details and posters via TMDB API</span><span class="lang-ru" lang="ru" style="display:none">Получает описания и постеры через TMDB API</span><span class="lang-uz" lang="uz" style="display:none">TMDB API orqali kino tavsifi va poster oladi</span></td>
+                                    <td>TMDB API</td>
+                                </tr>
+                                <tr>
+                                    <td>migrate_mysql_to_pg.py</td>
+                                    <td><span class="lang-en" lang="en">Preserves legacy catalog codes during PG migration</span><span class="lang-ru" lang="ru" style="display:none">Перенос каталога из MySQL с сохранением кодов</span><span class="lang-uz" lang="uz" style="display:none">Eski kodlarni saqlab MySQL dan PG ga ko‘chiradi</span></td>
+                                    <td>Migration</td>
+                                </tr>
+                                <tr>
+                                    <td>web/server.py · theme.py</td>
+                                    <td><span class="lang-en" lang="en">Shared-theme aiohttp web admin with bot switcher</span><span class="lang-ru" lang="ru" style="display:none">Единая aiohttp веб-админка с переключением ботов</span><span class="lang-uz" lang="uz" style="display:none">Bot tanlashli yagona aiohttp web admin</span></td>
+                                    <td>aiohttp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Duplicate legacy records</span><span class="lang-ru" style="display:none">Дубли при миграции</span><span class="lang-uz" style="display:none">Migratsiyadagi takrorlar</span></h3>
+                            <p><span class="lang-en" lang="en">Migration scripts preserve catalog codes and reconcile MySQL/JSON entries into PostgreSQL cleanly.</span><span class="lang-ru" lang="ru" style="display:none">Скрипты миграции сохраняют коды каталога и чисто сводят записи в PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Migratsiya skriptlari kodlarni saqlab yozuvlarni toza ko‘chiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Join-request channels</span><span class="lang-ru" style="display:none">Закрытые каналы с заявкой</span><span class="lang-uz" style="display:none">So‘rovli yopiq kanallar</span></h3>
+                            <p><span class="lang-en" lang="en"><code>handlers/callbacks.py</code> tracks pending requests so users are not blocked falsely.</span><span class="lang-ru" lang="ru" style="display:none"><code>handlers/callbacks.py</code> учитывает заявки на вступление без ложных блокировок.</span><span class="lang-uz" lang="uz" style="display:none"><code>handlers/callbacks.py</code> yuborilgan obuna so‘rovlarini inobatga oladi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Missing TMDB result</span><span class="lang-ru" style="display:none">Фильм не найден в TMDB</span><span class="lang-uz" style="display:none">TMDB dan topilmagan kino</span></h3>
+                            <p><span class="lang-en" lang="en">Falls back gracefully to manual captioning and metadata stored in PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none">Корректно откатывается на ручное описание и данные из PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">PostgreSQL dagi qo‘lda kiritilgan tavsif bilan ishlashda davom etadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Restart during admin entry</span><span class="lang-ru" style="display:none">Перезапуск при добавлении</span><span class="lang-uz" style="display:none">Qo‘shish paytida restart</span></h3>
+                            <p><span class="lang-en" lang="en">Explicit FSM states in <code>states.py</code> keep admin multi-step uploads structured.</span><span class="lang-ru" lang="ru" style="display:none">Явные состояния FSM в <code>states.py</code> упорядочивают пошаговую загрузку.</span><span class="lang-uz" lang="uz" style="display:none"><code>states.py</code> dagi aniq FSM holatlari kontent qo‘shishni tartibli ushlaydi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Moved the catalog cleanly from PHP/MySQL to async Python with inline search, TMDB integration and web-based management.</span><span class="lang-ru" lang="ru" style="display:none">Каталог переведён с PHP/MySQL на асинхронный Python с inline-поиском, TMDB и веб-управлением.</span><span class="lang-uz" lang="uz" style="display:none">Katalog PHP/MySQL dan inline qidiruv, TMDB va web admin panelga ega asinxron Python tizimga ko‘chirildi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Ubuntu VPS running bot.py (aiogram 3 polling + aiohttp web admin) + PostgreSQL via deploy.sh.</span><span class="lang-ru" style="display:none">Ubuntu VPS: bot.py (aiogram 3 + aiohttp веб-админка) + PostgreSQL через deploy.sh.</span><span class="lang-uz" style="display:none">Ubuntu VPS da deploy.sh orqali bot.py (aiogram 3 + aiohttp admin) va PostgreSQL.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/document-convertor-bot.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">Document Convertor Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · PostgreSQL (asyncpg) · PyMuPDF · LibreOffice · Tesseract OCR</span>
+            </a>
+            <a href="/projects/session-prep-bot.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Session Prep Bot</span>
+                <span class="cs-pager-stack">Python · aiogram 3 · PostgreSQL (asyncpg) · Click API · HWID</span>
+            </a>
         </nav>
 
         <footer class="cs-footer">
             <span>Shamsiddin Shamsiyev · Backend Developer</span>
-            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
         </footer>
     </main>
 
     <script src="/assets/js/i18n.min.js?v=13" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>
