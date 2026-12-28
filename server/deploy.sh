@@ -22,8 +22,12 @@ npm ci --no-audit --no-fund
 npm run build
 stage=$(remote 'mktemp -d /tmp/shamsiyev.XXXXXXXX')
 [[ $stage =~ ^/tmp/shamsiyev\.[a-zA-Z0-9]{8}$ ]]
-rsync -rt -e 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' \
-    index.html cv.html resume.html 404.html robots.txt sitemap.xml assets "$host:$stage/"
+rsync -rt \
+    --exclude='/assets/css/main.css' \
+    --exclude='/assets/js/script.js' --exclude='/assets/js/showcase.js' \
+    --exclude='/assets/js/i18n.js' --exclude='/assets/js/cursor.js' --exclude='/assets/js/commands.js' \
+    -e 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' \
+    index.html cv.html resume.html 404.html robots.txt sitemap.xml favicon.svg favicon.ico apple-touch-icon.png profile.json assets "$host:$stage/"
 
 remote "sudo -n bash -s -- '$stage'" <<'REMOTE'
 set -euo pipefail
@@ -48,7 +52,7 @@ trap rollback EXIT
 mv "$live" "$backup/site"
 mv "$next" "$live"
 restorecon -R "$live"
-for path in index.html cv.html resume.html assets/css/main.min.css assets/css/colors.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js; do
+for path in index.html cv.html resume.html assets/css/main.min.css assets/css/colors.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js assets/js/commands.min.js favicon.svg favicon.ico apple-touch-icon.png assets/images/social-preview-v1.png sitemap.xml; do
     curl -fsS --max-time 10 --resolve shamsiyev.uz:443:127.0.0.1 "https://shamsiyev.uz/$path" | cmp - "$live/$path"
 done
 trap - EXIT

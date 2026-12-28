@@ -1,0 +1,10 @@
+{
+  "name": "Shamsiddin Shamsiyev",
+  "role": "Backend Developer",
+  "location": "Tashkent, Uzbekistan",
+  "timeZone": "Asia/Tashkent",
+  "website": "https://shamsiyev.uz/",
+  "cv": "https://shamsiyev.uz/cv.html",
+  "resume": "https://shamsiyev.uz/resume.html",
+  "skills": ["Python", "Django", "FastAPI", "PostgreSQL", "Docker"]
+}
