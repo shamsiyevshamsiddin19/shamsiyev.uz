@@ -2583,3 +2583,73 @@ body:has(#commands[open]) { overflow: hidden; }
     gap: 8px 18px;
     align-items: center;
 }
+
+/* Backend availability status & copyable /api/profile snippet */
+.about-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2, #c4c4c4);
+    font-size: 13px;
+}
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    flex: 0 0 7px;
+}
+.api-snippet { min-width: 0; }
+.api-cmd-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-top: 6px;
+}
+.api-cmd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    color: #fff;
+    background: #0d0d0d;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    padding: 7px 11px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+.api-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #000;
+    color: #c4c4c4;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.api-copy-btn:hover,
+.api-copy-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.api-json-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 6px;
+}
+.api-json-link:hover { text-decoration: underline; }
+.api-copy-status {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    min-height: 16px;
+}

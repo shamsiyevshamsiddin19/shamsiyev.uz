@@ -525,4 +525,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
+
+    // Copy curl /api/profile snippet
+    document.querySelectorAll('.api-copy-btn').forEach((btn) => {
+        const icon = btn.querySelector('i');
+        const status = btn.closest('.api-snippet')?.querySelector('.api-copy-status');
+        let timer;
+        btn.addEventListener('click', async () => {
+            const cmd = btn.dataset.copy || '';
+            const lang = document.documentElement.lang;
+            const copiedText = (typeof I18N !== 'undefined' && I18N[lang]?.copied_api) || 'Copied';
+            try {
+                await navigator.clipboard.writeText(cmd);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = cmd;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.append(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            if (icon) icon.className = 'ri-check-line';
+            if (status) status.textContent = copiedText;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (icon) icon.className = 'ri-file-copy-line';
+                if (status) status.textContent = '';
+            }, 2000);
+        });
+    });
 })();

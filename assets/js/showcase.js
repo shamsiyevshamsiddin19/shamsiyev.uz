@@ -379,7 +379,7 @@ function stackCard(p, i, total, lang) {
     const title = pick(p.title, lang);
     const desc = pick(p.desc, lang);
     const cover = p.image
-        ? `<img src="${esc(thumbnail(p.image))}" alt="${esc(title)}" loading="lazy" decoding="async">`
+        ? `<img src="${esc(thumbnail(p.image))}" alt="${esc(title)}" width="640" height="400" loading="lazy" decoding="async">`
         : coverSVG(title, p, i);
     const tags = (p.tags || []).map((tg) => `<span class="tag">${esc(tg)}</span>`).join("");
     const num = String(i + 1).padStart(2, "0");
@@ -601,7 +601,7 @@ function certFanCard(c, i, total, lang) {
     const issuer = pick(c.issuer, lang);
     const desc = pick(c.desc, lang);
     const cover = c.image
-        ? `<img src="${esc(thumbnail(c.image))}" data-full="${esc(c.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
+        ? `<img src="${esc(thumbnail(c.image))}" data-full="${esc(c.image)}" alt="${esc(title)}" width="640" height="400" loading="lazy" decoding="async">`
         : coverSVG(title, { icon: c.icon || "star", accent, category: issuer }, "c" + i);
     const preview = c.image
         ? `<button class="pcard-cover certificate-cover" type="button" aria-haspopup="dialog" aria-label="${esc(I18N[lang].enlarge_certificate)} — ${esc(title)}">${cover}<i class="ri-zoom-in-line" aria-hidden="true"></i></button>`

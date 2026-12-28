@@ -55,7 +55,7 @@ CASE_STUDIES.forEach((cs, idx) => {
 
     const mediaInner = ex.coverSvg
         ? ex.coverSvg
-        : `<img src="${escAttr(ex.coverImage)}" alt="${escAttr(cs.title.en)}" loading="eager" decoding="async">`;
+        : `<img src="${escAttr(ex.coverImage)}" alt="${escAttr(cs.title.en)}" width="640" height="400" loading="eager" decoding="async">`;
 
     const metricsHtml = ex.metrics
         .map(
@@ -188,7 +188,7 @@ ${jsonLd}
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=38">
     <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
@@ -368,7 +368,7 @@ ${edgesHtml}
         </footer>
     </main>
 
-    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/i18n.min.js?v=14" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
     <script src="/assets/js/commands.min.js?v=3" defer></script>
     <script src="/assets/js/case-study.min.js?v=1" defer></script>
