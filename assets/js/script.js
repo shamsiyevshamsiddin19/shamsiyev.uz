@@ -136,14 +136,29 @@ function setupDevelopers() {
     row.addEventListener('focusin', sync);
     row.addEventListener('focusout', () => queueMicrotask(sync));
 
+    function initialsOf(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "";
+        return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+    }
+    row.querySelectorAll('.network-avatar').forEach(avatar => {
+        const img = avatar.querySelector('img');
+        if (img && img.alt) avatar.dataset.initials = initialsOf(img.alt);
+    });
+
     function loadPortraits() {
         row.querySelectorAll('img[data-avatar]').forEach(img => {
+            const avatar = img.parentElement;
+            img.addEventListener('load', () => {
+                avatar.classList.add('loaded');
+            }, { once: true });
             img.addEventListener('error', () => {
-                const initials = img.alt.split(' ').map(word => word[0]).join('');
-                img.parentElement.textContent = initials;
+                avatar.classList.add('is-fallback');
+                img.hidden = true;
             }, { once: true });
             img.src = img.dataset.avatar;
             img.removeAttribute('data-avatar');
+            if (img.complete && img.naturalWidth > 0) avatar.classList.add('loaded');
         });
     }
     if (window.IntersectionObserver) {
@@ -151,7 +166,7 @@ function setupDevelopers() {
             if (!entry.isIntersecting) return;
             portraits.disconnect();
             loadPortraits();
-        }, { rootMargin: '500px' });
+        }, { rootMargin: '1400px' });
         portraits.observe(row);
     } else loadPortraits();
     watchMotion(row, active => { running = active; sync(); });
@@ -251,37 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof I18N !== 'undefined') form.querySelector('fieldset').disabled = false;
     }
     setupDevelopers();
-    const skills = document.querySelector('.skills-grid');
-    if (skills) {
-        const rotators = [
-            { id: 'sql-skill', items: ['PostgreSQL', 'SQLite', 'MySQL'] },
-            { id: 'py-skill', items: ['Django', 'FastAPI'] },
-            { id: 'web-skill', items: ['HTML', 'CSS', 'TypeScript'] },
-            { id: 'tools-skill', items: ['Docker', 'Redis', 'Celery'] },
-            { id: 'git-skill', items: ['Version Control', 'CI/CD', 'GitHub Actions'] },
-        ];
-        let interval, fade, index = 0;
-        const entries = rotators.map(({id, items}) => ({ el: document.getElementById(id), items }));
-        watchMotion(skills, (active, reduced) => {
-            clearInterval(interval);
-            clearTimeout(fade);
-            for (const {el, items} of entries) {
-                el.style.opacity = '1';
-                el.textContent = reduced ? items.join(' · ') : items[index % items.length];
-            }
-            if (!active) return;
-            interval = setInterval(() => {
-                for (const {el} of entries) el.style.opacity = '0';
-                fade = setTimeout(() => {
-                    index++;
-                    for (const {el, items} of entries) {
-                        el.textContent = items[index % items.length];
-                        el.style.opacity = '1';
-                    }
-                }, 500);
-            }, 4000);
-        });
-    }
 });
 
 // === Typewriter effect ===
@@ -338,11 +322,11 @@ document.addEventListener('DOMContentLoaded', () => {
         done = true;
         parsed.forEach(({ el, num, suffix }) => {
             const start = performance.now();
-            const dur = 1400;
+            const dur = 550;
             (function tick(now) {
                 const t = Math.min((now - start) / dur, 1);
-                const ease = 1 - Math.pow(1 - t, 3);
-                el.textContent = Math.floor(ease * num) + suffix;
+                const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+                el.textContent = (t === 1 ? num : Math.round(ease * num)) + suffix;
                 if (t < 1) requestAnimationFrame(tick);
             })(start);
         });
@@ -374,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Stagger cards within their grids
     document.querySelectorAll('.skills-grid, .project-grid, .blog-grid, .network-grid').forEach(grid => {
         Array.from(grid.children).forEach((child, idx) => {
-            if (child.classList.contains('reveal')) child.style.transitionDelay = (idx * 0.09).toFixed(2) + 's';
+            if (child.classList.contains('reveal')) child.style.transitionDelay = (idx * 0.035).toFixed(3) + 's';
         });
     });
 
@@ -390,9 +374,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.classList.remove('reveal', 'visible');
                 el.style.transitionDelay = '';
                 el.style.willChange = '';
-            }, 1500);
+            }, 720);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
 
     els.forEach(el => observer.observe(el));
 });
@@ -526,9 +510,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
 
-    // Copy curl /api/profile snippet
+})();
+
+// === Copy curl /api/profile snippet (works on all devices & reduced motion) ===
+(function () {
+    const COPY_SVG = '<svg class="inline-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const CHECK_SVG = '<svg class="inline-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
     document.querySelectorAll('.api-copy-btn').forEach((btn) => {
-        const icon = btn.querySelector('i');
         const status = btn.closest('.api-snippet')?.querySelector('.api-copy-status');
         let timer;
         btn.addEventListener('click', async () => {
@@ -547,11 +535,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.execCommand('copy');
                 ta.remove();
             }
-            if (icon) icon.className = 'ri-check-line';
+            btn.classList.add('is-copied');
+            btn.innerHTML = CHECK_SVG;
             if (status) status.textContent = copiedText;
             clearTimeout(timer);
             timer = setTimeout(() => {
-                if (icon) icon.className = 'ri-file-copy-line';
+                btn.classList.remove('is-copied');
+                btn.innerHTML = COPY_SVG;
                 if (status) status.textContent = '';
             }, 2000);
         });

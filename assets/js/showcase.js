@@ -387,8 +387,9 @@ function stackCard(p, i, total, lang) {
     const accent = p.accent || "#38bdf8";
     const linkIcon = p.linkIcon || "ri-github-line";
     const linkLabel = p.linkLabelKey ? t[p.linkLabelKey] : t.source_code;
+    const caseIcon = `<svg class="inline-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`;
     const caseLink = p.caseStudy
-        ? `<a href="${esc(p.caseStudy)}" class="project-link project-link-case"><i class="ri-article-line" aria-hidden="true"></i> ${esc(t.case_study)}</a>`
+        ? `<a href="${esc(p.caseStudy)}" class="project-link project-link-case">${caseIcon} ${esc(t.case_study)}</a>`
         : "";
     return `<article class="pcard" style="--accent:${esc(accent)}">
         <div class="pcard-cover">${cover}</div>
@@ -439,6 +440,20 @@ function initFanDeck(deckId, stageId, dotsId, label) {
 
     const render = () => {
         stage.dataset.selected = String(front);
+        const isGrid = deck.classList.contains("is-grid");
+        if (isGrid) {
+            cards.forEach((card) => {
+                card.style.transform = "";
+                card.style.zIndex = "";
+                card.style.opacity = "";
+                card.style.filter = "";
+                card.style.pointerEvents = "";
+                card.dataset.front = "1";
+                card.setAttribute("aria-hidden", "false");
+                card.querySelectorAll("a, button").forEach((control) => { control.tabIndex = 0; });
+            });
+            return;
+        }
         cards.forEach((card, i) => {
             const r = (i - front + n) % n;                 // 0 = front card
             const k = Math.min(r, n - r);                  // depth into the stack
@@ -503,9 +518,10 @@ function initFanDeck(deckId, stageId, dotsId, label) {
 
     // Click behaviour: a card behind the front comes forward; clicking the front
     // card advances to the next one — but a tap on the Source Code link still
-    // opens it normally.
+    // opens it normally. In Grid mode cards stay static and clickable links work directly.
     cards.forEach((card, i) => {
         card.addEventListener("click", (e) => {
+            if (deck.classList.contains("is-grid")) return;
             if (card.dataset.front === "1") {
                 if (e.target.closest("a")) return;
                 const preview = e.target.closest(".certificate-cover");
@@ -539,7 +555,28 @@ function initFanDeck(deckId, stageId, dotsId, label) {
     const controls = deck.querySelector(".pdeck-controls");
     if (controls) controls.style.display = n < 2 ? "none" : "";
 
+    deck._syncView = render;
     render();
+}
+
+function initProjectViewToggle() {
+    const deck = document.getElementById("projectDeck");
+    const buttons = document.querySelectorAll(".view-toggle .view-btn");
+    if (!deck || !buttons.length) return;
+    buttons.forEach((btn) => {
+        if (btn.dataset.bound === "1") return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+            const toGrid = btn.dataset.view === "grid";
+            deck.classList.toggle("is-grid", toGrid);
+            buttons.forEach((b) => {
+                const active = (b.dataset.view === "grid") === toGrid;
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-pressed", String(active));
+            });
+            if (typeof deck._syncView === "function") deck._syncView();
+        });
+    });
 }
 
 const viewer = typeof document !== "undefined" && document.getElementById("certificatePreview");
@@ -631,6 +668,7 @@ function renderShowcase(lang) {
     if (projectStage) {
         projectStage.innerHTML = PROJECTS.map((p, i) => stackCard(p, i, PROJECTS.length, lang)).join("");
         initFanDeck("projectDeck", "projectGrid", "projectDots", t.project_label);
+        initProjectViewToggle();
     }
     const certStage = document.getElementById("certGrid");
     if (certStage) {
