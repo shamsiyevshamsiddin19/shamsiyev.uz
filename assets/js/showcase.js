@@ -460,10 +460,13 @@ function initFanDeck(deckId, stageId, dotsId, label) {
             card.dataset.side = side;
             card.dataset.front = r === 0 ? "1" : "0";
             card.setAttribute("aria-hidden", r === 0 ? "false" : "true");
-            const link = card.querySelector("a");
-            if (link) link.tabIndex = r === 0 ? 0 : -1;
+            card.querySelectorAll("a, button").forEach(control => {
+                control.tabIndex = r === 0 ? 0 : -1;
+            });
         });
+        const first = Math.max(0, Math.min(front - 2, n - 5));
         dots.forEach((dot, i) => {
+            dot.classList.toggle("nearby", i >= first && i < first + 5);
             dot.classList.toggle("active", i === front);
             dot.setAttribute("aria-pressed", String(i === front));
         });
@@ -486,6 +489,11 @@ function initFanDeck(deckId, stageId, dotsId, label) {
         card.addEventListener("click", (e) => {
             if (card.dataset.front === "1") {
                 if (e.target.closest("a")) return;
+                const preview = e.target.closest(".certificate-cover");
+                if (preview) {
+                    openCertificate(preview.querySelector("img"));
+                    return;
+                }
                 e.preventDefault();
                 go(1);
             } else {
@@ -515,6 +523,31 @@ function initFanDeck(deckId, stageId, dotsId, label) {
     render();
 }
 
+const viewer = document.getElementById("certificatePreview");
+function openCertificate(source) {
+    const image = viewer.querySelector("img");
+    image.src = source.src;
+    image.alt = source.alt;
+    viewer.querySelector("h2").textContent = source.alt;
+    viewer.showModal();
+}
+
+if (viewer) {
+    const zoom = viewer.querySelector("[data-zoom]");
+    const pane = viewer.querySelector(".preview-image");
+    function setZoom(enlarged) {
+        pane.classList.toggle("enlarged", enlarged);
+        zoom.setAttribute("aria-pressed", String(enlarged));
+        zoom.firstElementChild.className = enlarged ? "ri-zoom-out-line" : "ri-zoom-in-line";
+        pane.scrollTop = pane.scrollLeft = 0;
+    }
+    zoom.addEventListener("click", () => setZoom(!pane.classList.contains("enlarged")));
+    pane.querySelector("img").addEventListener("click", () => zoom.click());
+    viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener("close", () => setZoom(false));
+}
+
 function certFanCard(c, i, total, lang) {
     const t = UI[lang];
     const accent = (c && c.accent) || "#fbbf24";
@@ -536,15 +569,18 @@ function certFanCard(c, i, total, lang) {
     const issuer = pick(c.issuer, lang);
     const desc = pick(c.desc, lang);
     const cover = c.image
-        ? `<img src="${esc(c.image)}" alt="${esc(title)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" style="object-position:top;background:#fff">`
+        ? `<img src="${esc(c.image)}" alt="${esc(title)}" loading="lazy" decoding="async">`
         : coverSVG(title, { icon: c.icon || "star", accent, category: issuer }, "c" + i);
+    const preview = c.image
+        ? `<button class="pcard-cover certificate-cover" type="button" aria-haspopup="dialog" aria-label="${esc(I18N[lang].enlarge_certificate)} — ${esc(title)}">${cover}<i class="ri-zoom-in-line" aria-hidden="true"></i></button>`
+        : `<div class="pcard-cover">${cover}</div>`;
     const cta = c.link
         ? `<a class="project-link" href="${esc(c.link)}" target="_blank" rel="noopener"><i class="ri-external-link-line" aria-hidden="true"></i> ${esc(t.view_credential)}</a>`
         : c.image
         ? `<a class="project-link" href="${esc(c.image)}" target="_blank" rel="noopener"><i class="ri-image-line" aria-hidden="true"></i> ${esc(t.view_certificate)}</a>`
         : `<span class="project-link">${esc(issuer)}</span>`;
     return `<article class="pcard" style="--accent:${accent}">
-        <div class="pcard-cover">${cover}</div>
+        ${preview}
         <div class="pcard-body">
             <div class="pcard-index">${esc(c.date || "")}${issuer ? " · " + esc(issuer) : ""}</div>
             <h3>${esc(title)}</h3>

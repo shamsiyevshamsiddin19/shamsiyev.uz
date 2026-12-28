@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page not found | Shamsiddin Shamsiyev</title>
+    <title data-i18n="error_title">404 — Page not found | Shamsiddin Shamsiyev</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml"
@@ -48,15 +48,18 @@
         }
         .btn:hover { background: #fff; color: #000; border-color: #fff; }
     </style>
-    <link rel="stylesheet" href="/assets/css/colors.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
 </head>
 
 <body class="error-page">
-    <div class="logo">SH</div>
-    <div class="code">404</div>
-    <h1>PAGE NOT FOUND</h1>
-    <p>The page you're looking for doesn't exist or has moved. Let's get you back on track.</p>
-    <a href="/" class="btn">BACK TO HOME</a>
+    <main>
+        <div class="logo">SH</div>
+        <div class="code">404</div>
+        <h1 data-i18n="error_heading">PAGE NOT FOUND</h1>
+        <p data-i18n="error_message">The page you're looking for doesn't exist or has moved. Let's get you back on track.</p>
+        <a href="/" class="btn" data-i18n="error_back">BACK TO HOME</a>
+    </main>
+    <script src="/assets/js/i18n.min.js?v=5"></script>
 </body>
 
 </html>

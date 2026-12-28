@@ -156,7 +156,7 @@
   .scroll-progress,
   .preloader-logo::after,
   .nav a::after,
-  .spot-dot.active,
+  .spot-dot.active::before,
   .doc-section h2::after,
   .portfolio-info h2::after,
   .skills-container h2::after,
@@ -232,7 +232,7 @@
   .network-avatar {
     border-color: var(--border-2);
   }
-  .spot-dot:not(.active) {
+  .spot-dot:not(.active)::before {
     background: var(--edge);
   }
   .input-group input,
@@ -253,7 +253,7 @@
     outline-color: var(--tone);
   }
   .footer-name,
-  .footer h4,
+  .footer h2,
   .network-link:hover,
   .project-link:hover,
   .doc-container a:hover {

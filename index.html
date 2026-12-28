@@ -37,7 +37,7 @@
       "knowsAbout": ["Python", "Django", "FastAPI", "PostgreSQL", "Docker", "Backend Development", "Telegram Bots"],
       "sameAs": [
         "https://github.com/shamsiyevshamsiddin19",
-        "https://www.linkedin.com/in/shamsiddin-shamsiyev-395516341/",
+        "https://linkedin.com/in/shamsiyev-shamsiddin",
         "https://t.me/shamsiyev_shamsiddin"
       ]
     }
@@ -50,11 +50,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="stylesheet" href="assets/css/main.min.css?v=25">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=26">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Onest:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/colors.css?v=1">
+    <link rel="stylesheet" href="assets/css/colors.css?v=2">
 </head>
 
 <body>
@@ -85,7 +85,7 @@
     </header>
 
     <div class="social-links">
-        <a href="https://www.linkedin.com/in/shamsiddin-shamsiyev-395516341/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+        <a href="https://linkedin.com/in/shamsiyev-shamsiddin" target="_blank" rel="noopener" aria-label="LinkedIn"><i
                 class="ri-linkedin-box-line" aria-hidden="true"></i></a>
         <a href="https://t.me/shamsiyev_shamsiddin" target="_blank" rel="noopener" aria-label="Telegram"><i class="ri-telegram-line" aria-hidden="true"></i></a>
         <a href="https://github.com/shamsiyevshamsiddin19" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
@@ -335,6 +335,15 @@
             </div>
         </section>
 
+        <dialog id="certificatePreview" aria-labelledby="certificateTitle">
+            <div class="preview-toolbar">
+                <h2 id="certificateTitle"></h2>
+                <button type="button" data-zoom aria-pressed="false" data-i18n-label="zoom" aria-label="Zoom"><i class="ri-zoom-in-line" aria-hidden="true"></i></button>
+                <button type="button" data-close autofocus data-i18n-label="close" aria-label="Close"><i class="ri-close-line" aria-hidden="true"></i></button>
+            </div>
+            <div class="preview-image" tabindex="0"><img alt=""></div>
+        </dialog>
+
         <!-- Contact Section -->
         <section class="section contact" id="contact">
             <div class="contact-grid">
@@ -356,22 +365,25 @@
                 </div>
                 <div class="contact-form">
                     <h2 data-i18n="cform_h">CONTACT FORM</h2>
-                    <form id="contactForm">
-                        <!-- Honeypot: bots fill this, humans never see it; FormSubmit discards such submissions -->
-                        <input type="text" name="_honey" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <div class="input-group">
-                            <input type="text" name="name" autocomplete="name" data-i18n-ph="ph_name" placeholder="Name Surname" aria-label="Name Surname" required>
-                        </div>
-                        <div class="input-group">
-                            <input type="tel" name="phone" autocomplete="tel" data-i18n-ph="ph_phone" placeholder="Your phone" aria-label="Your phone number" required>
-                        </div>
-                        <div class="input-group">
-                            <input type="email" name="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="Your e-mail" aria-label="Your e-mail" required>
-                        </div>
-                        <div class="input-group">
-                            <textarea name="message" data-i18n-ph="ph_msg" placeholder="Message" aria-label="Message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn" aria-live="polite" data-i18n="btn_send">SEND MESSAGE</button>
+                    <form id="contactForm" method="post">
+                        <fieldset disabled>
+                            <!-- Honeypot: bots fill this, humans never see it; FormSubmit discards such submissions -->
+                            <input type="text" name="_honey" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <div class="input-group">
+                                <input type="text" name="name" autocomplete="name" pattern=".*\S.*" data-i18n-ph="ph_name" placeholder="Name Surname" aria-label="Name Surname" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" name="phone" autocomplete="tel" maxlength="32" pattern="\s*\+?(?:[\s\(\).\-]*[0-9]){7,15}[\s\(\).\-]*" data-i18n-ph="ph_phone" placeholder="Your phone" aria-label="Your phone number" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" name="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="Your e-mail" aria-label="Your e-mail" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea name="message" data-i18n-ph="ph_msg" placeholder="Message" aria-label="Message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" aria-live="polite" data-i18n="btn_send">SEND MESSAGE</button>
+                        </fieldset>
+                        <noscript><a href="mailto:shamsiyevshamsiddin19@gmail.com">shamsiyevshamsiddin19@gmail.com</a></noscript>
                     </form>
                 </div>
             </div>
@@ -384,10 +396,10 @@
                     <a href="#home" class="footer-logo">SH</a>
                     <p class="footer-name" data-i18n="name_shamsiddin">Shamsiddin Shamsiyev</p>
                     <p class="footer-tagline" data-i18n="f_role">Backend Developer — Python · Django · FastAPI</p>
-                    <p class="footer-loc"><i class="ri-map-pin-line" aria-hidden="true"></i> Tashkent, Uzbekistan</p>
+                    <p class="footer-loc"><i class="ri-map-pin-line" aria-hidden="true"></i> <span data-i18n="val_addr">Tashkent, Uzbekistan</span></p>
                 </div>
                 <nav class="footer-nav" aria-label="Footer">
-                    <h4 data-i18n="f_explore">Explore</h4>
+                    <h2 data-i18n="f_explore">Explore</h2>
                     <a href="#about" data-i18n="nav_about">About</a>
                     <a href="#skills" data-i18n="nav_skills">Skills</a>
                     <a href="#projects" data-i18n="nav_projects">Projects</a>
@@ -395,10 +407,10 @@
                     <a href="#contact" data-i18n="nav_contact">Contact</a>
                 </nav>
                 <div class="footer-connect">
-                    <h4 data-i18n="f_connect">Connect</h4>
+                    <h2 data-i18n="f_connect">Connect</h2>
                     <a href="mailto:shamsiyevshamsiddin19@gmail.com" class="footer-email"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
                     <div class="footer-socials">
-                        <a href="https://www.linkedin.com/in/shamsiddin-shamsiyev-395516341/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
+                        <a href="https://linkedin.com/in/shamsiyev-shamsiddin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
                         <a href="https://t.me/shamsiyev_shamsiddin" target="_blank" rel="noopener" aria-label="Telegram"><i class="ri-telegram-line" aria-hidden="true"></i></a>
                         <a href="https://github.com/shamsiyevshamsiddin19" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
                     </div>
@@ -411,10 +423,10 @@
         </footer>
     </main>
 
-    <script src="assets/js/track.js?v=1" defer></script>
-    <script src="assets/js/i18n.min.js?v=4"></script>
-    <script src="assets/js/showcase.min.js?v=16"></script>
-    <script src="assets/js/script.min.js?v=18"></script>
+    <script src="assets/js/track.js?v=2" defer></script>
+    <script src="assets/js/i18n.min.js?v=5"></script>
+    <script src="assets/js/showcase.min.js?v=17"></script>
+    <script src="assets/js/script.min.js?v=19"></script>
     <script src="assets/js/cursor.min.js?v=1" defer></script>
 
     <!-- Cloudflare Web Analytics (privacy-friendly, no cookies).
