@@ -957,6 +957,39 @@ body {
 .pcard[data-front="0"] { cursor: pointer; }
 .pcard[data-front="1"] { cursor: default; }
 
+/* Back cards are decorative previews. Keep their intrinsic size so the
+   stage does not jump when the longest translation comes to the front. */
+.pcard[data-front="0"] .pcard-body {
+    visibility: hidden;
+    pointer-events: none;
+}
+.pcard[data-front="0"] .pcard-body > * { position: relative; }
+.pcard[data-front="0"] .pcard-body > *::before {
+    content: "";
+    visibility: visible;
+    position: absolute;
+    top: .45em;
+    left: 0;
+    width: 52%;
+    height: .38em;
+    border-radius: 1em;
+    background: currentColor;
+    opacity: .5;
+}
+.pcard[data-front="0"] .pcard-body > h3::before { width: 74%; }
+.pcard[data-front="0"] .pcard-body > .pcard-index::before { width: 24%; }
+.pcard[data-front="0"] .pcard-body > p::before {
+    width: 94%;
+    height: .25em;
+    box-shadow: 0 1.6em, 0 3.2em;
+    opacity: .4;
+}
+.pcard[data-front="0"] .pcard-body > .tags::before {
+    width: 66%;
+    opacity: .18;
+}
+
+
 .pdeck-controls {
     display: flex;
     align-items: center;
