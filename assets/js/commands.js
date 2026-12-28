@@ -13,7 +13,7 @@
         ['network', 'mentors_h'], ['certificates', 'nav_certs'], ['contact', 'nav_contact']
     ];
     const platformKey = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+';
-    const email = document.querySelector('a[href^="mailto:"]').getAttribute('href').slice(7);
+    const email = document.querySelector('a[href^="mailto:"]')?.getAttribute('href').slice(7) || 'shamsiyevshamsiddin19@gmail.com';
     const launcher = document.createElement('button');
     launcher.type = 'button';
     launcher.className = 'commands-trigger';
@@ -61,6 +61,9 @@
             ...sections.map(([id, key]) => ({ label: dict[key], href: sectionLink(id), keywords: id })),
             { label: dict.btn_view_cv, href: '/cv.html' },
             { label: dict.btn_view_resume, href: '/resume.html', keywords: 'resume rezyume cv' },
+            { label: dict.case_study + ': WStore', href: '/projects/wstore.html', keywords: 'case study architecture wstore click django tahlil кейс' },
+            { label: dict.case_study + ': WHost', href: '/projects/whost.html', keywords: 'case study architecture whost ssh ed25519 tahlil кейс' },
+            { label: dict.case_study + ': RadioGlobe', href: '/projects/radioglobe.html', keywords: 'case study architecture radioglobe fastapi ssrf redis tahlil кейс' },
             ...[['en', 'English'], ['ru', 'Русский'], ['uz', 'O‘zbekcha']].map(([lang, label]) => ({
                 label, keywords: dict.language + ' ' + lang,
                 run: () => document.querySelector('[data-lang="' + lang + '"]').click()
