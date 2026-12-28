@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Convertor Bot Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Document Convertor Bot: aiogram 3, asyncpg PostgreSQL, PyMuPDF, LibreOffice, Tesseract OCR and off-event-loop conversions.">
+    <meta property="og:title" content="Document Convertor Bot Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Document Convertor Bot: aiogram 3, asyncpg PostgreSQL, PyMuPDF, LibreOffice, Tesseract OCR and off-event-loop conversions.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/document-convertor-bot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Document Convertor Bot Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Document Convertor Bot: aiogram 3, asyncpg PostgreSQL, PyMuPDF, LibreOffice, Tesseract OCR and off-event-loop conversions.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/document-convertor-bot.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Document Convertor Bot — Backend Case Study",
+  "description": "Backend architecture case study for Document Convertor Bot: aiogram 3, asyncpg PostgreSQL, PyMuPDF, LibreOffice, Tesseract OCR and off-event-loop conversions.",
+  "url": "https://shamsiyev.uz/projects/document-convertor-bot.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 07 / 11</span><span class="lang-ru" style="display:none">КЕЙС 07 / 11</span><span class="lang-uz" style="display:none">TAHLIL 07 / 11</span></span>
+                <h1><span class="lang-en" lang="en">Document Convertor Bot</span><span class="lang-ru" lang="ru" style="display:none">Бот конвертации документов</span><span class="lang-uz" lang="uz" style="display:none">Hujjat Konvertor Bot</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Python (aiogram 3) document conversion backend migrated from PHP: handles image/file to PDF/ZIP, Office to PDF, PDF/DOCX conversion, OCR, merge, split and watermarking.</span><span class="lang-ru" lang="ru" style="display:none">Backend конвертации документов на Python (aiogram 3), перенесённый с PHP: PDF/ZIP, Office → PDF, PDF ↔ DOCX, OCR, объединение, разделение и водяные знаки.</span><span class="lang-uz" lang="uz" style="display:none">PHP dan Python (aiogram 3) ga ko‘chirilgan hujjat konvertatsiya backendi: PDF/ZIP, Office → PDF, PDF ↔ DOCX, OCR, birlashtirish, qirqish va watermark.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · aiogram 3 · PostgreSQL (asyncpg) · PyMuPDF · LibreOffice · Tesseract OCR</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Migration</span><span class="lang-ru" style="display:none">Миграция</span><span class="lang-uz" style="display:none">Migratsiya</span></dt>
+                        <dd><span class="lang-en">PHP/MySQL → Python/PG</span><span class="lang-ru" style="display:none">PHP/MySQL → Python/PG</span><span class="lang-uz" style="display:none">PHP/MySQL → Python/PG</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/02-docforge-converter" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Running LibreOffice, Tesseract OCR and PDF transformations inside an async Telegram bot creates CPU blocking, timeout and migration challenges:</span><span class="lang-ru" lang="ru" style="display:none">Запуск LibreOffice, Tesseract OCR и преобразований PDF внутри асинхронного бота создаёт блокировки CPU, таймауты и задачи миграции данных:</span><span class="lang-uz" lang="uz" style="display:none">Asinxron Telegram bot ichida LibreOffice, Tesseract OCR va PDF amallarini bajarish CPU bloklanishi, timeout va migratsiya muammolarini keltiradi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">Synchronous subprocess conversions (LibreOffice/OCR) block the aiogram event loop unless explicitly pushed off-loop with strict timeouts.</span><span class="lang-ru" lang="ru" style="display:none">Синхронные запуски LibreOffice и OCR блокируют event-loop aiogram, если не выносить их в отдельный поток с таймаутами.</span><span class="lang-uz" lang="uz" style="display:none">LibreOffice va OCR kabi og‘ir jarayonlar timeout bilan event-loop’dan tashqariga chiqarilmasa bot qotib qoladi.</span></li>
+                    <li><span class="lang-en" lang="en">Historical users and records lived in a legacy PHP/MySQL bot and needed a one-time transfer to PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none">Существующие пользователи и данные находились в старом PHP/MySQL-боте и требовали переноса в PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Oldingi PHP/MySQL botdagi foydalanuvchilar va yozuvlarni PostgreSQL ga bir martalik ko‘chirish kerak edi.</span></li>
+                    <li><span class="lang-en" lang="en">Administrative statistics, broadcasts and settings had to live in a clean web panel rather than cluttering the bot menu.</span><span class="lang-ru" lang="ru" style="display:none">Статистика, рассылки и настройки должны быть вынесены в отдельную веб-админку, а не перегружать меню бота.</span><span class="lang-uz" lang="uz" style="display:none">Statistika, xabar yuborish va sozlamalar bot menyusini og‘irlashtirmasdan saytdagi admin panelda (/docs/admin) turishi kerak edi.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 225" role="img" aria-label="Document Convertor Bot architecture: aiogram handlers offload conversions to services/converter.py using PyMuPDF, LibreOffice and Tesseract, backed by PostgreSQL and web admin">
+            <defs>
+        <marker id="dc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="dc-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="225" fill="#000"/>
+            <rect x="16" y="68" width="158" height="86" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="95" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">File Handlers</text><text x="95" y="120" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">handlers/file_handlers.py</text><text x="95" y="138" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">uz / ru / en · utils.py</text>
+            <rect x="218" y="60" width="210" height="102" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="323" y="90" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Off-Loop Converter</text><text x="323" y="112" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">services/converter.py</text><text x="323" y="130" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">timeout=120 · thread pool</text>
+            <rect x="472" y="20" width="178" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="561" y="50" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PDF &amp; Office</text><text x="561" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">PyMuPDF · pdf2docx</text><text x="561" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">LibreOffice headless</text>
+            <rect x="472" y="122" width="178" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="561" y="152" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">OCR &amp; Archive</text><text x="561" y="174" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Tesseract OCR</text><text x="561" y="192" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">uzb + rus + eng · ZIP</text>
+            <rect x="694" y="20" width="150" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="769" y="50" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PostgreSQL</text><text x="769" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">core/database.py</text><text x="769" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">asyncpg · MySQL dump</text>
+            <rect x="694" y="122" width="150" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="769" y="152" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Web Admin</text><text x="769" y="174" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">web/admin.py</text><text x="769" y="192" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">/docs/admin</text>
+            <line x1="174" y1="111" x2="215" y2="111" stroke="#ff7733" stroke-width="1.5" marker-end="url(#dc-a)"/>
+            <line x1="428" y1="92" x2="469" y2="64" stroke="#ff7733" stroke-width="1.5" marker-end="url(#dc-a)"/>
+            <line x1="428" y1="130" x2="469" y2="162" stroke="#ff7733" stroke-width="1.5" marker-end="url(#dc-a)"/>
+            <line x1="650" y1="62" x2="691" y2="62" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#dc-d)"/>
+            <line x1="650" y1="164" x2="691" y2="164" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#dc-d)"/>
+        </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">Heavy conversion calls stay isolated behind services/converter.py with explicit timeouts while admin controls run at /docs/admin.</span><span class="lang-ru" style="display:none">Тяжёлые конвертации изолированы в services/converter.py с явным таймаутом, а админка работает отдельно на /docs/admin.</span><span class="lang-uz" style="display:none">Og‘ir konvertatsiyalar services/converter.py ichida timeout bilan ajratilgan; admin panel alohida /docs/admin da ishlaydi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Dedicated conversion service</span><span class="lang-ru" style="display:none">Изолированный сервис конвертации</span><span class="lang-uz" style="display:none">Alohida konvertatsiya servisi</span></h3>
+                            <span class="cs-code">services/converter.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Dedicated functions (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) run heavy work off the event loop.</span><span class="lang-ru" lang="ru" style="display:none">Отдельные функции (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) выполняют работу вне event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Alohida funksiyalar (<code>create_pdf_from_images</code>, <code>pdf_to_docx</code>, <code>office_to_pdf(timeout=120)</code>, <code>merge_pdfs</code>, <code>split_pdf</code>, <code>add_watermark</code>, <code>image_to_text_docx</code>) og‘ir ishlarni event-loop’dan tashqarida bajaradi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Trilingual OCR & templates</span><span class="lang-ru" style="display:none">Трёхъязычный OCR и шаблоны</span><span class="lang-uz" style="display:none">Uch tilli OCR va shablon</span></h3>
+                            <span class="cs-code">Tesseract · services/lang.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">OCR extracts text in Uzbek, Russian and English (<code>uzb+rus+eng</code>) straight into editable DOCX files, paired with trilingual bot menus and a built-in university title-page template (<code>assets/tuit_titul.docx</code>).</span><span class="lang-ru" lang="ru" style="display:none">OCR распознаёт узбекский, русский и английский (<code>uzb+rus+eng</code>) прямо в DOCX; интерфейс локализован на три языка и включает шаблон титульного листа (<code>assets/tuit_titul.docx</code>).</span><span class="lang-uz" lang="uz" style="display:none">OCR o‘zbek, rus va ingliz tillarini (<code>uzb+rus+eng</code>) to‘g‘ridan-to‘g‘ri DOCX ga o‘giradi; bot uch tilni va <code>assets/tuit_titul.docx</code> shablonini qo‘llaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">MySQL → PostgreSQL & web admin</span><span class="lang-ru" style="display:none">Миграция в PostgreSQL и веб-админка</span><span class="lang-uz" style="display:none">PostgreSQL migratsiya va web admin</span></h3>
+                            <span class="cs-code">import_mysql_dump.py · web/admin.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en"><code>import_mysql_dump.py</code> performs a one-time transfer into <code>asyncpg</code> PostgreSQL, while <code>web/admin.py</code> serves statistics, user management and broadcasts at <code>/docs/admin</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>import_mysql_dump.py</code> разово переносит данные в PostgreSQL (<code>asyncpg</code>), а <code>web/admin.py</code> обслуживает статистику, пользователей и рассылки на <code>/docs/admin</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>import_mysql_dump.py</code> eski bazani <code>asyncpg</code> PostgreSQL ga ko‘chiradi; <code>web/admin.py</code> esa statistika va xabarlarni <code>/docs/admin</code> da boshqaradi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Replaced the legacy PHP bot with a single async Python deployment bundling polling, web admin, PostgreSQL and reproducible VPS setup via deploy.sh.</span><span class="lang-ru" lang="ru" style="display:none">Старый PHP-бот заменён единым асинхронным Python-сервисом с polling, веб-админкой, PostgreSQL и автоматической установкой через deploy.sh.</span><span class="lang-uz" lang="uz" style="display:none">Eski PHP bot polling, web admin, PostgreSQL va tayyor deploy.sh bilan ishlaydigan zamonaviy Python tizimga ko‘chirildi.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/wstore.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> WStore</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/kino-bot.html">Kino Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
+</body>
+</html>

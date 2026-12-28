@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Services Bot Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Student Services Bot: Claude/OpenAI fallback, page-calibrated DOCX/PPTX/PDF builders, LaTeX OMML formulas and Click payments.">
+    <meta property="og:title" content="Student Services Bot Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Student Services Bot: Claude/OpenAI fallback, page-calibrated DOCX/PPTX/PDF builders, LaTeX OMML formulas and Click payments.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/student-services-bot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Student Services Bot Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Student Services Bot: Claude/OpenAI fallback, page-calibrated DOCX/PPTX/PDF builders, LaTeX OMML formulas and Click payments.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/student-services-bot.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Student Services Bot — Backend Case Study",
+  "description": "Backend architecture case study for Student Services Bot: Claude/OpenAI fallback, page-calibrated DOCX/PPTX/PDF builders, LaTeX OMML formulas and Click payments.",
+  "url": "https://shamsiyev.uz/projects/student-services-bot.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 02 / 11</span><span class="lang-ru" style="display:none">КЕЙС 02 / 11</span><span class="lang-uz" style="display:none">TAHLIL 02 / 11</span></span>
+                <h1><span class="lang-en" lang="en">Student Services Bot</span><span class="lang-ru" lang="ru" style="display:none">Бот студенческих услуг</span><span class="lang-uz" lang="uz" style="display:none">Talaba Xizmatlari Bot</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">AI backend and Telegram bot that generates 8 formatted academic document types with real Word tables, OMML formulas, charts, Click billing and a web bridge.</span><span class="lang-ru" lang="ru" style="display:none">AI-backend и Telegram-бот, создающий 8 типов академических документов с таблицами Word, формулами OMML, графиками, оплатой Click и веб-мостом.</span><span class="lang-uz" lang="uz" style="display:none">8 xil akademik hujjatni haqiqiy Word jadvallari, OMML formulalar, grafiklar, Click to‘lovi va veb-ko‘prik bilan yaratadigan Telegram bot va backend.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · aiogram 3 · FastAPI · PostgreSQL · Claude / OpenAI · python-docx</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Output Formats</span><span class="lang-ru" style="display:none">Типы документов</span><span class="lang-uz" style="display:none">Hujjat turlari</span></dt>
+                        <dd><span class="lang-en">8 document builders</span><span class="lang-ru" style="display:none">8 типов документов</span><span class="lang-uz" style="display:none">8 xil hujjat</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/05-scholar-ai-assistant" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Raw LLM text is unusable as a university document. Turning prompts into properly formatted academic files required solving three engineering problems:</span><span class="lang-ru" lang="ru" style="display:none">Обычный текст от LLM не подходит для сдачи в вуз. Чтобы превращать запросы в оформленные работы, пришлось решить три задачи:</span><span class="lang-uz" lang="uz" style="display:none">LLM bergan oddiy matnni universitet hujjati sifatida topshirib bo‘lmaydi. Uni tayyor faylga aylantirishda uchta masala yechildi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">Single-provider AI outages stall paid orders mid-generation, and single-shot prompts miss requested page counts.</span><span class="lang-ru" lang="ru" style="display:none">Сбой одного AI-провайдера останавливает оплаченный заказ, а один длинный запрос не попадает в нужный объём страниц.</span><span class="lang-uz" lang="uz" style="display:none">Bitta AI provayder uzilsa to‘langan buyurtma to‘xtab qoladi; bitta so‘rov esa kerakli bet soniga aniq tushmaydi.</span></li>
+                    <li><span class="lang-en" lang="en">Math equations, structured tables, charts and slide layouts break when pasted as plain Markdown instead of native OOXML objects.</span><span class="lang-ru" lang="ru" style="display:none">Формулы, таблицы, графики и слайды ломаются, если вставлять обычный Markdown вместо нативных объектов OOXML.</span><span class="lang-uz" lang="uz" style="display:none">Formulalar, jadvallar, grafiklar va slayd maketlari oddiy Markdown bilan emas, haqiqiy OOXML obyektlari bilan qurilishi kerak.</span></li>
+                    <li><span class="lang-en" lang="en">Balance charges, Click webhooks, referral bonuses and web-bridge requests must persist safely in PostgreSQL.</span><span class="lang-ru" lang="ru" style="display:none">Списание баланса, вебхуки Click, реферальные бонусы и запросы веб-моста должны надёжно сохраняться в PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Balans, Click webhooklari, referal bonuslar va veb-ko‘prik so‘rovlari PostgreSQL da ishonchli saqlanishi shart.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 250" role="img" aria-label="Student Services Bot architecture: aiogram bot and web bridge call generator service with Claude/OpenAI fallback, DOCX/PPTX/PDF builders, PostgreSQL and Click webhook">
+            <defs>
+        <marker id="ss-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="ss-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="250" fill="#000"/>
+            <rect x="16" y="26" width="152" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="92" y="56" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Bot</text><text x="92" y="78" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bot/router.py</text><text x="92" y="96" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">FSM &amp; inline keyboards</text>
+            <rect x="16" y="142" width="152" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="92" y="172" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Click &amp; Bridge</text><text x="92" y="194" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">web/click_webhook.py</text><text x="92" y="212" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">mustaqil_bridge.php</text>
+            <rect x="214" y="82" width="178" height="86" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="303" y="112" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Generator Service</text><text x="303" y="134" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">services/generator.py</text><text x="303" y="152" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">queue &amp; chunked pages</text>
+            <rect x="438" y="22" width="186" height="86" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="531" y="52" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">AI Provider Layer</text><text x="531" y="74" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">ai/provider.py</text><text x="531" y="92" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">Claude + OpenAI fallback</text>
+            <rect x="438" y="140" width="186" height="86" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="531" y="170" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Document Builders</text><text x="531" y="192" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">docs/docx · pptx · pdf</text><text x="531" y="210" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">OMML · charts · crossword</text>
+            <rect x="670" y="82" width="174" height="86" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="757" y="112" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PostgreSQL</text><text x="757" y="134" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">db/models.py · crud.py</text><text x="757" y="152" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">orders · balance · referral</text>
+            <line x1="168" y1="66" x2="211" y2="112" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ss-a)"/>
+            <line x1="168" y1="182" x2="211" y2="138" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#ss-d)"/>
+            <line x1="392" y1="108" x2="435" y2="68" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ss-a)"/>
+            <line x1="392" y1="142" x2="435" y2="180" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ss-a)"/>
+            <line x1="624" y1="68" x2="667" y2="112" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#ss-d)"/>
+            <line x1="624" y1="180" x2="667" y2="138" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#ss-d)"/>
+        </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">Content generation is decoupled from rendering so structured JSON feeds native DOCX, PPTX and PDF builders reliably.</span><span class="lang-ru" style="display:none">Генерация текста отделена от рендеринга: структурированный JSON передаётся в нативные сборщики DOCX, PPTX и PDF.</span><span class="lang-uz" style="display:none">Matn yaratish renderlashdan ajratilgan: strukturali JSON haqiqiy DOCX, PPTX va PDF quruvchilarga uzatiladi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Dual-provider AI fallback</span><span class="lang-ru" style="display:none">Резервный AI-провайдер</span><span class="lang-uz" style="display:none">Ikki provayderli AI zaxirasi</span></h3>
+                            <span class="cs-code">ai/provider.py · services/generator.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Claude serves as the primary model with automatic fallback to OpenAI. Documents are generated in calibrated chunks so total length matches the ordered page count instead of truncating.</span><span class="lang-ru" lang="ru" style="display:none">Claude работает как основная модель с автоматическим переключением на OpenAI. Документы собираются по частям, чтобы объём совпадал с заказанным количеством страниц.</span><span class="lang-uz" lang="uz" style="display:none">Claude asosiy model sifatida ishlaydi, xatoda avtomatik OpenAI ga o‘tadi. Hujjat bo‘laklab yaratiladi va buyurtma qilingan bet soniga mos tushadi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Native DOCX, PPTX & PDF builders</span><span class="lang-ru" style="display:none">Нативные сборщики DOCX/PPTX/PDF</span><span class="lang-uz" style="display:none">Haqiqiy DOCX, PPTX va PDF quruvchilar</span></h3>
+                            <span class="cs-code">docs/docx_builder.py · pptx_builder.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Separate builders handle 8 document types: LaTeX equations convert via <code>latex2mathml</code> and <code>mathml2omml</code> to native Word math, charts render with <code>docs/charts.py</code>, and slides use 12 distinct layouts.</span><span class="lang-ru" lang="ru" style="display:none">Отдельные модули собирают 8 типов работ: формулы LaTeX переводятся в Word OMML через <code>latex2mathml</code> и <code>mathml2omml</code>, графики строит <code>docs/charts.py</code>, презентации имеют 12 макетов.</span><span class="lang-uz" lang="uz" style="display:none">Alohida modullar 8 turdagi hujjatni yig‘adi: LaTeX formulalar <code>latex2mathml</code> va <code>mathml2omml</code> orqali Word OMML ga o‘tadi, grafiklar <code>docs/charts.py</code> da, slaydlar 12 xil maketda tuziladi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Billing, referrals & web bridge</span><span class="lang-ru" style="display:none">Биллинг, рефералы и веб-мост</span><span class="lang-uz" style="display:none">To‘lov, referal va veb-ko‘prik</span></h3>
+                            <span class="cs-code">payment/click.py · web/click_webhook.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Click webhooks update PostgreSQL user balances, <code>services/referral.py</code> handles referral and cashback credit, and <code>mustaqil_bridge.php</code> bridges external web requests cleanly.</span><span class="lang-ru" lang="ru" style="display:none">Вебхуки Click обновляют баланс в PostgreSQL, <code>services/referral.py</code> начисляет реферальные бонусы и кешбэк, а <code>mustaqil_bridge.php</code> связывает веб-запросы.</span><span class="lang-uz" lang="uz" style="display:none">Click webhooklari PostgreSQL balansini yangilaydi, <code>services/referral.py</code> referal va cashbackni hisoblaydi, <code>mustaqil_bridge.php</code> esa tashqi veb so‘rovlarni bog‘laydi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Separating AI prompting, document assembly and billing turned a fragile bot script into a maintainable backend producing ready-to-submit academic files.</span><span class="lang-ru" lang="ru" style="display:none">Разделение AI-запросов, сборки документов и биллинга превратило скрипт бота в поддерживаемый backend с готовыми к сдаче файлами.</span><span class="lang-uz" lang="uz" style="display:none">AI so‘rovlari, hujjat yig‘ish va to‘lovni ajratish natijasida tayyor akademik fayllar chiqaradigan barqaror backend tizim qurildi.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/subtitr-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Subtitr Bot</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/tatu-lms-bots.html">TATU LMS Bots <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
+</body>
+</html>

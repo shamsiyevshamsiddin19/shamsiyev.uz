@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bot Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Quiz Bot: tolerant TXT quiz parser, Telegram Poll runner, XP/difficulty engine, PostgreSQL bank and aiohttp web admin.">
+    <meta property="og:title" content="Quiz Bot Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Quiz Bot: tolerant TXT quiz parser, Telegram Poll runner, XP/difficulty engine, PostgreSQL bank and aiohttp web admin.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/quiz-bot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quiz Bot Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Quiz Bot: tolerant TXT quiz parser, Telegram Poll runner, XP/difficulty engine, PostgreSQL bank and aiohttp web admin.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/quiz-bot.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Quiz Bot — Backend Case Study",
+  "description": "Backend architecture case study for Quiz Bot: tolerant TXT quiz parser, Telegram Poll runner, XP/difficulty engine, PostgreSQL bank and aiohttp web admin.",
+  "url": "https://shamsiyev.uz/projects/quiz-bot.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 05 / 11</span><span class="lang-ru" style="display:none">КЕЙС 05 / 11</span><span class="lang-uz" style="display:none">TAHLIL 05 / 11</span></span>
+                <h1><span class="lang-en" lang="en">Quiz Bot</span><span class="lang-ru" lang="ru" style="display:none">Quiz Bot</span><span class="lang-uz" lang="uz" style="display:none">Quiz Bot</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Telegram quiz bot that parses mixed-format .txt question banks into native Telegram quiz polls with XP progression, PostgreSQL storage and a web admin panel.</span><span class="lang-ru" lang="ru" style="display:none">Telegram-бот для викторин: разбирает .txt базы вопросов смешанного формата в нативные quiz-опросы с XP, PostgreSQL и веб-админкой.</span><span class="lang-uz" lang="uz" style="display:none">Aralash formatdagi .txt savollar faylini Telegram quiz poll’lariga aylantiruvchi bot: XP tizimi, PostgreSQL baza va web admin panel bilan.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · aiogram · PostgreSQL · aiohttp Web Admin</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Input Formats</span><span class="lang-ru" style="display:none">Форматы файлов</span><span class="lang-uz" style="display:none">Fayl formatlari</span></dt>
+                        <dd><span class="lang-en">Mixed A–D &amp; +/- TXT</span><span class="lang-ru" style="display:none">Смешанный A–D и +/-</span><span class="lang-uz" style="display:none">A–D va +/- aralash</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://t.me/tez_quizbot" target="_blank" rel="noopener" class="btn"><i class="ri-telegram-line" aria-hidden="true"></i> <span class="lang-en">Open Bot</span><span class="lang-ru" style="display:none">Открыть бота</span><span class="lang-uz" style="display:none">Botni ochish</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Teachers and students upload plain-text question files formatted inconsistently. Running reliable quizzes in Telegram needed three focused modules:</span><span class="lang-ru" lang="ru" style="display:none">Преподаватели и студенты загружают текстовые файлы с вопросами в разных форматах. Для надёжной работы понадобились три модуля:</span><span class="lang-uz" lang="uz" style="display:none">Foydalanuvchilar savollar faylini turlicha formatda yuboradi. Bot barqaror ishlashi uchun uchta aniq modul qurildi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">One file can mix lettered questions (A/B/C/D + Javob:) with +/- bulleted questions, which naive regex splitting breaks.</span><span class="lang-ru" lang="ru" style="display:none">Один файл может смешивать буквенный формат (A/B/C/D + Javob:) и формат +/-, что ломает простой regex.</span><span class="lang-uz" lang="uz" style="display:none">Bitta faylda ham harfli (A/B/C/D + Javob:), ham +/- format aralash kelishi mumkin — oddiy regex bunda sinadi.</span></li>
+                    <li><span class="lang-en" lang="en">Native Telegram poll sequences need persistent state, score tracking, XP levels and adaptive difficulty without slowing chat updates.</span><span class="lang-ru" lang="ru" style="display:none">Последовательность quiz-опросов требует сохранения состояния, подсчёта баллов, уровней XP и оценки сложности.</span><span class="lang-uz" lang="uz" style="display:none">Ketma-ket Telegram quiz poll’larida holat, ball, XP daraja va murakkablik tahlili barqaror saqlanishi kerak.</span></li>
+                    <li><span class="lang-en" lang="en">Managing quizzes, questions and users in chat commands alone gets cluttered once the bank grows.</span><span class="lang-ru" lang="ru" style="display:none">Управлять викторинами, вопросами и пользователями только через команды бота неудобно при росте базы.</span><span class="lang-uz" lang="uz" style="display:none">Savollar bazasi kattalashganda barcha boshqaruvni faqat bot buyruqlari bilan yuritish noqulay bo‘ladi.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 220" role="img" aria-label="Quiz Bot architecture: TXT uploads flow through parser.py into PostgreSQL and JSON storage, served via aiogram quiz polls, game.py XP engine and aiohttp web admin">
+            <defs>
+        <marker id="qb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="qb-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="220" fill="#000"/>
+            <rect x="16" y="68" width="152" height="84" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="92" y="98" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">.txt Upload</text><text x="92" y="120" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">A/B/C/D or +/-</text><text x="92" y="138" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">mixed formats</text>
+            <rect x="212" y="64" width="174" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="299" y="94" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Quiz Parser</text><text x="299" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">parser.py</text><text x="299" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">parse_quiz()</text>
+            <rect x="430" y="64" width="174" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="517" y="94" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Storage &amp; DB</text><text x="517" y="116" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">db.py · storage.py</text><text x="517" y="134" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">PostgreSQL + JSON</text>
+            <rect x="648" y="22" width="196" height="78" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="746" y="52" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Poll Runner &amp; XP</text><text x="746" y="74" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bot.py · game.py</text><text x="746" y="92" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">levels · achievements</text>
+            <rect x="648" y="120" width="196" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="746" y="150" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Web Admin Panel</text><text x="746" y="172" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">web/admin_web.py</text><text x="746" y="190" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">aiohttp · systemd/nginx</text>
+            <line x1="168" y1="110" x2="209" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#qb-a)"/>
+            <line x1="386" y1="110" x2="427" y2="110" stroke="#ff7733" stroke-width="1.5" marker-end="url(#qb-a)"/>
+            <line x1="604" y1="94" x2="645" y2="62" stroke="#ff7733" stroke-width="1.5" marker-end="url(#qb-a)"/>
+            <line x1="604" y1="126" x2="645" y2="158" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#qb-d)"/>
+        </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">The parser normalizes both text formats once at import time so poll delivery and web management share one clean schema.</span><span class="lang-ru" style="display:none">Парсер один раз нормализует оба формата при импорте, а бот и веб-админка работают с единой структурой.</span><span class="lang-uz" style="display:none">Parser ikkala matn formatini import paytida bir xillashtiradi; bot va web admin panel bitta sxemada ishlaydi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Dual-format TXT parser</span><span class="lang-ru" style="display:none">Парсер двух форматов TXT</span><span class="lang-uz" style="display:none">Ikki formatli TXT parser</span></h3>
+                            <span class="cs-code">parser.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en"><code>parse_quiz()</code> and <code>_letter_to_index()</code> accept both lettered (<code>A/B/C/D</code> + <code>Javob:</code>) and <code>+/-</code> blocks inside the same uploaded file and normalize answer indices.</span><span class="lang-ru" lang="ru" style="display:none"><code>parse_quiz()</code> и <code>_letter_to_index()</code> понимают оба формата (<code>A/B/C/D</code> + <code>Javob:</code> и <code>+/-</code>) в одном файле и нормализуют индексы ответов.</span><span class="lang-uz" lang="uz" style="display:none"><code>parse_quiz()</code> va <code>_letter_to_index()</code> bitta fayl ichidagi harfli (<code>A/B/C/D</code> + <code>Javob:</code>) va <code>+/-</code> savollarni birdek o‘qib, javob indeksini normallashtiradi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">XP, levels & difficulty logic</span><span class="lang-ru" style="display:none">XP, уровни и сложность</span><span class="lang-uz" style="display:none">XP, daraja va murakkablik</span></h3>
+                            <span class="cs-code">game.py · cards.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en"><code>xp_for_attempt()</code>, <code>level_for_xp()</code>, <code>achievement_line()</code> and <code>difficulty_from_accuracy()</code> keep scoring rules pure and separate from Telegram handlers, paired with card rendering in <code>cards.py</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>xp_for_attempt()</code>, <code>level_for_xp()</code>, <code>achievement_line()</code> и <code>difficulty_from_accuracy()</code> отделяют игровую логику от обработчиков Telegram, а <code>cards.py</code> формирует карточки результатов.</span><span class="lang-uz" lang="uz" style="display:none"><code>xp_for_attempt()</code>, <code>level_for_xp()</code>, <code>achievement_line()</code> va <code>difficulty_from_accuracy()</code> ball qoidalarini Telegram handlerlardan ajratadi; <code>cards.py</code> esa natija kartalarini tayyorlaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">PostgreSQL bank & web admin</span><span class="lang-ru" style="display:none">База PostgreSQL и веб-админка</span><span class="lang-uz" style="display:none">PostgreSQL baza va web admin</span></h3>
+                            <span class="cs-code">db.py · web/admin_web.py · deploy/</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Questions, quizzes and user progress persist in PostgreSQL alongside <code>aiohttp</code> web administration and ready <code>quizbot.service</code> / <code>quizbot.nginx.conf</code> deployment units.</span><span class="lang-ru" lang="ru" style="display:none">Вопросы, тесты и прогресс хранятся в PostgreSQL; управление вынесено в <code>aiohttp</code> веб-админку с готовыми <code>quizbot.service</code> и <code>quizbot.nginx.conf</code>.</span><span class="lang-uz" lang="uz" style="display:none">Savollar, testlar va natijalar PostgreSQL da saqlanadi; boshqaruv <code>aiohttp</code> web panelda va tayyor <code>quizbot.service</code> / <code>quizbot.nginx.conf</code> fayllari bilan ishlaydi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Live on Telegram as @tez_quizbot, turning messy text banks into structured interactive quizzes with web-based management.</span><span class="lang-ru" lang="ru" style="display:none">Работает в Telegram как @tez_quizbot, превращая текстовые базы в структурированные опросы с веб-управлением.</span><span class="lang-uz" lang="uz" style="display:none">Telegram’da @tez_quizbot sifatida ishlaydi: oddiy matnli fayllarni tuzilgan testlarga va web-boshqariladigan bazaga aylantiradi.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/subtitr-desktop.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Subtitr Desktop</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/wstore.html">WStore <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
+</body>
+</html>

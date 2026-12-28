@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Prep Bot Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Session Prep Bot: DB-backed FSM, Click webhook bridge, HWID single-device activation keys, 5-referral unlock and PostgreSQL.">
+    <meta property="og:title" content="Session Prep Bot Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Session Prep Bot: DB-backed FSM, Click webhook bridge, HWID single-device activation keys, 5-referral unlock and PostgreSQL.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/session-prep-bot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Session Prep Bot Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Session Prep Bot: DB-backed FSM, Click webhook bridge, HWID single-device activation keys, 5-referral unlock and PostgreSQL.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/session-prep-bot.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Session Prep Bot — Backend Case Study",
+  "description": "Backend architecture case study for Session Prep Bot: DB-backed FSM, Click webhook bridge, HWID single-device activation keys, 5-referral unlock and PostgreSQL.",
+  "url": "https://shamsiyev.uz/projects/session-prep-bot.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 09 / 11</span><span class="lang-ru" style="display:none">КЕЙС 09 / 11</span><span class="lang-uz" style="display:none">TAHLIL 09 / 11</span></span>
+                <h1><span class="lang-en" lang="en">Session Prep Bot</span><span class="lang-ru" lang="ru" style="display:none">Бот подготовки к сессии</span><span class="lang-uz" lang="uz" style="display:none">Sessiya Tayyorgarlik Bot</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Exam-session study-material store migrated from PHP to Python (aiogram 3 + PostgreSQL) with DB-backed FSM, Click payments, a referral unlock system and HWID-bound activation keys.</span><span class="lang-ru" lang="ru" style="display:none">Бот продажи материалов к сессии, перенесённый с PHP на Python (aiogram 3 + PostgreSQL): FSM в БД, оплата Click, рефералы и HWID-ключи активации.</span><span class="lang-uz" lang="uz" style="display:none">PHP dan Python (aiogram 3 + PostgreSQL) ga ko‘chirilgan sessiya materiallari do‘koni: bazadagi FSM, Click to‘lovi, referal va HWID kalitlar bilan.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · aiogram 3 · PostgreSQL (asyncpg) · Click API · HWID</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Access Control</span><span class="lang-ru" style="display:none">Контроль доступа</span><span class="lang-uz" style="display:none">Ruxsat nazorati</span></dt>
+                        <dd><span class="lang-en">HWID + DB-backed FSM</span><span class="lang-ru" style="display:none">HWID + FSM в БД</span><span class="lang-uz" style="display:none">HWID + bazadagi FSM</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/07-studyvault-exam-store" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Selling digital exam packages to students requires protecting paid keys from casual sharing and keeping checkout flows intact across restarts:</span><span class="lang-ru" lang="ru" style="display:none">Продажа учебных материалов требует защищать ключи от передачи другим людям и не терять шаг покупки при перезапуске бота:</span><span class="lang-uz" lang="uz" style="display:none">Pullik sessiya materiallarini sotishda kalitni boshqalarga tarqatishni cheklash va bot qayta ishga tushganda jarayonni yo‘qotmaslik kerak:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">In-memory FSM loses every user's active step and temporary order data whenever the bot restarts during deployment.</span><span class="lang-ru" lang="ru" style="display:none">FSM в оперативной памяти теряет шаг пользователя и временные данные заказа при любом перезапуске бота.</span><span class="lang-uz" lang="uz" style="display:none">Xotiradagi FSM deploy yoki qayta ishga tushishda foydalanuvchining joriy qadami va buyurtma ma’lumotini yo‘qotadi.</span></li>
+                    <li><span class="lang-en" lang="en">Plain download links get forwarded across group chats; access must bind to a single normalized device HWID.</span><span class="lang-ru" lang="ru" style="display:none">Обычные ссылки легко пересылаются в чатах; доступ нужно привязывать к нормализованному HWID одного устройства.</span><span class="lang-uz" lang="uz" style="display:none">Oddiy havola guruhlarda tarqalib ketadi; faollashtirish bitta normallashtirilgan qurilma HWID siga bog‘lanishi kerak.</span></li>
+                    <li><span class="lang-en" lang="en">Payment callbacks from the legacy Click bridge must be authenticated with a shared secret before activating access.</span><span class="lang-ru" lang="ru" style="display:none">Коллбэки оплаты от моста Click должны проверяться общим секретом перед выдачей доступа.</span><span class="lang-uz" lang="uz" style="display:none">Eski Click ko‘prikdan keladigan to‘lov xabarlari ruxsat ochishdan oldin INTERNAL_SECRET bilan tekshirilishi shart.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 225" role="img" aria-label="Session Prep Bot architecture: bot.py uses DB-backed FSM in PostgreSQL, services.py handles HWID activation and 5-referral unlock, click_api.py authenticates the Click bridge, and admin_web.py serves Basic Auth admin">
+            <defs>
+        <marker id="sp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="sp-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="225" fill="#000"/>
+            <rect x="16" y="24" width="160" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="96" y="54" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Bot</text><text x="96" y="76" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bot.py</text><text x="96" y="94" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">DB-backed step FSM</text>
+            <rect x="16" y="124" width="160" height="80" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="96" y="154" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Click Bridge</text><text x="96" y="176" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">baza_bridge.php</text><text x="96" y="194" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">click_api.py · secret</text>
+            <rect x="224" y="66" width="200" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="324" y="96" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Domain Services</text><text x="324" y="118" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">services.py</text><text x="324" y="136" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">HWID key · 5-ref unlock</text>
+            <rect x="470" y="66" width="178" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="559" y="96" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PostgreSQL</text><text x="559" y="118" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">db.py · schema.sql</text><text x="559" y="136" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">users · orders · FSM</text>
+            <rect x="694" y="66" width="150" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="769" y="96" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Web Admin</text><text x="769" y="118" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">admin_web.py</text><text x="769" y="136" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">aiohttp · Basic Auth</text>
+            <line x1="176" y1="64" x2="221" y2="98" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sp-a)"/>
+            <line x1="176" y1="164" x2="221" y2="128" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sp-a)"/>
+            <line x1="424" y1="112" x2="467" y2="112" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sp-a)"/>
+            <line x1="648" y1="112" x2="691" y2="112" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sp-d)"/>
+        </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">FSM state, payments, referrals and HWID activation keys all live in PostgreSQL inside one self-contained runtime.</span><span class="lang-ru" style="display:none">Состояния FSM, платежи, рефералы и HWID-ключи хранятся в PostgreSQL внутри единого процесса.</span><span class="lang-uz" style="display:none">FSM holati, to‘lovlar, referallar va HWID kalitlar bitta tizimdagi PostgreSQL bazasida saqlanadi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">DB-backed step/temp FSM</span><span class="lang-ru" style="display:none">FSM в базе данных</span><span class="lang-uz" style="display:none">PostgreSQL ga bog‘langan FSM</span></h3>
+                            <span class="cs-code">bot.py · schema.sql · db.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Stores every user's active step and temporary checkout payload in PostgreSQL instead of RAM, keeping flows consistent across process restarts and deployments.</span><span class="lang-ru" lang="ru" style="display:none">Хранит текущий шаг и временные данные пользователя в PostgreSQL вместо RAM, сохраняя сценарий после перезапусков.</span><span class="lang-uz" lang="uz" style="display:none">Foydalanuvchining joriy qadami va vaqtinchalik ma’lumoti RAM o‘rniga PostgreSQL da saqlanadi; restartda jarayon yo‘qolmaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">HWID keys & 5-referral unlock</span><span class="lang-ru" style="display:none">HWID-ключи и 5 рефералов</span><span class="lang-uz" style="display:none">HWID kalit va 5 referal</span></h3>
+                            <span class="cs-code">services.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Normalizes incoming hardware IDs before issuing device-bound activation keys, and tracks referral progress so five invited users automatically unlock free access.</span><span class="lang-ru" lang="ru" style="display:none">Нормализует HWID перед выдачей ключа, привязанного к устройству, и автоматически открывает бесплатный доступ после 5 приглашённых пользователей.</span><span class="lang-uz" lang="uz" style="display:none">HWID ni normallashtirib bitta qurilmaga bog‘langan kalit chiqaradi; 5 ta taklif qilingan foydalanuvchidan keyin bepul ruxsat beradi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Click bridge & Basic Auth admin</span><span class="lang-ru" style="display:none">Мост Click и веб-админка</span><span class="lang-uz" style="display:none">Click ko‘prik va Basic Auth admin</span></h3>
+                            <span class="cs-code">click_api.py · admin_web.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en"><code>click_api.py</code> validates bridge requests from <code>baza_bridge.php</code> using <code>INTERNAL_SECRET</code>. <code>admin_web.py</code> exposes stats, users and payments behind aiohttp Basic Auth.</span><span class="lang-ru" lang="ru" style="display:none"><code>click_api.py</code> проверяет запросы от <code>baza_bridge.php</code> с помощью <code>INTERNAL_SECRET</code>. <code>admin_web.py</code> показывает статистику, пользователей и оплаты под Basic Auth.</span><span class="lang-uz" lang="uz" style="display:none"><code>click_api.py</code> <code>baza_bridge.php</code> dan keladigan so‘rovlarni <code>INTERNAL_SECRET</code> bilan tekshiradi. <code>admin_web.py</code> Basic Auth ostida statistika va to‘lovlarni ko‘rsatadi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Legacy data migrated via import_data.py into a restart-safe Python + PostgreSQL store with automated Click bridge handling and device-bound keys.</span><span class="lang-ru" lang="ru" style="display:none">Старые данные перенесены через import_data.py в устойчивый к перезапускам Python + PostgreSQL бот с мостом Click и привязкой по HWID.</span><span class="lang-uz" lang="uz" style="display:none">Eski baza import_data.py orqali restartga chidamli Python + PostgreSQL tizimga ko‘chirildi: Click ko‘prik va HWID himoyasi bilan.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/kino-bot.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Kino Bot</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/whost.html">WHost <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
+</body>
+</html>

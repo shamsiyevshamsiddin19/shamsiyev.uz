@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtitr Bot Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Subtitr Bot: aiogram bot, Celery worker queue, Groq Whisper transcription, dual-layer FFmpeg subtitles and Mini App.">
+    <meta property="og:title" content="Subtitr Bot Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Subtitr Bot: aiogram bot, Celery worker queue, Groq Whisper transcription, dual-layer FFmpeg subtitles and Mini App.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/subtitr-bot.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Subtitr Bot Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Subtitr Bot: aiogram bot, Celery worker queue, Groq Whisper transcription, dual-layer FFmpeg subtitles and Mini App.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/subtitr-bot.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Subtitr Bot — Backend Case Study",
+  "description": "Backend architecture case study for Subtitr Bot: aiogram bot, Celery worker queue, Groq Whisper transcription, dual-layer FFmpeg subtitles and Mini App.",
+  "url": "https://shamsiyev.uz/projects/subtitr-bot.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=37">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-main" id="main">
+        <article>
+            <header class="cs-hero">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 01 / 11</span><span class="lang-ru" style="display:none">КЕЙС 01 / 11</span><span class="lang-uz" style="display:none">TAHLIL 01 / 11</span></span>
+                <h1><span class="lang-en" lang="en">Subtitr Bot</span><span class="lang-ru" lang="ru" style="display:none">Subtitr Bot</span><span class="lang-uz" lang="uz" style="display:none">Subtitr Bot</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Telegram bot and background video-processing pipeline that transcribes speech, translates lines, extracts vocabulary and burns dual-layer subtitles without blocking bot updates.</span><span class="lang-ru" lang="ru" style="display:none">Telegram-бот и фоновый конвейер обработки видео: распознаёт речь, переводит реплики, собирает словарь и накладывает двухслойные субтитры без блокировки бота.</span><span class="lang-uz" lang="uz" style="display:none">Nutqni matnga o‘giruvchi, tarjima qiluvchi, lug‘at ajratuvchi va bot ishini bloklamasdan ikki qatlamli subtitr chiqaruvchi Telegram bot va fon worker quvuri.</span>
+                </p>
+
+                <dl class="cs-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · aiogram · Celery · PostgreSQL · FFmpeg · Groq Whisper</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></dt>
+                        <dd><span class="lang-en">Bot · Worker · Mini App</span><span class="lang-ru" style="display:none">Бот · Worker · Mini App</span><span class="lang-uz" style="display:none">Bot · Worker · Mini App</span></dd>
+                    </div>
+                </dl>
+
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/08-captionflow-video-bot" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </header>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">01 · Problem &amp; Constraints</span><span class="lang-ru" style="display:none">01 · Проблема и ограничения</span><span class="lang-uz" style="display:none">01 · Muammo va cheklovlar</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Video transcription, translation and FFmpeg rendering take seconds to minutes per job. Handling them inside a Telegram bot required solving three bottlenecks:</span><span class="lang-ru" lang="ru" style="display:none">Распознавание речи, перевод и рендеринг через FFmpeg занимают от секунд до минут. Внутри Telegram-бота нужно было решить три узких места:</span><span class="lang-uz" lang="uz" style="display:none">Videoni transkripsiya, tarjima va FFmpeg orqali render qilish soniyalardan daqiqalargacha vaqt oladi. Bot ichida uchta asosiy muammoni hal qilish kerak edi:</span>
+                </p>
+                <ul class="cs-list">
+                    <li><span class="lang-en" lang="en">Long-running FFmpeg and Whisper calls would freeze polling updates for every other user if executed on the bot event loop.</span><span class="lang-ru" lang="ru" style="display:none">Долгие вызовы FFmpeg и Whisper заморозили бы обработку сообщений остальных пользователей в одном event-loop.</span><span class="lang-uz" lang="uz" style="display:none">Uzoq davom etadigan FFmpeg va Whisper chaqiruvlari bitta event-loop’da qolsa, boshqa foydalanuvchilar javobsiz qoladi.</span></li>
+                    <li><span class="lang-en" lang="en">Each job creates large temporary video, audio and subtitle artifacts that quickly fill VPS disk space without deterministic cleanup.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача создаёт крупные временные видео-, аудио- и субтитр-файлы, которые быстро заполняют диск без надёжной очистки.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa katta vaqtinchalik video, audio va subtitr fayllarini yaratadi; tozalash bo‘lmasa server diski tez to‘ladi.</span></li>
+                    <li><span class="lang-en" lang="en">Tariffs, Click payments, Mini App access and repeated video URLs need consistent PostgreSQL state and result caching.</span><span class="lang-ru" lang="ru" style="display:none">Тарифы, оплаты Click, доступ к Mini App и повторные ссылки на видео требуют согласованного состояния в PostgreSQL и кеша результатов.</span><span class="lang-uz" lang="uz" style="display:none">Tariflar, Click to‘lovlari, Mini App ruxsati va takroriy video havolalari PostgreSQL holati hamda keshni talab qiladi.</span></li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">02 · Architecture</span><span class="lang-ru" style="display:none">02 · Архитектура</span><span class="lang-uz" style="display:none">02 · Arxitektura</span></h2>
+                <div class="cs-diagram">
+                    <svg viewBox="0 0 860 265" role="img" aria-label="Subtitr Bot architecture: Telegram bot and Mini App enqueue jobs to Celery workers using Whisper, translation, vocab and FFmpeg with PostgreSQL and cache">
+            <defs>
+        <marker id="sb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="sb-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="265" fill="#000"/>
+            <rect x="16" y="26" width="152" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="92" y="56" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Telegram Bot</text><text x="92" y="78" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">bot/main.py</text><text x="92" y="96" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">handlers &amp; access.py</text>
+            <rect x="16" y="154" width="152" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="92" y="184" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Web &amp; Mini App</text><text x="92" y="206" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">web/miniapp.py</text><text x="92" y="224" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">web/click.py</text>
+            <rect x="212" y="86" width="168" height="92" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="296" y="116" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Celery Queue</text><text x="296" y="138" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">worker/celery_app.py</text><text x="296" y="156" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">async task dispatch</text>
+            <rect x="424" y="24" width="206" height="102" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="527" y="54" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Media Pipeline</text><text x="527" y="76" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">worker/pipeline.py</text><text x="527" y="94" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">transcribe · translate · vocab</text>
+            <rect x="424" y="148" width="206" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="527" y="178" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">FFmpeg Renderer</text><text x="527" y="200" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">worker/substyle.py</text><text x="527" y="218" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">ffmpeg_utils · cleanup_all()</text>
+            <rect x="674" y="24" width="170" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="759" y="54" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Cache &amp; Storage</text><text x="759" y="76" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">worker/cache.py</text><text x="759" y="94" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">job_paths(job_id)</text>
+            <rect x="674" y="148" width="170" height="92" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="759" y="178" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PostgreSQL</text><text x="759" y="200" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">db/models.py · crud.py</text><text x="759" y="218" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">users · tariffs · jobs</text>
+            <line x1="168" y1="67" x2="209" y2="118" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sb-a)"/>
+            <line x1="168" y1="195" x2="209" y2="146" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sb-d)"/>
+            <line x1="380" y1="118" x2="421" y2="75" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sb-a)"/>
+            <line x1="527" y1="126" x2="527" y2="145" stroke="#ff7733" stroke-width="1.5" marker-end="url(#sb-a)"/>
+            <line x1="630" y1="70" x2="671" y2="70" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sb-d)"/>
+            <line x1="630" y1="194" x2="671" y2="194" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#sb-d)"/>
+        </svg>
+                </div>
+                <p class="cs-diagram-caption">
+                    <span class="lang-en">Heavy media stages run inside Celery workers isolated by per-job directories, leaving the bot and Mini App responsive.</span><span class="lang-ru" style="display:none">Тяжёлая обработка видео вынесена в Celery worker с отдельными папками на задачу, чтобы бот и Mini App не тормозили.</span><span class="lang-uz" style="display:none">Og‘ir media bosqichlari alohida vazifa papkalariga ega Celery worker’da bajariladi; bot va Mini App tezkor qoladi.</span>
+                </p>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">03 · Key Engineering Decisions</span><span class="lang-ru" style="display:none">03 · Ключевые решения</span><span class="lang-uz" style="display:none">03 · Asosiy texnik qarorlar</span></h2>
+                <div class="cs-decisions">
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Staged async media pipeline</span><span class="lang-ru" style="display:none">Поэтапный конвейер обработки</span><span class="lang-uz" style="display:none">Bosqichli async media quvuri</span></h3>
+                            <span class="cs-code">worker/pipeline.py · celery_app.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en"><code>process_video()</code> and <code>process_video_modes()</code> split download, Groq Whisper transcription, translation, vocabulary extraction and subtitle rendering into discrete stages dispatched off the bot process.</span><span class="lang-ru" lang="ru" style="display:none"><code>process_video()</code> и <code>process_video_modes()</code> делят загрузку, транскрипцию Groq Whisper, перевод, извлечение словаря и рендер на отдельные этапы вне процесса бота.</span><span class="lang-uz" lang="uz" style="display:none"><code>process_video()</code> va <code>process_video_modes()</code> yuklash, Groq Whisper transkripsiya, tarjima, lug‘at ajratish va renderlashni bot jarayonidan tashqaridagi bosqichlarga ajratadi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Isolated job workspaces & cleanup</span><span class="lang-ru" style="display:none">Изоляция задач и очистка диска</span><span class="lang-uz" style="display:none">Alohida ish papkasi va tozalash</span></h3>
+                            <span class="cs-code">job_paths() · cleanup_all()</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Every processing run gets its own directory layout via <code>job_paths(job_id)</code>. After delivery or failure, <code>cleanup_all(job_id)</code> removes temporary audio, video and ASS artifacts so disk usage stays bounded.</span><span class="lang-ru" lang="ru" style="display:none">Каждая задача получает отдельную рабочую папку через <code>job_paths(job_id)</code>. После завершения или ошибки <code>cleanup_all(job_id)</code> удаляет временные файлы.</span><span class="lang-uz" lang="uz" style="display:none">Har bir vazifa <code>job_paths(job_id)</code> orqali o‘z papkasini oladi. Yuborilgandan yoki xatodan keyin <code>cleanup_all(job_id)</code> vaqtinchalik fayllarni tozalaydi.</span>
+                        </p>
+                    </div>
+                    <div class="cs-decision">
+                        <div class="cs-decision-head">
+                            <h3><span class="lang-en">Tariffs, Click & Mini App backend</span><span class="lang-ru" style="display:none">Тарифы, Click и Mini App</span><span class="lang-uz" style="display:none">Tariflar, Click va Mini App</span></h3>
+                            <span class="cs-code">web/click.py · miniapp.py · access.py</span>
+                        </div>
+                        <p>
+                            <span class="lang-en" lang="en">Usage limits, tariffs and Click payment callbacks share the same PostgreSQL CRUD layer as the Mini App and floating vocabulary viewer, with cached intermediate outputs in <code>worker/cache.py</code>.</span><span class="lang-ru" lang="ru" style="display:none">Лимиты, тарифы и коллбэки Click используют общий слой PostgreSQL вместе с Mini App и плавающим словарём, а промежуточные результаты кешируются в <code>worker/cache.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Limitlar, tariflar va Click to‘lovlari Mini App hamda suzuvchi lug‘at bilan bitta PostgreSQL qatlamidan foydalanadi; oraliq natijalar <code>worker/cache.py</code> da saqlanadi.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2><span class="lang-en">04 · Outcome</span><span class="lang-ru" style="display:none">04 · Результат</span><span class="lang-uz" style="display:none">04 · Natija</span></h2>
+                <p>
+                    <span class="lang-en" lang="en">Separating Telegram handling from media workers keeps chat commands instant while supporting YouTube links, dual-layer subtitles, vocabulary export and paid tiers on one VPS.</span><span class="lang-ru" lang="ru" style="display:none">Разделение обработчиков Telegram и медиа-воркеров сохраняет мгновенный отклик бота при работе с YouTube, двойными субтитрами, словарём и тарифами на одном VPS.</span><span class="lang-uz" lang="uz" style="display:none">Telegram boshqaruvi va media worker’larni ajratish bitta VPS’da YouTube havolalari, ikki qatlamli subtitr, lug‘at va tariflar bilan ham tezkor javobni ta’minlaydi.</span>
+                </p>
+            </section>
+        </article>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+            <a href="/projects/radioglobe.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> RadioGlobe</a>
+            <a href="/#projects" class="cs-pager-all"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+            <a href="/projects/student-services-bot.html">Student Services Bot <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=13" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=3" defer></script>
+</body>
+</html>
