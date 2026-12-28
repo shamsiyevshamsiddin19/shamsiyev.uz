@@ -3,7 +3,6 @@
 .static-list li { padding: 18px 0; border-top: 1px solid var(--border); }
 .static-list a, #contactForm a { color: var(--tone); overflow-wrap: anywhere; }
 .static-list p { color: var(--text-2); margin-top: 6px; line-height: 1.5; }
-.friends-carousel { display: flex; gap: 24px; }
 @media (max-width: 960px) {
     .header { position: static; display: block; scroll-snap-align: start; }
     .header .nav {
