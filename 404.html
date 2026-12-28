@@ -47,6 +47,7 @@
             transition: background 0.3s ease, border-color 0.3s ease;
         }
         .btn:hover { background: #fff; color: #000; border-color: #fff; }
+        @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}
     </style>
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
 </head>
