@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Source of truth for all 11 backend architecture case study pages.
+ * Source of truth for all 14 backend architecture case study pages.
  * Used by scripts/build-case-studies.js to generate projects/<slug>.html.
  */
 
@@ -1184,6 +1184,340 @@ const CASE_STUDIES = [
         },
         outcomeItems: [],
     },
+    {
+        slug: "profur",
+        shortName: "PROFUR",
+        title: {
+            en: "PROFUR — Furniture Workshop WMS",
+            ru: "PROFUR — Склад мебельного цеха",
+            uz: "PROFUR — Mebel sexi ombor tizimi",
+        },
+        seoTitle: "PROFUR Case Study — Shamsiddin Shamsiyev",
+        seoDesc: "Backend architecture case study for PROFUR: Django 5.2, DRF and PostgreSQL warehouse system with Whole/Offcut stock, role-based visibility, approval gate and append-only ledger.",
+        lead: {
+            en: "Mobile-first warehouse management system built with Django 5.2, DRF and PostgreSQL for a furniture workshop, separating whole materials from reusable offcuts with an immutable ledger.",
+            ru: "Мобильная система складского учёта для мебельного цеха на Django 5.2, DRF и PostgreSQL: раздельный учёт целых материалов и остатков и неизменяемый журнал движений.",
+            uz: "Mebel sexi uchun Django 5.2, DRF va PostgreSQL asosidagi mobil ombor tizimi: butun va qoldiq materiallar alohida yuritiladi, harakatlar o‘zgarmas jurnalga yoziladi.",
+        },
+        stack: "Python · Django 5.2 · DRF · PostgreSQL 16 · WhiteNoise · gunicorn",
+        year: "2026",
+        metricLabel: { en: "Integrity", ru: "Целостность", uz: "Yaxlitlik" },
+        metricValue: { en: "Append-only ledger", ru: "Неизменяемый журнал", uz: "O‘zgarmas jurnal" },
+        links: [
+            { label: { en: "Live Site", ru: "Открыть сайт", uz: "Saytni ochish" }, url: "https://profur.shamsiyev.uz/", icon: "ri-external-link-line", primary: true },
+        ],
+        problemIntro: {
+            en: "Running a furniture workshop warehouse from workers' phones creates three strict data-integrity and access-control requirements:",
+            ru: "Учёт мебельного склада с телефонов рабочих требует решить три строгие задачи по целостности данных и доступу:",
+            uz: "Mebel sexi omborini ishchilar telefonidan boshqarish ma’lumot yaxlitligi va ruxsatlar bo‘yicha uchta qat’iy talab qo‘yadi:",
+        },
+        problems: [
+            {
+                en: "Whole sheets/litres and reusable offcuts (length × width) behave differently and cannot be mixed in one flat quantity column.",
+                ru: "Целые листы/литры и деловые остатки (длина × ширина) нельзя смешивать в одном общем поле количества.",
+                uz: "Butun list/litr va qayta ishlatiladigan qoldiq (uzunlik × eni) materiallarni bitta oddiy miqdor ustunida aralashtirib bo‘lmaydi.",
+            },
+            {
+                en: "Workers should only see and issue materials belonging to their trade (e.g. paint vs. boards), and new signups cannot access stock before approval.",
+                ru: "Рабочие должны видеть только материалы своего цеха (например, краски или плиты), а новые аккаунты не получают доступ без одобрения.",
+                uz: "Ishchilar faqat o‘z yo‘nalishidagi materiallarni ko‘rishi kerak, yangi ro‘yxatdan o‘tganlar esa admin tasdig‘isiz tizimga kirmaydi.",
+            },
+            {
+                en: "Stock audits and weighted-average USD valuation break immediately if past receipts or write-offs can be edited or deleted.",
+                ru: "Аудит остатков и средневзвешенная цена в USD ломаются, если прошлые приходы или списания можно изменять или удалять.",
+                uz: "Avvalgi kirim yoki chiqimlarni tahrirlash/o‘chirish mumkin bo‘lsa, qoldiq hisobi va USD o‘rtacha narx buziladi.",
+            },
+        ],
+        diagramLabel: "PROFUR Django warehouse management architecture with RBAC selectors, service layer and PostgreSQL append-only ledger trigger",
+        diagram: `<svg viewBox="0 0 860 270" role="img" aria-label="PROFUR Django warehouse management architecture with RBAC selectors, service layer and PostgreSQL append-only ledger trigger">
+            ${arrowDefs("pf")}
+            <rect width="860" height="270" fill="#000"/>
+            ${box(16, 28, 150, 78, "Worker / Admin", "Mobile web · Alpine.js")}
+            ${box(212, 20, 210, 94, "Approval &amp; RBAC", "permissions.py", "trade-scoped visibility", true)}
+            ${box(468, 20, 190, 94, "services.py", "weighted-avg USD", "atomic stock moves")}
+            ${box(702, 28, 142, 78, "pdf_export.py", "reports &amp; audits")}
+            ${line("pf", 166, 67, 209, 67)}
+            ${line("pf", 422, 67, 465, 67)}
+            ${line("pf", 658, 67, 699, 67)}
+            <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+            <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">DATA &amp; AUDIT LAYER</text>
+            ${box(16, 168, 232, 82, "Whole &amp; Offcut Stock", "sheets/litres/metres", "length × width remnants")}
+            ${box(296, 168, 268, 82, "InventoryTransaction", "append-only ledger", "PostgreSQL immutable trigger", true)}
+            ${box(612, 168, 232, 82, "selectors.py", "unified read queries", "list · form · API parity")}
+            ${line("pf", 248, 209, 293, 209, true)}
+            ${line("pf", 564, 209, 609, 209)}
+        </svg>`,
+        diagramCaption: {
+            en: "Every UI view, form and DRF endpoint passes through one visibility layer before atomic service writes hit the append-only PostgreSQL ledger.",
+            ru: "Каждый view, форма и DRF endpoint проходят через единый слой видимости до атомарной записи в неизменяемый журнал PostgreSQL.",
+            uz: "Har bir sahifa, forma va DRF endpoint bitta ruxsat qatlamidan o‘tib, PostgreSQL dagi o‘zgarmas jurnalga atomik yoziladi.",
+        },
+        decisions: [
+            {
+                title: { en: "Database-enforced append-only ledger", ru: "Неизменяемый журнал на уровне БД", uz: "PostgreSQL darajasida o‘zgarmas jurnal" },
+                code: "apps/inventory/models.py",
+                body: {
+                    en: "Every stock arrival and issue creates an <code>InventoryTransaction</code>. Edits and deletes are blocked at four layers: model methods, queryset overrides, Django admin and a PostgreSQL trigger.",
+                    ru: "Каждое движение создаёт <code>InventoryTransaction</code>. Изменение и удаление заблокированы на четырёх уровнях: модель, queryset, админка и триггер PostgreSQL.",
+                    uz: "Har bir kirim-chiqim <code>InventoryTransaction</code> yozuvi yaratadi. Tahrirlash va o‘chirish model, queryset, admin va PostgreSQL trigger orqali bloklangan.",
+                },
+            },
+            {
+                title: { en: "Single visibility & approval gate", ru: "Единый слой доступа и одобрения", uz: "Yagona ruxsat va tasdiqlash qatlami" },
+                code: "permissions.py · selectors.py",
+                body: {
+                    en: "Self-registered workers choose their trades but remain locked until approved by an administrator. Lists, forms and API calls share one selector layer so trade isolation never drifts.",
+                    ru: "Новые сотрудники выбирают специализацию, но ждут одобрения администратора. Списки, формы и API используют один слой <code>selectors.py</code>.",
+                    uz: "Yangi ishchilar admin tasdiqlamaguncha tizimga kirmaydi. Ro‘yxatlar, formalar va API bitta <code>selectors.py</code> qatlamidan foydalanadi.",
+                },
+            },
+            {
+                title: { en: "Weighted-average USD valuation", ru: "Средневзвешенная оценка в USD", uz: "USD da o‘rtacha tortilgan narx" },
+                code: "apps/inventory/services.py",
+                body: {
+                    en: "All arrivals are recorded in USD and recalculate weighted-average cost atomically inside the transaction, keeping total stock value accurate across varying purchase batches.",
+                    ru: "Все приходы ведутся в USD и атомарно пересчитывают средневзвешенную цену при каждой партии, сохраняя точную стоимость склада.",
+                    uz: "Har bir kirim USD da qayd etiladi va tranzaksiya ichida o‘rtacha narx atomik qayta hisoblanadi.",
+                },
+            },
+        ],
+        outcomeTitle: { en: "04 · Outcome", ru: "04 · Результат", uz: "04 · Natija" },
+        outcomeIntro: {
+            en: "PROFUR runs live at profur.shamsiyev.uz with clean separation between workshop trades, trustworthy USD valuation and an auditable movement history that cannot be silently altered.",
+            ru: "PROFUR работает на profur.shamsiyev.uz: участки производства изолированы, оценка склада в USD точна, а история движений защищена от скрытых правок.",
+            uz: "PROFUR profur.shamsiyev.uz manzilida ishlamoqda: sex yo‘nalishlari ajratilgan, USD narx hisobi aniq va harakatlar tarixini yashirincha o‘zgartirib bo‘lmaydi.",
+        },
+        outcomeItems: [],
+    },
+    {
+        slug: "albomlar",
+        shortName: "Albomlar",
+        title: {
+            en: "Albomlar — Music Catalog Platform",
+            ru: "Albomlar — Музыкальная платформа",
+            uz: "Albomlar — Musiqa platformasi",
+        },
+        seoTitle: "Albomlar Case Study — Shamsiddin Shamsiyev",
+        seoDesc: "Backend architecture case study for Albomlar (SCARPION Music): Django 6.1, PostgreSQL/SQLite catalog with dual Deezer/Spotify import services and ownership checks.",
+        lead: {
+            en: "Django music album catalog with PostgreSQL/SQLite support, modular Deezer and Spotify import services, artist artwork fetching and strict per-user ownership checks.",
+            ru: "Музыкальный каталог на Django с PostgreSQL/SQLite, модульным импортом из Deezer и Spotify, загрузкой обложек и проверкой прав владельца.",
+            uz: "PostgreSQL/SQLite asosidagi Django musiqa albomlari katalogi: Deezer va Spotify import xizmatlari, ijrochi rasmlari va foydalanuvchi egalik tekshiruvi bilan.",
+        },
+        stack: "Python · Django 6.1 · PostgreSQL · Deezer / Spotify API · Pillow",
+        year: "2026",
+        metricLabel: { en: "Providers", ru: "Источники", uz: "Manbalar" },
+        metricValue: { en: "Deezer + Spotify", ru: "Deezer + Spotify", uz: "Deezer + Spotify" },
+        links: [
+            { label: { en: "Source Code", ru: "Исходный код", uz: "Manba kodi" }, url: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/12-scarpion-music-streaming", icon: "ri-github-line", primary: true },
+        ],
+        problemIntro: {
+            en: "Building a structured music catalog without relying on manual data entry or a single fragile API required three clean design boundaries:",
+            ru: "Создание музыкального каталога без ручного ввода и зависимости от одного внешнего API потребовало решить три задачи:",
+            uz: "Qo‘lda ma’lumot kiritmasdan va bitta tashqi API ga bog‘lanib qolmasdan musiqa katalogi qurishda uchta masala hal qilindi:",
+        },
+        problems: [
+            {
+                en: "External APIs change keys or rate-limit requests, so coupling views directly to Spotify or Deezer responses makes the catalog brittle.",
+                ru: "Внешние API ограничивают запросы и меняют формат, поэтому привязка view напрямую к Spotify или Deezer делает проект хрупким.",
+                uz: "Tashqi API limit qo‘yadi yoki formatini o‘zgartiradi — view’larni bevosita ularga bog‘lash tizimni zaiflashtiradi.",
+            },
+            {
+                en: "Users should manage their own albums and artists without editing or deleting records created by other accounts.",
+                ru: "Пользователи должны управлять своими альбомами и артистами без доступа к изменению чужих записей.",
+                uz: "Foydalanuvchilar faqat o‘z albom va ijrochilarini tahrirlashi, boshqalarning ma’lumotiga tegmasligi kerak.",
+            },
+            {
+                en: "Rich metadata requires consistent relational models for genres, artists, albums, tracks and fetched artwork.",
+                ru: "Для удобной навигации нужны согласованные связи между жанрами, артистами, альбомами, треками и обложками.",
+                uz: "Qulay katalog uchun janr, ijrochi, albom, qo‘shiq va rasmlar o‘rtasida aniq bog‘lanish kerak.",
+            },
+        ],
+        diagramLabel: "Albomlar Django music catalog architecture with provider selector, Deezer/Spotify importers and relational database",
+        diagram: `<svg viewBox="0 0 860 270" role="img" aria-label="Albomlar Django music catalog architecture with provider selector, Deezer/Spotify importers and relational database">
+            ${arrowDefs("ab")}
+            <rect width="860" height="270" fill="#000"/>
+            ${box(16, 28, 150, 78, "Browser", "Django templates")}
+            ${box(212, 20, 200, 94, "Auth &amp; Middleware", "middleware.py", "email login · ownership")}
+            ${box(458, 20, 190, 94, "music/views.py", "Genre · Artist", "Album · Song CRUD", true)}
+            ${box(694, 28, 150, 78, "PostgreSQL", "or SQLite (local)")}
+            ${line("ab", 166, 67, 209, 67)}
+            ${line("ab", 412, 67, 455, 67)}
+            ${line("ab", 648, 67, 691, 67)}
+            <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+            <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">EXTERNAL IMPORT SERVICES</text>
+            ${box(16, 168, 232, 82, "providers.py", "keyless Deezer primary", "Spotify fallback")}
+            ${box(296, 168, 240, 82, "importers.py", "API dict → ORM models", "deduplicated writes", true)}
+            ${box(584, 168, 260, 82, "artwork.py + Commands", "TheAudioDB artist art", "seed_albums · import_album")}
+            ${line("ab", 248, 209, 293, 209, true)}
+            ${line("ab", 536, 209, 581, 209)}
+        </svg>`,
+        diagramCaption: {
+            en: "A thin provider abstraction isolates external API payloads from Django models and views, while ownership checks protect every mutating route.",
+            ru: "Абстракция провайдера отделяет внешние API от моделей Django, а проверки владельца защищают все изменяющие маршруты.",
+            uz: "Provider qatlami tashqi API formatlarini Django modellaridan ajratadi, egalik tekshiruvlari esa o‘zgartiruvchi yo‘llarni himoyalaydi.",
+        },
+        decisions: [
+            {
+                title: { en: "Dual-provider adapter & translator", ru: "Адаптер двух источников", uz: "Ikki manbali provider adapter" },
+                code: "services/providers.py · importers.py",
+                body: {
+                    en: "<code>providers.py</code> picks keyless Deezer as the primary catalog source with Spotify as a matching-interface fallback. <code>importers.py</code> maps raw API dicts into Django models cleanly.",
+                    ru: "<code>providers.py</code> выбирает Deezer без ключей как основной источник и Spotify как резервный. <code>importers.py</code> переводит ответы API в модели Django.",
+                    uz: "<code>providers.py</code> kalitsiz Deezer ni asosiy, Spotify ni zaxira manba qiladi. <code>importers.py</code> API javoblarini Django modellariga o‘giradi.",
+                },
+            },
+            {
+                title: { en: "Centralized login & ownership guards", ru: "Единый login и проверка владельца", uz: "Markazlashgan login va egalik himoyasi" },
+                code: "middleware.py · views.py",
+                body: {
+                    en: "Custom middleware enforces authentication across catalog routes, while email-based auth and view-level ownership checks keep user edits strictly scoped.",
+                    ru: "Middleware защищает маршруты каталога, а вход по email и проверки владельца во view не дают изменять чужие данные.",
+                    uz: "Middleware katalog yo‘llariga login talab qiladi, email auth va view tekshiruvi esa begona tahrirlarni bloklaydi.",
+                },
+            },
+            {
+                title: { en: "Repeatable CLI import commands", ru: "CLI-команды для импорта", uz: "Takrorlanuvchi CLI buyruqlar" },
+                code: "management/commands/",
+                body: {
+                    en: "Django management commands (<code>seed_albums</code>, <code>import_album</code>, <code>fetch_artist_art</code>) automate initial database seeding and artwork enrichment via TheAudioDB.",
+                    ru: "Команды Django (<code>seed_albums</code>, <code>import_album</code>, <code>fetch_artist_art</code>) автоматизируют наполнение базы и загрузку обложек.",
+                    uz: "<code>seed_albums</code>, <code>import_album</code> va <code>fetch_artist_art</code> buyruqlari bazani to‘ldirish va rasm olishni avtomatlashtiradi.",
+                },
+            },
+        ],
+        outcomeTitle: { en: "04 · Outcome", ru: "04 · Результат", uz: "04 · Natija" },
+        outcomeIntro: {
+            en: "Albomlar keeps external API logic cleanly separated from Django CRUD, supports both SQLite locally and PostgreSQL in production, and allows adding full albums in seconds via Deezer or Spotify.",
+            ru: "Albomlar отделяет интеграции от Django CRUD, работает на SQLite локально и PostgreSQL на сервере и позволяет добавлять целые альбомы через Deezer или Spotify.",
+            uz: "Albomlar tashqi API mantiqini Django CRUD dan ajratib saqlaydi, lokalda SQLite va serverda PostgreSQL bilan ishlaydi hamda albomlarni soniyalar ichida import qiladi.",
+        },
+        outcomeItems: [],
+    },
+    {
+        slug: "study-timer",
+        shortName: "Study Timer",
+        title: {
+            en: "Zenith Study Timer — OLED Focus PWA",
+            ru: "Zenith Study Timer — OLED PWA таймер",
+            uz: "Zenith Study Timer — OLED fokus PWA",
+        },
+        seoTitle: "Zenith Study Timer Case Study — Shamsiddin Shamsiyev",
+        seoDesc: "Architecture case study for Zenith Study Timer: offline-first OLED Pomodoro PWA with drift-free timestamp engine, procedural Web Audio synthesis and Python test suite.",
+        lead: {
+            en: "Offline-first OLED focus studio and Pomodoro PWA built with zero runtime frameworks: drift-free timestamp math, procedural Web Audio ambience, 6 themes and automated Python tests.",
+            ru: "Офлайн-PWA студия фокуса и Pomodoro для OLED без внешних фреймворков: точный расчёт по timestamp, синтез звука через Web Audio, 6 тем и автотесты на Python.",
+            uz: "Tashqi freymvorklarsiz OLED ekranlar uchun oflayn fokus va Pomodoro PWA: timestamp asosidagi aniq taymer, Web Audio ovoz sintezi, 6 mavzu va Python testlari bilan.",
+        },
+        stack: "JavaScript (ES Modules) · PWA · Web Audio · Service Worker · Python tests",
+        year: "2026",
+        metricLabel: { en: "Modes", ru: "Режимы", uz: "Rejimlar" },
+        metricValue: { en: "4 focus modes", ru: "4 режима работы", uz: "4 ta ish rejimi" },
+        links: [
+            { label: { en: "Source Code", ru: "Исходный код", uz: "Manba kodi" }, url: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/23-study-timer", icon: "ri-github-line", primary: true },
+        ],
+        problemIntro: {
+            en: "Browser timers notoriously drift when tabs sleep, lose state on reload and rely on bulky audio files. Building a dependable study timer meant solving three details:",
+            ru: "Браузерные таймеры теряют точность в фоне, сбрасываются при перезагрузке и тянут тяжёлые аудиофайлы. Пришлось решить три задачи:",
+            uz: "Brauzer taymerlari fon tabda orqada qoladi, yangilanganda o‘chadi va og‘ir audio fayl talab qiladi. Uchta muammo yechildi:",
+        },
+        problems: [
+            {
+                en: "Naive <code>setInterval</code> counters freeze or drift whenever a browser throttles background tabs.",
+                ru: "Обычный <code>setInterval</code> отстаёт и замедляется, когда браузер усыпляет фоновую вкладку.",
+                uz: "Oddiy <code>setInterval</code> fon tabda brauzer tomonidan sekinlashtiriladi va aniq vaqtni yo‘qotadi.",
+            },
+            {
+                en: "Closing or refreshing the tab mid-session should preserve remaining time, pause state and accurate focus totals.",
+                ru: "Обновление или закрытие вкладки во время сессии не должно сбрасывать оставшееся время и статистику.",
+                uz: "Sahifa yangilansa yoki yopilib ochilsa ham, qolgan vaqt va fokus statistikasi saqlanib qolishi kerak.",
+            },
+            {
+                en: "Alarm chimes and ambient soundscapes should work completely offline with zero external MP3 downloads.",
+                ru: "Сигналы и фоновый звук должны работать полностью офлайн без загрузки MP3-файлов.",
+                uz: "Signallar va fon tovushlari tashqi MP3 fayllarsiz, to‘liq oflayn ishlashi kerak.",
+            },
+        ],
+        diagramLabel: "Zenith Study Timer offline PWA architecture with timestamp engine, Web Audio synth, local storage and service worker",
+        diagram: `<svg viewBox="0 0 860 270" role="img" aria-label="Zenith Study Timer offline PWA architecture with timestamp engine, Web Audio synth, local storage and service worker">
+            ${arrowDefs("st")}
+            <rect width="860" height="270" fill="#000"/>
+            ${box(16, 28, 150, 78, "Keyboard / UI", "ui.js · 6 themes")}
+            ${box(212, 20, 212, 94, "Timestamp Engine", "js/engine/", "Timer · Pomodoro · Lap", true)}
+            ${box(470, 20, 190, 94, "storage.js", "persistent state", "real active totals")}
+            ${box(704, 28, 140, 78, "audio.js", "Web Audio synth")}
+            ${line("st", 166, 67, 209, 67)}
+            ${line("st", 424, 67, 467, 67)}
+            ${line("st", 660, 67, 701, 67)}
+            <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+            <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">OFFLINE &amp; VERIFICATION</text>
+            ${box(16, 168, 250, 82, "sw.js + manifest", "installable PWA", "offline asset cache")}
+            ${box(314, 168, 232, 82, "platform.js", "WakeLock · Fullscreen", "Zen auto-hide cursor", true)}
+            ${box(594, 168, 250, 82, "test_all.py", "automated UI &amp; asset", "regression checks")}
+            ${line("st", 266, 209, 311, 209, true)}
+            ${line("st", 546, 209, 591, 209)}
+        </svg>`,
+        diagramCaption: {
+            en: "All timing derives from real wall-clock timestamps persisted in storage; Service Worker caches the entire app for offline use.",
+            ru: "Всё время вычисляется по реальным меткам времени в хранилище, а Service Worker кеширует приложение целиком.",
+            uz: "Barcha hisob-kitob real vaqt belgisiga (timestamp) tayanadi; Service Worker esa ilovani to‘liq oflayn keshlaydi.",
+        },
+        decisions: [
+            {
+                title: { en: "Timestamp-driven state engine", ru: "Движок на основе timestamp", uz: "Timestamp asosidagi taymer yadrosi" },
+                code: "js/engine/ · storage.js",
+                body: {
+                    en: "Remaining time is always derived from stored target timestamps rather than decrementing ticks, eliminating tab-throttling drift and surviving full page reloads cleanly.",
+                    ru: "Оставшееся время считается от целевой метки времени, а не вычитанием тиков — это убирает отставание и переживает перезагрузку вкладки.",
+                    uz: "Qolgan vaqt har safar maqsadli timestamp dan hisoblanadi, shuning uchun fon tabda ham, sahifa yangilanganda ham adashmaydi.",
+                },
+            },
+            {
+                title: { en: "Procedural Web Audio synthesis", ru: "Синтез звука через Web Audio", uz: "Faylsiz Web Audio sintezi" },
+                code: "js/audio.js",
+                body: {
+                    en: "Zen Singing Bowl, crystal chimes, gong, rain and ambient drone are synthesized in real time via Web Audio nodes — zero MP3 payloads and automatic AudioContext resume on tab focus.",
+                    ru: "Поющая чаша, гонг, дождь и фон генерируются через Web Audio API без MP3-файлов, а контекст звука автоматически пробуждается при возврате во вкладку.",
+                    uz: "Qo‘ng‘iroq, gong, yomg‘ir va fon tovushlari Web Audio orqali jonli yaratiladi — tashqi fayl kerak emas.",
+                },
+            },
+            {
+                title: { en: "Accessibility & offline resilience", ru: "Доступность и работа офлайн", uz: "Qulaylik va oflayn barqarorlik" },
+                code: "sw.js · platform.js · test_all.py",
+                body: {
+                    en: "Keyboard shortcuts, focus trapping, <code>aria-live</code> announcements, reduced-motion respect and WakeLock pair with a Service Worker and Python test suite.",
+                    ru: "Горячие клавиши, <code>aria-live</code>, WakeLock и Service Worker дополнены набором автоматических тестов на Python.",
+                    uz: "Klaviatura boshqaruvi, <code>aria-live</code>, WakeLock va Service Worker bilan birga Python test to‘plami yozilgan.",
+                },
+            },
+        ],
+        outcomeTitle: { en: "04 · Outcome", ru: "04 · Результат", uz: "04 · Natija" },
+        outcomeIntro: {
+            en: "Zenith Study Timer installs as a lightweight offline PWA across desktop and mobile, stays accurate through tab switches and reloads, and ships with automated Python verification.",
+            ru: "Zenith Study Timer устанавливается как лёгкое офлайн-PWA, сохраняет точность при переключении вкладок и проверяется автотестами на Python.",
+            uz: "Zenith Study Timer yengil oflayn PWA sifatida o‘rnatiladi, tab almashganda ham aniqlikni yo‘qotmaydi va Python testlari bilan tekshirilgan.",
+        },
+        outcomeItems: [],
+    },
 ];
+
+// Keep the 8 featured projects first (01..08), followed by WHost and legacy case study URLs (09..14).
+const ORDER = [
+    "wstore",
+    "profur",
+    "radioglobe",
+    "albomlar",
+    "subtitr-desktop",
+    "document-convertor-bot",
+    "kino-bot",
+    "study-timer",
+    "whost",
+    "subtitr-bot",
+    "student-services-bot",
+    "tatu-lms-bots",
+    "quiz-bot",
+    "session-prep-bot",
+];
+CASE_STUDIES.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 module.exports = { CASE_STUDIES };

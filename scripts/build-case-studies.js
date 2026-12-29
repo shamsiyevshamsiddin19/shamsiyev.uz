@@ -191,7 +191,7 @@ ${jsonLd}
     <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/assets/css/main.min.css?v=40">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=41">
     <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
     <link rel="stylesheet" href="/assets/css/colors.css?v=2">
     <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
@@ -371,9 +371,9 @@ ${edgesHtml}
         </footer>
     </main>
 
-    <script src="/assets/js/i18n.min.js?v=17" defer></script>
+    <script src="/assets/js/i18n.min.js?v=18" defer></script>
     <script src="/assets/js/cursor.min.js?v=3" defer></script>
-    <script src="/assets/js/commands.min.js?v=4" defer></script>
+    <script src="/assets/js/commands.min.js?v=5" defer></script>
     <script src="/assets/js/case-study.min.js?v=1" defer></script>
 </body>
 </html>

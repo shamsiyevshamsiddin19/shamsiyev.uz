@@ -28,48 +28,60 @@
 
 const PROJECTS = [
     {
-        title: "Subtitr Bot",
+        title: "WStore",
         desc: {
-            en: "AI-powered Telegram bot that generates dual-layer subtitles with a floating vocabulary mode. Supports YouTube, tariffs & payments, a background worker queue and a mini-app.",
-            ru: "Telegram-бот на основе ИИ, который создаёт двухслойные субтитры с режимом плавающего словаря. Поддерживает YouTube, тарифы и оплату, фоновую очередь задач и мини-приложение.",
-            uz: "AI asosidagi Telegram bot bo'lib, suzuvchi lug'at rejimi bilan ikki qatlamli subtitr yaratadi. YouTube, tariflar va to'lovlarni, fon vazifalar navbatini va mini-ilovani qo'llab-quvvatlaydi.",
+            en: "A marketplace for code, bots and websites built with Python, Django and PostgreSQL. Click payments are checked for duplicates, and only buyers can download paid files.",
+            ru: "Маркетплейс кода, ботов и сайтов на Python, Django и PostgreSQL. Проверка повторных платежей Click и доступ к оплаченным файлам только для покупателей.",
+            uz: "Python, Django va PostgreSQL asosidagi kod, bot va saytlar do‘koni. Click to‘lovlari takrorlanishi tekshiriladi. Pullik faylni faqat xaridor yuklab oladi.",
         },
-        tags: ["Python", "aiogram", "PostgreSQL", "AI"],
-        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/08-captionflow-video-bot",
-        caseStudy: "/projects/subtitr-bot.html",
-        image: "assets/images/projects/subtitr-bot.jpg",
-        icon: "subtitle",
+        tags: ["Python", "Django", "PostgreSQL", "Click"],
+        link: "https://github.com/shamsiyevshamsiddin19/wstore.uz",
+        caseStudy: "/projects/wstore.html",
+        image: "assets/images/projects/wstore.jpg?v=2",
+        icon: "web",
+        accent: "#10b981",
+    },
+    {
+        title: "PROFUR",
+        desc: {
+            en: "Mobile-first warehouse management system for a furniture workshop built with Django 5.2, DRF and PostgreSQL. Features separate Whole/Offcut inventories, role-based material isolation, admin approval gate, append-only PostgreSQL-triggered ledger and weighted-average USD valuation.",
+            ru: "Мобильная система складского учёта для мебельного цеха на Django 5.2, DRF и PostgreSQL. Раздельный учёт целых материалов и остатков, изоляция по ролям, одобрение администратором, неизменяемый журнал движений на триггере PostgreSQL и средневзвешенная оценка в USD.",
+            uz: "Mebel sexi uchun Django 5.2, DRF va PostgreSQL asosidagi mobil ombor boshqaruv tizimi. Butun va qoldiq materiallar alohida yuritiladi, rollar bo‘yicha ajratiladi, admin tasdig‘i, PostgreSQL triggerli o‘zgarmas harakat jurnali va USD o‘rtacha narx hisobi mavjud.",
+        },
+        tags: ["Python", "Django", "DRF", "PostgreSQL"],
+        link: "https://profur.shamsiyev.uz/",
+        caseStudy: "/projects/profur.html",
+        linkLabelKey: "live_site",
+        linkIcon: "ri-external-link-line",
+        image: "assets/images/projects/profur.jpg",
+        icon: "database",
+        accent: "#ff7733",
+    },
+    {
+        title: "RadioGlobe",
+        desc: {
+            en: "World radio streaming backend with an async Python audio proxy, expiring stream-bound HMAC tokens, IPv4/IPv6 SSRF checks on every redirect, Redis per-IP limits, a 30-way byte-level health checker and multi-mirror UUID catalog sync.",
+            ru: "Backend онлайн-радио с асинхронным аудиопрокси на Python, временными HMAC-токенами, проверкой SSRF (IPv4/IPv6) при каждом redirect, лимитами Redis на IP, параллельной проверкой 30 потоков по реальным байтам и синхронизацией каталога по UUID.",
+            uz: "Butun dunyo radio oqimlari backendi: asinxron Python audio proksi, muddatli HMAC token, har bir redirectda IPv4/IPv6 SSRF tekshiruvi, Redis orqali IP limiti, 30 ta parallel audio-bayt tekshiruvi va UUID bo‘yicha katalog sinxronizatsiyasi.",
+        },
+        tags: ["Python", "PostgreSQL", "Redis", "Async"],
+        link: "https://github.com/shamsiyevshamsiddin19/radio-world-streaming",
+        caseStudy: "/projects/radioglobe.html",
+        icon: "web",
         accent: "#38bdf8",
     },
     {
-        title: {
-            en: "Student Services Bot", ru: "Бот студенческих услуг", uz: "Talaba Xizmatlari Bot",
-        },
+        title: { en: "Albomlar — Music Platform", ru: "Albomlar — Музыкальная платформа", uz: "Albomlar — Musiqa platformasi" },
         desc: {
-            en: "Telegram bot for students that generates independent-study work with AI, handles payments and integrates with a web bridge. Backend built on Python with a PostgreSQL database.",
-            ru: "Telegram-бот для студентов, который с помощью ИИ создаёт самостоятельные работы, обрабатывает платежи и интегрируется с веб-мостом. Backend написан на Python с базой данных PostgreSQL.",
-            uz: "Talabalar uchun Telegram bot bo'lib, AI yordamida mustaqil ishlarni yaratadi, to'lovlarni qayta ishlaydi va veb-ko'prik bilan integratsiyalashadi. Backend Python'da, PostgreSQL bazasi bilan qurilgan.",
+            en: "Django music album catalog backed by PostgreSQL or SQLite, with Genre, Artist, Album and Song models, dual Deezer and Spotify import services, TheAudioDB artist artwork, ownership checks and login middleware.",
+            ru: "Музыкальный каталог на Django с PostgreSQL или SQLite: модели Genre, Artist, Album и Song, импорт из Deezer и Spotify, обложки артистов из TheAudioDB, проверка прав владельца и middleware авторизации.",
+            uz: "PostgreSQL yoki SQLite asosidagi Django musiqa albomlari katalogi: Genre, Artist, Album va Song modellari, Deezer hamda Spotify import xizmatlari, TheAudioDB rasmlari, egalik tekshiruvi va login middleware.",
         },
-        tags: ["Python", "aiogram", "PostgreSQL", "AI"],
-        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/05-scholar-ai-assistant",
-        caseStudy: "/projects/student-services-bot.html",
-        image: "assets/images/projects/mustaqilbot.jpg?v=2",
-        icon: "cap",
+        tags: ["Python", "Django", "PostgreSQL", "Deezer API"],
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/12-scarpion-music-streaming",
+        caseStudy: "/projects/albomlar.html",
+        icon: "music",
         accent: "#a78bfa",
-    },
-    {
-        title: { en: "TATU LMS Bots", ru: "Боты TATU LMS", uz: "TATU LMS Botlari" },
-        desc: {
-            en: "A suite of Telegram bots built around a shared core, integrating with a university LMS to deliver course data and notifications to students.",
-            ru: "Набор Telegram-ботов на едином ядре, интегрированных с университетской LMS для доставки данных о курсах и уведомлений студентам.",
-            uz: "Umumiy yadro asosida qurilgan Telegram botlar to'plami bo'lib, universitet LMS tizimi bilan integratsiyalashib, talabalarga kurs ma'lumotlari va bildirishnomalarni yetkazadi.",
-        },
-        tags: ["Python", "Telegram", "LMS"],
-        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/09-campusmate-lms-bot",
-        caseStudy: "/projects/tatu-lms-bots.html",
-        image: "assets/images/projects/tatu-bots.jpg",
-        icon: "robot",
-        accent: "#fbbf24",
     },
     {
         title: "Subtitr Desktop",
@@ -84,36 +96,6 @@ const PROJECTS = [
         image: "assets/images/projects/subtitr-desktop.jpg",
         icon: "desktop",
         accent: "#34d399",
-    },
-    {
-        title: "Quiz Bot",
-        desc: {
-            en: "Telegram quiz bot with a PostgreSQL-backed question bank and an admin panel for managing quizzes, questions and users.",
-            ru: "Telegram-бот для викторин с базой вопросов на PostgreSQL и админ-панелью для управления викторинами, вопросами и пользователями.",
-            uz: "PostgreSQL asosidagi savollar bazasi va viktorinalar, savollar hamda foydalanuvchilarni boshqarish uchun admin panelli Telegram viktorina boti.",
-        },
-        tags: ["Python", "aiogram", "PostgreSQL"],
-        link: "https://t.me/tez_quizbot",
-        caseStudy: "/projects/quiz-bot.html",
-        linkLabelKey: "open_bot",
-        linkIcon: "ri-telegram-line",
-        image: "assets/images/projects/quizbot.jpg",
-        icon: "web",
-        accent: "#f472b6",
-    },
-    {
-        title: "WStore",
-        desc: {
-            en: "A marketplace for code, bots and websites built with Python, Django and PostgreSQL. Click payments are checked for duplicates, and only buyers can download paid files.",
-            ru: "Маркетплейс кода, ботов и сайтов на Python, Django и PostgreSQL. Проверка повторных платежей Click и доступ к оплаченным файлам только для покупателей.",
-            uz: "Python, Django va PostgreSQL asosidagi kod, bot va saytlar do‘koni. Click to‘lovlari takrorlanishi tekshiriladi. Pullik faylni faqat xaridor yuklab oladi.",
-        },
-        tags: ["Python", "Django", "PostgreSQL", "Click"],
-        link: "https://github.com/shamsiyevshamsiddin19/wstore.uz",
-        caseStudy: "/projects/wstore.html",
-        image: "assets/images/projects/wstore.jpg?v=2",
-        icon: "web",
-        accent: "#10b981",
     },
     {
         title: { en: "Document Convertor Bot", ru: "Бот конвертации документов", uz: "Hujjat Konvertor Bot" },
@@ -144,18 +126,18 @@ const PROJECTS = [
         accent: "#ef4444",
     },
     {
-        title: { en: "Session Prep Bot", ru: "Бот подготовки к сессии", uz: "Sessiya Tayyorgarlik Bot" },
+        title: "Zenith Study Timer",
         desc: {
-            en: "Telegram bot selling exam-session study materials, with Click payments, a referral system and HWID-based activation keys. Python + PostgreSQL, migrated from a PHP bot.",
-            ru: "Telegram-бот по продаже материалов для подготовки к сессии: оплата Click, реферальная система и ключи активации на основе HWID. Python + PostgreSQL, перенесён с PHP-бота.",
-            uz: "Sessiyaga tayyorgarlik materiallarini sotuvchi Telegram bot — Click to'lovlari, referal tizimi va HWID asosidagi faollashtirish kalitlari bilan. Python + PostgreSQL, PHP botdan ko'chirilgan.",
+            en: "Offline-first OLED focus and Pomodoro PWA with a drift-free timestamp engine, procedural Web Audio synthesis without external sound files, 6 themes, UZ/EN UI and an automated Python test suite.",
+            ru: "Офлайн-PWA таймер фокуса и Pomodoro для OLED-экранов с точным движком на timestamp, процедурным синтезом звука через Web Audio без внешних файлов, 6 темами, интерфейсом UZ/EN и автотестами на Python.",
+            uz: "OLED ekranlar uchun oflayn ishlaydigan fokus va Pomodoro PWA: timestamp asosidagi aniq taymer, tashqi fayllarsiz Web Audio ovoz sintezi, 6 ta mavzu, UZ/EN interfeys va Python avtomatik testlari bilan.",
         },
-        tags: ["Python", "aiogram", "PostgreSQL"],
-        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/07-studyvault-exam-store",
-        caseStudy: "/projects/session-prep-bot.html",
-        image: "assets/images/projects/sessiyabot.jpg?v=2",
-        icon: "database",
-        accent: "#06b6d4",
+        tags: ["JavaScript", "PWA", "Web Audio", "Python"],
+        link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/23-study-timer",
+        caseStudy: "/projects/study-timer.html",
+        image: "assets/images/projects/study-timer.jpg",
+        icon: "desktop",
+        accent: "#fbbf24",
     },
 ];
 
@@ -311,9 +293,9 @@ const CERT_PLACEHOLDERS = 3;
 // UI strings used by the generated cards (project/certificate content itself
 // is localized via the {en,ru,uz} fields above).
 const UI = {
-    en: { source_code: "Source Code", open_bot: "Open Bot", case_study: "Case Study", view_credential: "View credential", view_certificate: "View certificate", coming_soon: "Coming soon", cert_title: "Certificate", cert_desc: "Professional certificates and achievements will appear here soon.", project_label: "Project", certificate_label: "Certificate" },
-    ru: { source_code: "Исходный код", open_bot: "Открыть бота", case_study: "Кейс", view_credential: "Посмотреть сертификат", view_certificate: "Посмотреть сертификат", coming_soon: "Скоро", cert_title: "Сертификат", cert_desc: "Профессиональные сертификаты и достижения скоро появятся здесь.", project_label: "Проект", certificate_label: "Сертификат" },
-    uz: { source_code: "Manba kodi", open_bot: "Botni ochish", case_study: "Tahlil", view_credential: "Sertifikatni ko'rish", view_certificate: "Sertifikatni ko'rish", coming_soon: "Tez orada", cert_title: "Sertifikat", cert_desc: "Professional sertifikatlar va yutuqlar tez orada shu yerda paydo bo'ladi.", project_label: "Loyiha", certificate_label: "Sertifikat" },
+    en: { source_code: "Source Code", open_bot: "Open Bot", live_site: "Live Site", case_study: "Case Study", view_credential: "View credential", view_certificate: "View certificate", coming_soon: "Coming soon", cert_title: "Certificate", cert_desc: "Professional certificates and achievements will appear here soon.", project_label: "Project", certificate_label: "Certificate" },
+    ru: { source_code: "Исходный код", open_bot: "Открыть бота", live_site: "Открыть сайт", case_study: "Кейс", view_credential: "Посмотреть сертификат", view_certificate: "Посмотреть сертификат", coming_soon: "Скоро", cert_title: "Сертификат", cert_desc: "Профессиональные сертификаты и достижения скоро появятся здесь.", project_label: "Проект", certificate_label: "Сертификат" },
+    uz: { source_code: "Manba kodi", open_bot: "Botni ochish", live_site: "Saytni ochish", case_study: "Tahlil", view_credential: "Sertifikatni ko'rish", view_certificate: "Sertifikatni ko'rish", coming_soon: "Tez orada", cert_title: "Sertifikat", cert_desc: "Professional sertifikatlar va yutuqlar tez orada shu yerda paydo bo'ladi.", project_label: "Loyiha", certificate_label: "Sertifikat" },
 };
 
 // A field is either a plain string (identical in every language — brand
@@ -344,6 +326,7 @@ const ICONS = {
     database: () => `<path d="M-34 -22 C-34 -29 34 -29 34 -22"/><path d="M-34 -22 V22 C-34 29 34 29 34 22 V-22"/><path d="M-34 0 C-34 7 34 7 34 0"/>`,
     web: () => `<circle cx="0" cy="0" r="38"/><path d="M-38 0 H38"/><path d="M0 -38 V38"/><path d="M-30 -20 C-14 -10 14 -10 30 -20"/><path d="M-30 20 C-14 10 14 10 30 20"/><path d="M0 -38 C-20 -20 -20 20 0 38"/><path d="M0 -38 C20 -20 20 20 0 38"/>`,
     mobile: () => `<rect x="-24" y="-40" width="48" height="80" rx="8"/><path d="M-8 -30 H8"/><path d="M-6 28 H6"/>`,
+    music: (a) => `<circle cx="0" cy="0" r="38"/><circle cx="0" cy="0" r="14"/><circle cx="0" cy="0" r="4" fill="${a}" stroke="none"/><path d="M-24 -12 A26 26 0 0 1 -6 -25"/><path d="M24 12 A26 26 0 0 1 6 25"/>`,
     star: () => `<path d="M0 -34 L10 -10 L36 -8 L16 8 L22 34 L0 20 L-22 34 L-16 8 L-36 -8 L-10 -10 Z"/>`,
 };
 
@@ -462,7 +445,7 @@ function initFanDeck(deckId, stageId, dotsId, label) {
             // so the layout is always mirror-symmetric about the vertical centre.
             const side = (r === 0 || r === n - r) ? 0 : (r < n - r ? 1 : -1);
             const x = side * k;                            // signed horizontal units
-            const y = side === 0 ? -k : k;                 // axis cards peek up; side cards drop down
+            const y = side === 0 ? -Math.min(k, 1.2) : k; // axis cards peek slightly; never cover toggle
             // The front face stays flat and readable. Neighbours turn in
             // towards it as they move to the back of the stack.
             card.style.transform =
