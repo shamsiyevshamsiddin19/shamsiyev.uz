@@ -19,5 +19,5 @@
     "https://shamsiyev.uz/projects/whost.html",
     "https://shamsiyev.uz/projects/radioglobe.html"
   ],
-  "skills": ["Python", "Django", "FastAPI", "PostgreSQL", "Docker"]
+  "skills": ["Python", "Django", "PostgreSQL", "Docker"]
 }
