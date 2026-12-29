@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Deep engineering metadata for all 11 case studies:
+ * Deep engineering metadata for all 14 case studies:
  * cover visuals, 4 key metrics, named problem statements, 4-step request flows,
  * engineering decision trade-offs, module breakdown tables, edge cases and deployment.
  */
@@ -587,6 +587,172 @@ const EXTRAS = {
             en: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + background worker (infra/radioglobe-worker.service).",
             ru: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + фоновый worker (infra/radioglobe-worker.service).",
             uz: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + fon worker (infra/radioglobe-worker.service).",
+        },
+    },
+    profur: {
+        coverImage: "/assets/images/projects/profur.jpg",
+        coverCaption: {
+            en: "PROFUR WMS · Django 5.2, DRF & PostgreSQL append-only ledger",
+            ru: "PROFUR WMS · Django 5.2, DRF и неизменяемый журнал PostgreSQL",
+            uz: "PROFUR WMS · Django 5.2, DRF va PostgreSQL o‘zgarmas jurnal",
+        },
+        metrics: [
+            { value: "2 Types", label: { en: "Whole & offcut stock", ru: "Целые и остатки", uz: "Butun va qoldiq" } },
+            { value: "RBAC", label: { en: "Trade-scoped isolation", ru: "Изоляция по ролям", uz: "Rollar bo‘yicha" } },
+            { value: "4-Layer", label: { en: "Immutable ledger guard", ru: "Защита журнала", uz: "Jurnal himoyasi" } },
+            { value: "USD", label: { en: "Weighted-average cost", ru: "Средневзвешенная цена", uz: "O‘rtacha narx" } },
+        ],
+        problemTitles: [
+            { en: "Dual stock geometry", ru: "Два типа остатков", uz: "Ikki xil ombor hisobi" },
+            { en: "Trade isolation & gating", ru: "Изоляция и одобрение", uz: "Rollar va tasdiqlash" },
+            { en: "Tamper-proof valuation", ru: "Защита истории и цены", uz: "Tarix va narx himoyasi" },
+        ],
+        flow: [
+            { title: { en: "Approval & RBAC", ru: "Доступ и роли", uz: "Tasdiq va rollar" }, mod: "permissions.py", detail: { en: "Verifies admin approval and filters visible material groups by worker trade.", ru: "Проверяет одобрение админа и ограничивает материалы по профессии.", uz: "Admin tasdig‘i va ishchi yo‘nalishi bo‘yicha ko‘rinadigan guruhlarni ajratadi." } },
+            { title: { en: "Scoped read layer", ru: "Слой выборки", uz: "Yagona selector" }, mod: "selectors.py", detail: { en: "Feeds lists, forms and DRF API from one visibility-enforced queryset layer.", ru: "Передаёт данные в списки, формы и API через единый слой queryset.", uz: "Ro‘yxat, forma va API ga bitta ruxsatli queryset qatlamidan ma’lumot beradi." } },
+            { title: { en: "Atomic stock write", ru: "Атомарная запись", uz: "Atomik yozish" }, mod: "services.py", detail: { en: "Updates Whole/Offcut balances and recalculates weighted-average USD cost.", ru: "Обновляет остатки и пересчитывает средневзвешенную стоимость в USD.", uz: "Butun/qoldiq miqdorni yangilab, USD o‘rtacha narxni qayta hisoblaydi." } },
+            { title: { en: "Ledger & PDF export", ru: "Журнал и PDF", uz: "Jurnal va PDF" }, mod: "models.py · pdf_export.py", detail: { en: "Appends an immutable InventoryTransaction row protected by PostgreSQL trigger.", ru: "Добавляет неизменяемую строку InventoryTransaction под защитой триггера.", uz: "PostgreSQL trigger himoyalagan o‘zgarmas harakat yozuvini qo‘shadi." } },
+        ],
+        tradeoffs: [
+            { en: "Enforcing immutability with a PostgreSQL trigger adds migration complexity versus Python-only checks, but guarantees even shell or SQL scripts cannot rewrite history.", ru: "Триггер PostgreSQL усложняет миграции, но защищает журнал даже от прямых SQL-запросов.", uz: "PostgreSQL trigger migratsiyani biroz murakkablashtiradi, lekin jurnalni to‘g‘ridan-to‘g‘ri SQL dan ham himoyalaydi." },
+            { en: "Splitting Whole and Offcut inventories avoids awkward nullable dimension columns and keeps issuance forms fast on workers' phones.", ru: "Разделение целых материалов и остатков убирает пустые колонки размеров и ускоряет мобильные формы.", uz: "Butun va qoldiqni ajratish bo‘sh o‘lcham ustunlarini yo‘qotadi va mobil formani soddalashtiradi." },
+            { en: "Keeping a single USD accounting currency trades multi-currency flexibility for zero FX rounding drift in monthly workshop audits.", ru: "Единая валюта учёта USD исключает ошибки округления курсов в ежемесячных отчётах.", uz: "Bitta USD hisob valyutasi oylik hisobotlarda kurs yaxlitlash xatolarini bartaraf etadi." },
+        ],
+        modules: [
+            { path: "apps/inventory/models.py", role: { en: "Whole/Offcut stock models and append-only InventoryTransaction", ru: "Модели остатков и неизменяемый InventoryTransaction", uz: "Butun/qoldiq modellari va o‘zgarmas InventoryTransaction" }, tech: "Django ORM · PG" },
+            { path: "apps/inventory/services.py", role: { en: "Atomic arrivals, write-offs and weighted-average USD pricing", ru: "Атомарные приходы, списания и расчёт цены USD", uz: "Atomik kirim-chiqim va USD o‘rtacha narx" }, tech: "Python · Transactions" },
+            { path: "apps/inventory/selectors.py", role: { en: "Unified trade-scoped query layer for views, forms and API", ru: "Единый слой запросов с фильтрацией по ролям", uz: "Rollar bo‘yicha ajratilgan yagona so‘rov qatlami" }, tech: "Django QuerySet" },
+            { path: "apps/users/permissions.py", role: { en: "Approval gate and trade-level authorization rules", ru: "Правила одобрения и прав доступа по профессиям", uz: "Admin tasdig‘i va yo‘nalish ruxsat qoidalari" }, tech: "DRF · RBAC" },
+            { path: "apps/inventory/pdf_export.py", role: { en: "Generates structured warehouse and movement PDF reports", ru: "Формирует структурированные PDF-отчёты склада", uz: "Ombor va harakatlar bo‘yicha PDF hisobotlar" }, tech: "PDF · Reporting" },
+        ],
+        edgeCases: [
+            { scenario: { en: "Attempt to edit/delete ledger", ru: "Попытка изменить журнал", uz: "Jurnalni o‘zgartirish urinishi" }, handling: { en: "Rejected by model <code>save()</code>/<code>delete()</code>, queryset overrides, admin config and PostgreSQL trigger.", ru: "Отклоняется моделью, queryset, админкой и триггером PostgreSQL.", uz: "Model, queryset, admin va PostgreSQL trigger tomonidan bloklanadi." } },
+            { scenario: { en: "Unapproved new worker", ru: "Неодобренный сотрудник", uz: "Tasdiqlanmagan ishchi" }, handling: { en: "Registration stays locked out of stock routes until an administrator explicitly approves the account.", ru: "Доступ к складу закрыт до явного одобрения администратором.", uz: "Admin tasdiqlamaguncha ombor sahifalari yopiq turadi." } },
+            { scenario: { en: "Cross-trade material access", ru: "Доступ к чужой группе", uz: "Begona guruhga murojaat" }, handling: { en: "<code>selectors.py</code> scopes every list, form and API lookup strictly to the user's assigned trades.", ru: "<code>selectors.py</code> ограничивает все выборки только разрешёнными группами.", uz: "<code>selectors.py</code> barcha so‘rovlarni faqat ruxsat berilgan guruhga cheklaydi." } },
+            { scenario: { en: "Batch price fluctuation", ru: "Изменение цены партии", uz: "Partiya narxi o‘zgarishi" }, handling: { en: "Atomic weighted-average calculation updates valuation smoothly across arrivals.", ru: "Атомарный пересчёт средневзвешенной цены удерживает точную оценку.", uz: "Atomik o‘rtacha narx hisobi umumiy qiymatni aniq ushlab turadi." } },
+        ],
+        deployment: {
+            en: "Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn behind Nginx (profur.shamsiyev.uz).",
+            ru: "Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn за Nginx (profur.shamsiyev.uz).",
+            uz: "Nginx ortida Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn (profur.shamsiyev.uz).",
+        },
+    },
+    albomlar: {
+        coverSvg: `<svg viewBox="0 0 640 400" role="img" aria-label="Albomlar Django music catalog schematic">
+            <defs>
+                <pattern id="ab-cgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <circle cx="1" cy="1" r="1" fill="#222"/>
+                </pattern>
+            </defs>
+            <rect width="640" height="400" fill="#060606"/>
+            <rect width="640" height="400" fill="url(#ab-cgrid)"/>
+            <circle cx="215" cy="200" r="112" fill="#0a0a0a" stroke="#303030" stroke-width="1.5"/>
+            <circle cx="215" cy="200" r="84" fill="none" stroke="#1e1e1e"/>
+            <circle cx="215" cy="200" r="56" fill="none" stroke="#242424"/>
+            <circle cx="215" cy="200" r="30" fill="#121212" stroke="#ff7733" stroke-width="1.5"/>
+            <circle cx="215" cy="200" r="6" fill="#ff7733"/>
+            <rect x="372" y="76" width="222" height="248" rx="10" fill="#0a0a0a" stroke="#262626"/>
+            <text x="394" y="112" fill="#ff7733" font-family="ui-monospace, monospace" font-size="11.5">music.services</text>
+            <line x1="394" y1="128" x2="572" y2="128" stroke="#222"/>
+            <text x="394" y="158" fill="#fff" font-family="ui-monospace, monospace" font-size="12">deezer.py</text>
+            <text x="394" y="176" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="10.5">primary · keyless API</text>
+            <text x="394" y="210" fill="#fff" font-family="ui-monospace, monospace" font-size="12">spotify.py</text>
+            <text x="394" y="228" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="10.5">matching fallback</text>
+            <text x="394" y="262" fill="#fff" font-family="ui-monospace, monospace" font-size="12">artwork.py</text>
+            <text x="394" y="280" fill="#ff7733" font-family="ui-monospace, monospace" font-size="10.5">TheAudioDB artist art</text>
+        </svg>`,
+        coverCaption: {
+            en: "Albomlar catalog · Django 6.1, Deezer/Spotify import & ownership guards",
+            ru: "Каталог Albomlar · Django 6.1, импорт Deezer/Spotify и проверка прав",
+            uz: "Albomlar katalogi · Django 6.1, Deezer/Spotify import va egalik himoyasi",
+        },
+        metrics: [
+            { value: "4", label: { en: "Core ORM models", ru: "Модели данных", uz: "Asosiy modellar" } },
+            { value: "2 APIs", label: { en: "Deezer + Spotify", ru: "Deezer + Spotify", uz: "Deezer + Spotify" } },
+            { value: "3 CLI", label: { en: "Import commands", ru: "CLI-команды", uz: "CLI buyruqlar" } },
+            { value: "RBAC", label: { en: "Owner-only edits", ru: "Правки владельцем", uz: "Egasi tahrirlaydi" } },
+        ],
+        problemTitles: [
+            { en: "External API fragility", ru: "Хрупкость внешних API", uz: "Tashqi API cheklovlari" },
+            { en: "Record ownership safety", ru: "Защита прав владельца", uz: "Egalik huquqi himoyasi" },
+            { en: "Catalog consistency", ru: "Целостность каталога", uz: "Katalog yaxlitligi" },
+        ],
+        flow: [
+            { title: { en: "Auth middleware", ru: "Middleware входа", uz: "Login middleware" }, mod: "middleware.py", detail: { en: "Gates catalog pages behind session auth with email login support.", ru: "Требует авторизацию для каталога с поддержкой входа по email.", uz: "Katalog sahifalarini email login bilan himoyalaydi." } },
+            { title: { en: "Provider select", ru: "Выбор источника", uz: "Manba tanlash" }, mod: "providers.py", detail: { en: "Routes search/import to keyless Deezer with Spotify as fallback.", ru: "Выбирает Deezer без ключей, либо резервный Spotify.", uz: "Kalitsiz Deezer ni asosiy, Spotify ni zaxira qilib tanlaydi." } },
+            { title: { en: "ORM translation", ru: "Маппинг в ORM", uz: "ORM ga o‘girish" }, mod: "importers.py", detail: { en: "Converts external JSON payloads into Genre, Artist, Album and Song rows.", ru: "Превращает ответы API в записи Genre, Artist, Album и Song.", uz: "API javoblarini Genre, Artist, Album va Song modellariga saqlaydi." } },
+            { title: { en: "Artwork enrich", ru: "Обложки артистов", uz: "Rasm boyitish" }, mod: "artwork.py", detail: { en: "Fetches artist photography from TheAudioDB via management commands.", ru: "Загружает фото артистов через TheAudioDB командой управления.", uz: "CLI buyruq orqali TheAudioDB dan ijrochi rasmlarini yuklaydi." } },
+        ],
+        tradeoffs: [
+            { en: "Using a unified translator dict adds a small abstraction layer, but swapping Deezer and Spotify requires zero changes to Django views.", ru: "Промежуточный слой словарей добавляет немного кода, зато переключение Deezer/Spotify не трогает view.", uz: "Oraliq tarjimon qatlami kodni ko‘paytirmaydi va Deezer/Spotify almashtirishda view o‘zgarmaydi." },
+            { en: "Supporting SQLite locally and PostgreSQL in production keeps onboarding effortless while preserving production reliability.", ru: "SQLite локально и PostgreSQL на сервере упрощают запуск без потери надёжности.", uz: "Lokalda SQLite va serverda PostgreSQL ishlatish ishga tushirishni osonlashtiradi." },
+            { en: "Enforcing authentication via middleware avoids missing @login_required on individual routes at the cost of a small allowlist.", ru: "Middleware исключает забытый @login_required на отдельных маршрутах.", uz: "Middleware alohida view’larda ruxsat unutish xavfini yo‘qotadi." },
+        ],
+        modules: [
+            { path: "music/models.py", role: { en: "Genre, Artist, Album and Song relational schema", ru: "Схема Genre, Artist, Album и Song", uz: "Genre, Artist, Album va Song modellari" }, tech: "Django ORM" },
+            { path: "music/services/providers.py", role: { en: "Selects primary Deezer or fallback Spotify provider", ru: "Выбор Deezer или резервного Spotify", uz: "Deezer yoki Spotify manbasini tanlaydi" }, tech: "Python · API" },
+            { path: "music/services/importers.py", role: { en: "Translates API dictionaries into relational Django rows", ru: "Перевод ответов API в модели Django", uz: "API ma’lumotlarini Django modellariga o‘giradi" }, tech: "Django · Requests" },
+            { path: "music/middleware.py", role: { en: "Site-wide login protection across catalog endpoints", ru: "Глобальная защита авторизацией", uz: "Sayt bo‘ylab login tekshiruvi" }, tech: "Middleware" },
+            { path: "music/views.py", role: { en: "Catalog CRUD views with strict owner validation", ru: "CRUD каталога с проверкой владельца", uz: "Egalik tekshiruvli katalog CRUD" }, tech: "Django Views" },
+        ],
+        edgeCases: [
+            { scenario: { en: "Spotify credentials absent", ru: "Нет ключей Spotify", uz: "Spotify kaliti yo‘q" }, handling: { en: "<code>providers.py</code> automatically defaults to keyless Deezer API.", ru: "<code>providers.py</code> автоматически использует Deezer без ключей.", uz: "<code>providers.py</code> avtomatik kalitsiz Deezer API ga o‘tadi." } },
+            { scenario: { en: "Editing another user's album", ru: "Правка чужого альбома", uz: "Begona albomni tahrirlash" }, handling: { en: "Ownership guards inside <code>views.py</code> reject cross-account mutations.", ru: "Проверки владельца в <code>views.py</code> отклоняют чужие изменения.", uz: "<code>views.py</code> dagi egalik tekshiruvi ruxsatsiz o‘zgarishni bloklaydi." } },
+            { scenario: { en: "Missing artist image", ru: "Нет фото артиста", uz: "Ijrochi rasmi yo‘q" }, handling: { en: "<code>fetch_artist_art</code> queries TheAudioDB safely without crashing catalog pages.", ru: "<code>fetch_artist_art</code> безопасно запрашивает TheAudioDB.", uz: "<code>fetch_artist_art</code> xatosiz TheAudioDB dan rasm qidiradi." } },
+            { scenario: { en: "Local vs production DB", ru: "Локальная и боевая БД", uz: "Lokal va server bazasi" }, handling: { en: "<code>settings.py</code> switches cleanly between SQLite and PostgreSQL via <code>.env</code>.", ru: "<code>settings.py</code> переключает SQLite и PostgreSQL через <code>.env</code>.", uz: "<code>settings.py</code> <code>.env</code> orqali SQLite va PostgreSQL ni almashtiradi." } },
+        ],
+        deployment: {
+            en: "Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB integrations.",
+            ru: "Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB.",
+            uz: "Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB.",
+        },
+    },
+    "study-timer": {
+        coverImage: "/assets/images/projects/study-timer.jpg",
+        coverCaption: {
+            en: "Zenith Study Timer · Offline OLED Pomodoro & Web Audio synth",
+            ru: "Zenith Study Timer · Офлайн OLED Pomodoro и синтез Web Audio",
+            uz: "Zenith Study Timer · Oflayn OLED Pomodoro va Web Audio sintez",
+        },
+        metrics: [
+            { value: "4 Modes", label: { en: "Timer, Pomodoro, Lap, Clock", ru: "Таймер, Помодоро, Часы", uz: "Taymer, Pomodoro, Soat" } },
+            { value: "6 Themes", label: { en: "OLED-tuned palettes", ru: "Темы для OLED", uz: "OLED mavzular" } },
+            { value: "0 MP3", label: { en: "Synthesized Web Audio", ru: "Синтез Web Audio", uz: "Web Audio sintezi" } },
+            { value: "Offline", label: { en: "Service Worker PWA", ru: "Офлайн PWA", uz: "Oflayn PWA" } },
+        ],
+        problemTitles: [
+            { en: "Background tab drift", ru: "Отставание в фоне", uz: "Fon tabda sekinlashuv" },
+            { en: "Reload state loss", ru: "Сброс при обновлении", uz: "Yangilashda yo‘qolish" },
+            { en: "Heavy audio assets", ru: "Тяжёлые аудиофайлы", uz: "Og‘ir audio fayllar" },
+        ],
+        flow: [
+            { title: { en: "Mode & preset", ru: "Режим и пресет", uz: "Rejim va preset" }, mod: "ui.js · constants.js", detail: { en: "Configures Countdown, Pomodoro, Stopwatch or Clock via mouse or keyboard.", ru: "Настраивает таймер, Pomodoro, секундомер или часы.", uz: "Taymer, Pomodoro, sekundomer yoki soatni klaviatura/sichqonchada sozlaydi." } },
+            { title: { en: "Timestamp tick", ru: "Расчёт timestamp", uz: "Timestamp hisobi" }, mod: "js/engine/", detail: { en: "Derives exact remaining duration against wall-clock time without tick drift.", ru: "Считает остаток от системного времени без погрешности.", uz: "Qolgan vaqtni tizim soatidan xatosiz hisoblab boradi." } },
+            { title: { en: "Persist & resume", ru: "Сохранение сессии", uz: "Saqlash va tiklash" }, mod: "storage.js", detail: { en: "Stores running state and counts only active focus duration excluding pauses.", ru: "Сохраняет сессию и считает только активное время без пауз.", uz: "Pauzalarni qo‘shmasdan haqiqiy fokus vaqtini saqlaydi." } },
+            { title: { en: "Offline sound", ru: "Офлайн-звук", uz: "Oflayn ovoz" }, mod: "audio.js · sw.js", detail: { en: "Wakes AudioContext and synthesizes chimes/ambient rain locally.", ru: "Будит AudioContext и синтезирует сигналы и дождь локально.", uz: "AudioContext ni uyg‘otib, signal va yomg‘ir ovozini yaratadi." } },
+        ],
+        tradeoffs: [
+            { en: "Synthesizing audio via Web Audio nodes takes more initial math than embedding MP3s, but guarantees instant offline playback with tiny bundle size.", ru: "Синтез звука сложнее MP3-файлов, зато даёт мгновенную офлайн-работу и минимальный вес.", uz: "Web Audio sintezi MP3 dan murakkabroq, ammo ilovani yengil va to‘liq oflayn qiladi." },
+            { en: "Zero frontend framework keeps the PWA fast on low-end phones while modular ES files maintain clear separation.", ru: "Отказ от фреймворка ускоряет PWA на слабых устройствах при сохранении модульности.", uz: "Freymvorksiz yondashuv PWA ni telefonlarda juda tez qiladi." },
+            { en: "Requesting notification permission strictly after user opt-in avoids annoying browser popups on first load.", ru: "Запрос уведомлений только по клику пользователя избавляет от лишних всплывающих окон.", uz: "Bildirishnoma ruxsati faqat foydalanuvchi yoqqanda so‘raladi." },
+        ],
+        modules: [
+            { path: "js/engine/", role: { en: "Timestamp-based countdown, Pomodoro and stopwatch engines", ru: "Движки таймера, Pomodoro и секундомера", uz: "Timestamp asosidagi taymer yadrolari" }, tech: "ES Modules" },
+            { path: "js/audio.js", role: { en: "Procedural chimes, singing bowl, gong and ambient synthesis", ru: "Процедурный синтез сигналов и фоновых звуков", uz: "Signal va fon tovushlari sintezi" }, tech: "Web Audio API" },
+            { path: "js/storage.js", role: { en: "Persists running state, preferences and active focus stats", ru: "Хранение состояния, настроек и статистики", uz: "Holat, sozlama va statistikani saqlash" }, tech: "localStorage" },
+            { path: "sw.js", role: { en: "Offline Service Worker caching all PWA resources", ru: "Service Worker для полной офлайн-работы", uz: "To‘liq oflayn keshlovchi Service Worker" }, tech: "PWA" },
+            { path: "test_all.py", role: { en: "Automated Python verification of assets, DOM and logic", ru: "Автоматическая проверка ассетов и логики на Python", uz: "Python da avtomatik test to‘plami" }, tech: "Python · Tests" },
+        ],
+        edgeCases: [
+            { scenario: { en: "Timer ends while tab closed", ru: "Таймер истёк в закрытой вкладке", uz: "Yopiq tabda taymer tugadi" }, handling: { en: "On reopen, timestamp comparison detects completion and notifies the user cleanly.", ru: "При открытии сравнение timestamp сразу сообщает о завершении.", uz: "Qayta ochilganda timestamp taqqoslanib, tugaganligi bildiriladi." } },
+            { scenario: { en: "AudioContext suspended", ru: "AudioContext уснул", uz: "AudioContext uxlab qoldi" }, handling: { en: "<code>audio.js</code> wakes the audio context automatically when returning from background tabs.", ru: "<code>audio.js</code> автоматически пробуждает контекст при возврате.", uz: "<code>audio.js</code> tabga qaytilganda kontekstni avtomatik uyg‘otadi." } },
+            { scenario: { en: "Paused session totals", ru: "Паузы в статистике", uz: "Pauza vaqtini hisoblash" }, handling: { en: "<code>storage.js</code> tracks elapsed active time only so pauses never inflate focus totals.", ru: "<code>storage.js</code> учитывает только активное время без пауз.", uz: "<code>storage.js</code> pauzalarni fokus vaqtiga qo‘shmaydi." } },
+            { scenario: { en: "Reduced motion & keyboard", ru: "Клавиатура и reduced-motion", uz: "Klaviatura va animatsiya" }, handling: { en: "Focus trap, <code>aria-live</code> updates and <code>prefers-reduced-motion</code> are respected across all modes.", ru: "Поддержаны focus trap, <code>aria-live</code> и <code>prefers-reduced-motion</code>.", uz: "Focus trap, <code>aria-live</code> va <code>prefers-reduced-motion</code> to‘liq ishlaydi." } },
+        ],
+        deployment: {
+            en: "Static offline-first PWA (Service Worker + Web Manifest + ES Modules) verified via test_all.py.",
+            ru: "Статическое офлайн-PWA (Service Worker + Manifest + ES Modules), проверенное через test_all.py.",
+            uz: "test_all.py bilan tekshirilgan statik oflayn PWA (Service Worker + Manifest + ES Modules).",
         },
     },
 };

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFUR Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for PROFUR: Django 5.2, DRF and PostgreSQL warehouse system with Whole/Offcut stock, role-based visibility, approval gate and append-only ledger.">
+    <meta property="og:title" content="PROFUR Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for PROFUR: Django 5.2, DRF and PostgreSQL warehouse system with Whole/Offcut stock, role-based visibility, approval gate and append-only ledger.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/profur.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PROFUR Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for PROFUR: Django 5.2, DRF and PostgreSQL warehouse system with Whole/Offcut stock, role-based visibility, approval gate and append-only ledger.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/profur.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PROFUR — Furniture Workshop WMS — Backend Case Study",
+  "description": "Backend architecture case study for PROFUR: Django 5.2, DRF and PostgreSQL warehouse system with Whole/Offcut stock, role-based visibility, approval gate and append-only ledger.",
+  "url": "https://shamsiyev.uz/projects/profur.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=41">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cs-progress" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 02 / 14</span><span class="lang-ru" style="display:none">КЕЙС 02 / 14</span><span class="lang-uz" style="display:none">TAHLIL 02 / 14</span></span>
+                <h1><span class="lang-en" lang="en">PROFUR — Furniture Workshop WMS</span><span class="lang-ru" lang="ru" style="display:none">PROFUR — Склад мебельного цеха</span><span class="lang-uz" lang="uz" style="display:none">PROFUR — Mebel sexi ombor tizimi</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Mobile-first warehouse management system built with Django 5.2, DRF and PostgreSQL for a furniture workshop, separating whole materials from reusable offcuts with an immutable ledger.</span><span class="lang-ru" lang="ru" style="display:none">Мобильная система складского учёта для мебельного цеха на Django 5.2, DRF и PostgreSQL: раздельный учёт целых материалов и остатков и неизменяемый журнал движений.</span><span class="lang-uz" lang="uz" style="display:none">Mebel sexi uchun Django 5.2, DRF va PostgreSQL asosidagi mobil ombor tizimi: butun va qoldiq materiallar alohida yuritiladi, harakatlar o‘zgarmas jurnalga yoziladi.</span>
+                </p>
+                <div class="cs-actions">
+                    <a href="https://profur.shamsiyev.uz/" target="_blank" rel="noopener" class="btn"><i class="ri-external-link-line" aria-hidden="true"></i> <span class="lang-en">Live Site</span><span class="lang-ru" style="display:none">Открыть сайт</span><span class="lang-uz" style="display:none">Saytni ochish</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <img src="/assets/images/projects/profur.jpg" alt="PROFUR — Furniture Workshop WMS" width="640" height="400" loading="eager" decoding="async">
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">PROFUR WMS · Django 5.2, DRF & PostgreSQL append-only ledger</span><span class="lang-ru" style="display:none">PROFUR WMS · Django 5.2, DRF и неизменяемый журнал PostgreSQL</span><span class="lang-uz" style="display:none">PROFUR WMS · Django 5.2, DRF va PostgreSQL o‘zgarmas jurnal</span></figcaption>
+            </figure>
+        </header>
+
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Whole & offcut stock</span><span class="lang-ru" style="display:none">Целые и остатки</span><span class="lang-uz" style="display:none">Butun va qoldiq</span></dt>
+                <dd>2 Types</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Trade-scoped isolation</span><span class="lang-ru" style="display:none">Изоляция по ролям</span><span class="lang-uz" style="display:none">Rollar bo‘yicha</span></dt>
+                <dd>RBAC</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Immutable ledger guard</span><span class="lang-ru" style="display:none">Защита журнала</span><span class="lang-uz" style="display:none">Jurnal himoyasi</span></dt>
+                <dd>4-Layer</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Weighted-average cost</span><span class="lang-ru" style="display:none">Средневзвешенная цена</span><span class="lang-uz" style="display:none">O‘rtacha narx</span></dt>
+                <dd>USD</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · Django 5.2 · DRF · PostgreSQL 16 · WhiteNoise · gunicorn</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
+                    </div>
+                </dl>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/wstore.html"><span>01</span>WStore</a></li>
+                    <li><a href="/projects/profur.html" class="current" aria-current="page"><span>02</span>PROFUR</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>03</span>RadioGlobe</a></li>
+                    <li><a href="/projects/albomlar.html"><span>04</span>Albomlar</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>05</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>06</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>07</span>Kino Bot</a></li>
+                    <li><a href="/projects/study-timer.html"><span>08</span>Study Timer</a></li>
+                    <li><a href="/projects/whost.html"><span>09</span>WHost</a></li>
+                    <li><a href="/projects/subtitr-bot.html"><span>10</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>11</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>12</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>13</span>Quiz Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>14</span>Session Prep Bot</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Running a furniture workshop warehouse from workers' phones creates three strict data-integrity and access-control requirements:</span><span class="lang-ru" lang="ru" style="display:none">Учёт мебельного склада с телефонов рабочих требует решить три строгие задачи по целостности данных и доступу:</span><span class="lang-uz" lang="uz" style="display:none">Mebel sexi omborini ishchilar telefonidan boshqarish ma’lumot yaxlitligi va ruxsatlar bo‘yicha uchta qat’iy talab qo‘yadi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">Dual stock geometry</span><span class="lang-ru" style="display:none">Два типа остатков</span><span class="lang-uz" style="display:none">Ikki xil ombor hisobi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Whole sheets/litres and reusable offcuts (length × width) behave differently and cannot be mixed in one flat quantity column.</span><span class="lang-ru" lang="ru" style="display:none">Целые листы/литры и деловые остатки (длина × ширина) нельзя смешивать в одном общем поле количества.</span><span class="lang-uz" lang="uz" style="display:none">Butun list/litr va qayta ishlatiladigan qoldiq (uzunlik × eni) materiallarni bitta oddiy miqdor ustunida aralashtirib bo‘lmaydi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Trade isolation & gating</span><span class="lang-ru" style="display:none">Изоляция и одобрение</span><span class="lang-uz" style="display:none">Rollar va tasdiqlash</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Workers should only see and issue materials belonging to their trade (e.g. paint vs. boards), and new signups cannot access stock before approval.</span><span class="lang-ru" lang="ru" style="display:none">Рабочие должны видеть только материалы своего цеха (например, краски или плиты), а новые аккаунты не получают доступ без одобрения.</span><span class="lang-uz" lang="uz" style="display:none">Ishchilar faqat o‘z yo‘nalishidagi materiallarni ko‘rishi kerak, yangi ro‘yxatdan o‘tganlar esa admin tasdig‘isiz tizimga kirmaydi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Tamper-proof valuation</span><span class="lang-ru" style="display:none">Защита истории и цены</span><span class="lang-uz" style="display:none">Tarix va narx himoyasi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Stock audits and weighted-average USD valuation break immediately if past receipts or write-offs can be edited or deleted.</span><span class="lang-ru" lang="ru" style="display:none">Аудит остатков и средневзвешенная цена в USD ломаются, если прошлые приходы или списания можно изменять или удалять.</span><span class="lang-uz" lang="uz" style="display:none">Avvalgi kirim yoki chiqimlarni tahrirlash/o‘chirish mumkin bo‘lsa, qoldiq hisobi va USD o‘rtacha narx buziladi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 270" role="img" aria-label="PROFUR Django warehouse management architecture with RBAC selectors, service layer and PostgreSQL append-only ledger trigger">
+            <defs><pattern id="profur-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
+        <marker id="pf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="pf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="270" fill="#080808"/><rect width="860" height="270" fill="url(#profur-dot)"/>
+            <rect x="16" y="28" width="150" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="91" y="63" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Worker / Admin</text><text x="91" y="83" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Mobile web · Alpine.js</text>
+            <rect x="212" y="20" width="210" height="94" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="317" y="50" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Approval &amp; RBAC</text><text x="317" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">permissions.py</text><text x="317" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">trade-scoped visibility</text>
+            <rect x="468" y="20" width="190" height="94" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="563" y="50" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">services.py</text><text x="563" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">weighted-avg USD</text><text x="563" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">atomic stock moves</text>
+            <rect x="702" y="28" width="142" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="773" y="63" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">pdf_export.py</text><text x="773" y="83" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">reports &amp; audits</text>
+            <line x1="166" y1="67" x2="209" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#pf-a)"/>
+            <line x1="422" y1="67" x2="465" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#pf-a)"/>
+            <line x1="658" y1="67" x2="699" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#pf-a)"/>
+            <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+            <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">DATA &amp; AUDIT LAYER</text>
+            <rect x="16" y="168" width="232" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="132" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Whole &amp; Offcut Stock</text><text x="132" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">sheets/litres/metres</text><text x="132" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">length × width remnants</text>
+            <rect x="296" y="168" width="268" height="82" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="430" y="198" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">InventoryTransaction</text><text x="430" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">append-only ledger</text><text x="430" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">PostgreSQL immutable trigger</text>
+            <rect x="612" y="168" width="232" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="728" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">selectors.py</text><text x="728" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">unified read queries</text><text x="728" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">list · form · API parity</text>
+            <line x1="248" y1="209" x2="293" y2="209" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#pf-d)"/>
+            <line x1="564" y1="209" x2="609" y2="209" stroke="#ff7733" stroke-width="1.5" marker-end="url(#pf-a)"/>
+        </svg>
+                    </div>
+                    <p class="cs-diagram-caption"><span class="lang-en">Every UI view, form and DRF endpoint passes through one visibility layer before atomic service writes hit the append-only PostgreSQL ledger.</span><span class="lang-ru" style="display:none">Каждый view, форма и DRF endpoint проходят через единый слой видимости до атомарной записи в неизменяемый журнал PostgreSQL.</span><span class="lang-uz" style="display:none">Har bir sahifa, forma va DRF endpoint bitta ruxsat qatlamidan o‘tib, PostgreSQL dagi o‘zgarmas jurnalga atomik yoziladi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Approval & RBAC</span><span class="lang-ru" style="display:none">Доступ и роли</span><span class="lang-uz" style="display:none">Tasdiq va rollar</span></h3>
+                            <span class="cs-flow-mod">permissions.py</span>
+                            <p><span class="lang-en" lang="en">Verifies admin approval and filters visible material groups by worker trade.</span><span class="lang-ru" lang="ru" style="display:none">Проверяет одобрение админа и ограничивает материалы по профессии.</span><span class="lang-uz" lang="uz" style="display:none">Admin tasdig‘i va ishchi yo‘nalishi bo‘yicha ko‘rinadigan guruhlarni ajratadi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Scoped read layer</span><span class="lang-ru" style="display:none">Слой выборки</span><span class="lang-uz" style="display:none">Yagona selector</span></h3>
+                            <span class="cs-flow-mod">selectors.py</span>
+                            <p><span class="lang-en" lang="en">Feeds lists, forms and DRF API from one visibility-enforced queryset layer.</span><span class="lang-ru" lang="ru" style="display:none">Передаёт данные в списки, формы и API через единый слой queryset.</span><span class="lang-uz" lang="uz" style="display:none">Ro‘yxat, forma va API ga bitta ruxsatli queryset qatlamidan ma’lumot beradi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">Atomic stock write</span><span class="lang-ru" style="display:none">Атомарная запись</span><span class="lang-uz" style="display:none">Atomik yozish</span></h3>
+                            <span class="cs-flow-mod">services.py</span>
+                            <p><span class="lang-en" lang="en">Updates Whole/Offcut balances and recalculates weighted-average USD cost.</span><span class="lang-ru" lang="ru" style="display:none">Обновляет остатки и пересчитывает средневзвешенную стоимость в USD.</span><span class="lang-uz" lang="uz" style="display:none">Butun/qoldiq miqdorni yangilab, USD o‘rtacha narxni qayta hisoblaydi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Ledger & PDF export</span><span class="lang-ru" style="display:none">Журнал и PDF</span><span class="lang-uz" style="display:none">Jurnal va PDF</span></h3>
+                            <span class="cs-flow-mod">models.py · pdf_export.py</span>
+                            <p><span class="lang-en" lang="en">Appends an immutable InventoryTransaction row protected by PostgreSQL trigger.</span><span class="lang-ru" lang="ru" style="display:none">Добавляет неизменяемую строку InventoryTransaction под защитой триггера.</span><span class="lang-uz" lang="uz" style="display:none">PostgreSQL trigger himoyalagan o‘zgarmas harakat yozuvini qo‘shadi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Database-enforced append-only ledger</span><span class="lang-ru" style="display:none">Неизменяемый журнал на уровне БД</span><span class="lang-uz" style="display:none">PostgreSQL darajasida o‘zgarmas jurnal</span></h3>
+                                <span class="cs-code">apps/inventory/models.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Every stock arrival and issue creates an <code>InventoryTransaction</code>. Edits and deletes are blocked at four layers: model methods, queryset overrides, Django admin and a PostgreSQL trigger.</span><span class="lang-ru" lang="ru" style="display:none">Каждое движение создаёт <code>InventoryTransaction</code>. Изменение и удаление заблокированы на четырёх уровнях: модель, queryset, админка и триггер PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Har bir kirim-chiqim <code>InventoryTransaction</code> yozuvi yaratadi. Tahrirlash va o‘chirish model, queryset, admin va PostgreSQL trigger orqali bloklangan.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Enforcing immutability with a PostgreSQL trigger adds migration complexity versus Python-only checks, but guarantees even shell or SQL scripts cannot rewrite history.</span><span class="lang-ru" lang="ru" style="display:none">Триггер PostgreSQL усложняет миграции, но защищает журнал даже от прямых SQL-запросов.</span><span class="lang-uz" lang="uz" style="display:none">PostgreSQL trigger migratsiyani biroz murakkablashtiradi, lekin jurnalni to‘g‘ridan-to‘g‘ri SQL dan ham himoyalaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Single visibility & approval gate</span><span class="lang-ru" style="display:none">Единый слой доступа и одобрения</span><span class="lang-uz" style="display:none">Yagona ruxsat va tasdiqlash qatlami</span></h3>
+                                <span class="cs-code">permissions.py · selectors.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Self-registered workers choose their trades but remain locked until approved by an administrator. Lists, forms and API calls share one selector layer so trade isolation never drifts.</span><span class="lang-ru" lang="ru" style="display:none">Новые сотрудники выбирают специализацию, но ждут одобрения администратора. Списки, формы и API используют один слой <code>selectors.py</code>.</span><span class="lang-uz" lang="uz" style="display:none">Yangi ishchilar admin tasdiqlamaguncha tizimga kirmaydi. Ro‘yxatlar, formalar va API bitta <code>selectors.py</code> qatlamidan foydalanadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Splitting Whole and Offcut inventories avoids awkward nullable dimension columns and keeps issuance forms fast on workers' phones.</span><span class="lang-ru" lang="ru" style="display:none">Разделение целых материалов и остатков убирает пустые колонки размеров и ускоряет мобильные формы.</span><span class="lang-uz" lang="uz" style="display:none">Butun va qoldiqni ajratish bo‘sh o‘lcham ustunlarini yo‘qotadi va mobil formani soddalashtiradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Weighted-average USD valuation</span><span class="lang-ru" style="display:none">Средневзвешенная оценка в USD</span><span class="lang-uz" style="display:none">USD da o‘rtacha tortilgan narx</span></h3>
+                                <span class="cs-code">apps/inventory/services.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">All arrivals are recorded in USD and recalculate weighted-average cost atomically inside the transaction, keeping total stock value accurate across varying purchase batches.</span><span class="lang-ru" lang="ru" style="display:none">Все приходы ведутся в USD и атомарно пересчитывают средневзвешенную цену при каждой партии, сохраняя точную стоимость склада.</span><span class="lang-uz" lang="uz" style="display:none">Har bir kirim USD da qayd etiladi va tranzaksiya ichida o‘rtacha narx atomik qayta hisoblanadi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Keeping a single USD accounting currency trades multi-currency flexibility for zero FX rounding drift in monthly workshop audits.</span><span class="lang-ru" lang="ru" style="display:none">Единая валюта учёта USD исключает ошибки округления курсов в ежемесячных отчётах.</span><span class="lang-uz" lang="uz" style="display:none">Bitta USD hisob valyutasi oylik hisobotlarda kurs yaxlitlash xatolarini bartaraf etadi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>apps/inventory/models.py</td>
+                                    <td><span class="lang-en" lang="en">Whole/Offcut stock models and append-only InventoryTransaction</span><span class="lang-ru" lang="ru" style="display:none">Модели остатков и неизменяемый InventoryTransaction</span><span class="lang-uz" lang="uz" style="display:none">Butun/qoldiq modellari va o‘zgarmas InventoryTransaction</span></td>
+                                    <td>Django ORM · PG</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/inventory/services.py</td>
+                                    <td><span class="lang-en" lang="en">Atomic arrivals, write-offs and weighted-average USD pricing</span><span class="lang-ru" lang="ru" style="display:none">Атомарные приходы, списания и расчёт цены USD</span><span class="lang-uz" lang="uz" style="display:none">Atomik kirim-chiqim va USD o‘rtacha narx</span></td>
+                                    <td>Python · Transactions</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/inventory/selectors.py</td>
+                                    <td><span class="lang-en" lang="en">Unified trade-scoped query layer for views, forms and API</span><span class="lang-ru" lang="ru" style="display:none">Единый слой запросов с фильтрацией по ролям</span><span class="lang-uz" lang="uz" style="display:none">Rollar bo‘yicha ajratilgan yagona so‘rov qatlami</span></td>
+                                    <td>Django QuerySet</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/users/permissions.py</td>
+                                    <td><span class="lang-en" lang="en">Approval gate and trade-level authorization rules</span><span class="lang-ru" lang="ru" style="display:none">Правила одобрения и прав доступа по профессиям</span><span class="lang-uz" lang="uz" style="display:none">Admin tasdig‘i va yo‘nalish ruxsat qoidalari</span></td>
+                                    <td>DRF · RBAC</td>
+                                </tr>
+                                <tr>
+                                    <td>apps/inventory/pdf_export.py</td>
+                                    <td><span class="lang-en" lang="en">Generates structured warehouse and movement PDF reports</span><span class="lang-ru" lang="ru" style="display:none">Формирует структурированные PDF-отчёты склада</span><span class="lang-uz" lang="uz" style="display:none">Ombor va harakatlar bo‘yicha PDF hisobotlar</span></td>
+                                    <td>PDF · Reporting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Attempt to edit/delete ledger</span><span class="lang-ru" style="display:none">Попытка изменить журнал</span><span class="lang-uz" style="display:none">Jurnalni o‘zgartirish urinishi</span></h3>
+                            <p><span class="lang-en" lang="en">Rejected by model <code>save()</code>/<code>delete()</code>, queryset overrides, admin config and PostgreSQL trigger.</span><span class="lang-ru" lang="ru" style="display:none">Отклоняется моделью, queryset, админкой и триггером PostgreSQL.</span><span class="lang-uz" lang="uz" style="display:none">Model, queryset, admin va PostgreSQL trigger tomonidan bloklanadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Unapproved new worker</span><span class="lang-ru" style="display:none">Неодобренный сотрудник</span><span class="lang-uz" style="display:none">Tasdiqlanmagan ishchi</span></h3>
+                            <p><span class="lang-en" lang="en">Registration stays locked out of stock routes until an administrator explicitly approves the account.</span><span class="lang-ru" lang="ru" style="display:none">Доступ к складу закрыт до явного одобрения администратором.</span><span class="lang-uz" lang="uz" style="display:none">Admin tasdiqlamaguncha ombor sahifalari yopiq turadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Cross-trade material access</span><span class="lang-ru" style="display:none">Доступ к чужой группе</span><span class="lang-uz" style="display:none">Begona guruhga murojaat</span></h3>
+                            <p><span class="lang-en" lang="en"><code>selectors.py</code> scopes every list, form and API lookup strictly to the user's assigned trades.</span><span class="lang-ru" lang="ru" style="display:none"><code>selectors.py</code> ограничивает все выборки только разрешёнными группами.</span><span class="lang-uz" lang="uz" style="display:none"><code>selectors.py</code> barcha so‘rovlarni faqat ruxsat berilgan guruhga cheklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Batch price fluctuation</span><span class="lang-ru" style="display:none">Изменение цены партии</span><span class="lang-uz" style="display:none">Partiya narxi o‘zgarishi</span></h3>
+                            <p><span class="lang-en" lang="en">Atomic weighted-average calculation updates valuation smoothly across arrivals.</span><span class="lang-ru" lang="ru" style="display:none">Атомарный пересчёт средневзвешенной цены удерживает точную оценку.</span><span class="lang-uz" lang="uz" style="display:none">Atomik o‘rtacha narx hisobi umumiy qiymatni aniq ushlab turadi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">PROFUR runs live at profur.shamsiyev.uz with clean separation between workshop trades, trustworthy USD valuation and an auditable movement history that cannot be silently altered.</span><span class="lang-ru" lang="ru" style="display:none">PROFUR работает на profur.shamsiyev.uz: участки производства изолированы, оценка склада в USD точна, а история движений защищена от скрытых правок.</span><span class="lang-uz" lang="uz" style="display:none">PROFUR profur.shamsiyev.uz manzilida ishlamoqda: sex yo‘nalishlari ajratilgan, USD narx hisobi aniq va harakatlar tarixini yashirincha o‘zgartirib bo‘lmaydi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn behind Nginx (profur.shamsiyev.uz).</span><span class="lang-ru" style="display:none">Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn за Nginx (profur.shamsiyev.uz).</span><span class="lang-uz" style="display:none">Nginx ortida Django 5.2 + DRF + PostgreSQL 16 + WhiteNoise + gunicorn (profur.shamsiyev.uz).</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/wstore.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">WStore</span>
+                <span class="cs-pager-stack">Python · Django · PostgreSQL · Click · Oracle Cloud VPS</span>
+            </a>
+            <a href="/projects/radioglobe.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">RadioGlobe</span>
+                <span class="cs-pager-stack">Python · Async API · Async SQLAlchemy · PostgreSQL · Redis</span>
+            </a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=18" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=5" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
+</body>
+</html>

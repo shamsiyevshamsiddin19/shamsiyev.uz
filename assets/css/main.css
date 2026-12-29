@@ -2763,7 +2763,14 @@ body:has(#commands[open]) { overflow: hidden; }
     padding: 118px clamp(24px, 6vw, 96px) 72px;
 }
 .section.portfolio .portfolio-info {
+    position: relative;
+    z-index: 10;
     margin-bottom: 24px;
+}
+.section.portfolio .pdeck {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
 }
 .section.portfolio .portfolio-info p {
     margin-bottom: 18px;

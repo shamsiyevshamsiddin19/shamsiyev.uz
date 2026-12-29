@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albomlar Case Study — Shamsiddin Shamsiyev</title>
+    <meta name="description" content="Backend architecture case study for Albomlar (SCARPION Music): Django 6.1, PostgreSQL/SQLite catalog with dual Deezer/Spotify import services and ownership checks.">
+    <meta property="og:title" content="Albomlar Case Study — Shamsiddin Shamsiyev">
+    <meta property="og:description" content="Backend architecture case study for Albomlar (SCARPION Music): Django 6.1, PostgreSQL/SQLite catalog with dual Deezer/Spotify import services and ownership checks.">
+    <meta property="og:url" content="https://shamsiyev.uz/projects/albomlar.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Albomlar Case Study — Shamsiddin Shamsiyev">
+    <meta name="twitter:description" content="Backend architecture case study for Albomlar (SCARPION Music): Django 6.1, PostgreSQL/SQLite catalog with dual Deezer/Spotify import services and ownership checks.">
+    <meta name="twitter:image" content="https://shamsiyev.uz/assets/images/social-preview-v1.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://shamsiyev.uz/projects/albomlar.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Albomlar — Music Catalog Platform — Backend Case Study",
+  "description": "Backend architecture case study for Albomlar (SCARPION Music): Django 6.1, PostgreSQL/SQLite catalog with dual Deezer/Spotify import services and ownership checks.",
+  "url": "https://shamsiyev.uz/projects/albomlar.html",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shamsiddin Shamsiyev",
+    "url": "https://shamsiyev.uz/"
+  }
+}
+    </script>
+    <link rel="preload" as="font" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/css/main.min.css?v=41">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=2">
+    <link rel="stylesheet" href="/assets/css/colors.css?v=2">
+    <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}</style>
+</head>
+<body>
+    <div class="cs-progress" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <header class="header doc-toolbar">
+        <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
+        <div class="doc-actions">
+            <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                <span style="color:#444">/</span>
+                <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cs-shell" id="main">
+        <header class="cs-hero">
+            <div class="cs-hero-copy">
+                <span class="cs-eyebrow"><span class="lang-en">CASE STUDY 04 / 14</span><span class="lang-ru" style="display:none">КЕЙС 04 / 14</span><span class="lang-uz" style="display:none">TAHLIL 04 / 14</span></span>
+                <h1><span class="lang-en" lang="en">Albomlar — Music Catalog Platform</span><span class="lang-ru" lang="ru" style="display:none">Albomlar — Музыкальная платформа</span><span class="lang-uz" lang="uz" style="display:none">Albomlar — Musiqa platformasi</span></h1>
+                <p class="cs-lead">
+                    <span class="lang-en" lang="en">Django music album catalog with PostgreSQL/SQLite support, modular Deezer and Spotify import services, artist artwork fetching and strict per-user ownership checks.</span><span class="lang-ru" lang="ru" style="display:none">Музыкальный каталог на Django с PostgreSQL/SQLite, модульным импортом из Deezer и Spotify, загрузкой обложек и проверкой прав владельца.</span><span class="lang-uz" lang="uz" style="display:none">PostgreSQL/SQLite asosidagi Django musiqa albomlari katalogi: Deezer va Spotify import xizmatlari, ijrochi rasmlari va foydalanuvchi egalik tekshiruvi bilan.</span>
+                </p>
+                <div class="cs-actions">
+                    <a href="https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/12-scarpion-music-streaming" target="_blank" rel="noopener" class="btn"><i class="ri-github-line" aria-hidden="true"></i> <span class="lang-en">Source Code</span><span class="lang-ru" style="display:none">Исходный код</span><span class="lang-uz" style="display:none">Manba kodi</span></a>
+                </div>
+            </div>
+            <figure class="cs-media">
+                <div class="cs-media-frame">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="Albomlar Django music catalog schematic">
+            <defs>
+                <pattern id="ab-cgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <circle cx="1" cy="1" r="1" fill="#222"/>
+                </pattern>
+            </defs>
+            <rect width="640" height="400" fill="#060606"/>
+            <rect width="640" height="400" fill="url(#ab-cgrid)"/>
+            <circle cx="215" cy="200" r="112" fill="#0a0a0a" stroke="#303030" stroke-width="1.5"/>
+            <circle cx="215" cy="200" r="84" fill="none" stroke="#1e1e1e"/>
+            <circle cx="215" cy="200" r="56" fill="none" stroke="#242424"/>
+            <circle cx="215" cy="200" r="30" fill="#121212" stroke="#ff7733" stroke-width="1.5"/>
+            <circle cx="215" cy="200" r="6" fill="#ff7733"/>
+            <rect x="372" y="76" width="222" height="248" rx="10" fill="#0a0a0a" stroke="#262626"/>
+            <text x="394" y="112" fill="#ff7733" font-family="ui-monospace, monospace" font-size="11.5">music.services</text>
+            <line x1="394" y1="128" x2="572" y2="128" stroke="#222"/>
+            <text x="394" y="158" fill="#fff" font-family="ui-monospace, monospace" font-size="12">deezer.py</text>
+            <text x="394" y="176" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="10.5">primary · keyless API</text>
+            <text x="394" y="210" fill="#fff" font-family="ui-monospace, monospace" font-size="12">spotify.py</text>
+            <text x="394" y="228" fill="#a6a6a6" font-family="ui-monospace, monospace" font-size="10.5">matching fallback</text>
+            <text x="394" y="262" fill="#fff" font-family="ui-monospace, monospace" font-size="12">artwork.py</text>
+            <text x="394" y="280" fill="#ff7733" font-family="ui-monospace, monospace" font-size="10.5">TheAudioDB artist art</text>
+        </svg>
+                </div>
+                <figcaption class="cs-media-cap"><span class="lang-en">Albomlar catalog · Django 6.1, Deezer/Spotify import & ownership guards</span><span class="lang-ru" style="display:none">Каталог Albomlar · Django 6.1, импорт Deezer/Spotify и проверка прав</span><span class="lang-uz" style="display:none">Albomlar katalogi · Django 6.1, Deezer/Spotify import va egalik himoyasi</span></figcaption>
+            </figure>
+        </header>
+
+        <dl class="cs-metrics">
+            <div class="cs-metric">
+                <dt><span class="lang-en">Core ORM models</span><span class="lang-ru" style="display:none">Модели данных</span><span class="lang-uz" style="display:none">Asosiy modellar</span></dt>
+                <dd>4</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Deezer + Spotify</span><span class="lang-ru" style="display:none">Deezer + Spotify</span><span class="lang-uz" style="display:none">Deezer + Spotify</span></dt>
+                <dd>2 APIs</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Import commands</span><span class="lang-ru" style="display:none">CLI-команды</span><span class="lang-uz" style="display:none">CLI buyruqlar</span></dt>
+                <dd>3 CLI</dd>
+            </div>
+            <div class="cs-metric">
+                <dt><span class="lang-en">Owner-only edits</span><span class="lang-ru" style="display:none">Правки владельцем</span><span class="lang-uz" style="display:none">Egasi tahrirlaydi</span></dt>
+                <dd>RBAC</dd>
+            </div>
+        </dl>
+
+        <div class="cs-body">
+            <aside class="cs-aside" aria-label="Case study navigation">
+                <div>
+                    <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
+                    <nav class="cs-toc">
+                    <a href="#problem"><span>01</span><span><span class="lang-en">Problem</span><span class="lang-ru" style="display:none">Проблема</span><span class="lang-uz" style="display:none">Muammo</span></span></a>
+                    <a href="#architecture"><span>02</span><span><span class="lang-en">Architecture</span><span class="lang-ru" style="display:none">Архитектура</span><span class="lang-uz" style="display:none">Arxitektura</span></span></a>
+                    <a href="#decisions"><span>03</span><span><span class="lang-en">Decisions</span><span class="lang-ru" style="display:none">Решения</span><span class="lang-uz" style="display:none">Qarorlar</span></span></a>
+                    <a href="#modules"><span>04</span><span><span class="lang-en">Modules</span><span class="lang-ru" style="display:none">Модули</span><span class="lang-uz" style="display:none">Modullar</span></span></a>
+                    <a href="#edge-cases"><span>05</span><span><span class="lang-en">Edge Cases</span><span class="lang-ru" style="display:none">Граничные</span><span class="lang-uz" style="display:none">Chekka holat</span></span></a>
+                    <a href="#outcome"><span>06</span><span><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></span></a>
+                    </nav>
+                </div>
+                <dl class="cs-aside-meta">
+                    <div>
+                        <dt><span class="lang-en">Stack</span><span class="lang-ru" style="display:none">Стек</span><span class="lang-uz" style="display:none">Stek</span></dt>
+                        <dd>Python · Django 6.1 · PostgreSQL · Deezer / Spotify API · Pillow</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Year</span><span class="lang-ru" style="display:none">Год</span><span class="lang-uz" style="display:none">Yil</span></dt>
+                        <dd>2026</dd>
+                    </div>
+                    <div>
+                        <dt><span class="lang-en">Role</span><span class="lang-ru" style="display:none">Роль</span><span class="lang-uz" style="display:none">Rol</span></dt>
+                        <dd>Backend Developer</dd>
+                    </div>
+                </dl>
+                <div class="cs-aside-nav">
+                    <div class="cs-aside-label"><span class="lang-en">ALL CASE STUDIES</span><span class="lang-ru" style="display:none">ВСЕ КЕЙСЫ</span><span class="lang-uz" style="display:none">BARCHA TAHLILLAR</span></div>
+                    <ul class="cs-aside-list">
+                    <li><a href="/projects/wstore.html"><span>01</span>WStore</a></li>
+                    <li><a href="/projects/profur.html"><span>02</span>PROFUR</a></li>
+                    <li><a href="/projects/radioglobe.html"><span>03</span>RadioGlobe</a></li>
+                    <li><a href="/projects/albomlar.html" class="current" aria-current="page"><span>04</span>Albomlar</a></li>
+                    <li><a href="/projects/subtitr-desktop.html"><span>05</span>Subtitr Desktop</a></li>
+                    <li><a href="/projects/document-convertor-bot.html"><span>06</span>Document Convertor Bot</a></li>
+                    <li><a href="/projects/kino-bot.html"><span>07</span>Kino Bot</a></li>
+                    <li><a href="/projects/study-timer.html"><span>08</span>Study Timer</a></li>
+                    <li><a href="/projects/whost.html"><span>09</span>WHost</a></li>
+                    <li><a href="/projects/subtitr-bot.html"><span>10</span>Subtitr Bot</a></li>
+                    <li><a href="/projects/student-services-bot.html"><span>11</span>Student Services Bot</a></li>
+                    <li><a href="/projects/tatu-lms-bots.html"><span>12</span>TATU LMS Bots</a></li>
+                    <li><a href="/projects/quiz-bot.html"><span>13</span>Quiz Bot</a></li>
+                    <li><a href="/projects/session-prep-bot.html"><span>14</span>Session Prep Bot</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="cs-content">
+                <section class="cs-section" id="problem">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">01</span>
+                        <h2><span class="lang-en">Problem &amp; Constraints</span><span class="lang-ru" style="display:none">Проблема и ограничения</span><span class="lang-uz" style="display:none">Muammo va cheklovlar</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Building a structured music catalog without relying on manual data entry or a single fragile API required three clean design boundaries:</span><span class="lang-ru" lang="ru" style="display:none">Создание музыкального каталога без ручного ввода и зависимости от одного внешнего API потребовало решить три задачи:</span><span class="lang-uz" lang="uz" style="display:none">Qo‘lda ma’lumot kiritmasdan va bitta tashqi API ga bog‘lanib qolmasdan musiqa katalogi qurishda uchta masala hal qilindi:</span></p>
+                    <div class="cs-problem-grid">
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">01</span>
+                                <h3><span class="lang-en">External API fragility</span><span class="lang-ru" style="display:none">Хрупкость внешних API</span><span class="lang-uz" style="display:none">Tashqi API cheklovlari</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">External APIs change keys or rate-limit requests, so coupling views directly to Spotify or Deezer responses makes the catalog brittle.</span><span class="lang-ru" lang="ru" style="display:none">Внешние API ограничивают запросы и меняют формат, поэтому привязка view напрямую к Spotify или Deezer делает проект хрупким.</span><span class="lang-uz" lang="uz" style="display:none">Tashqi API limit qo‘yadi yoki formatini o‘zgartiradi — view’larni bevosita ularga bog‘lash tizimni zaiflashtiradi.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">02</span>
+                                <h3><span class="lang-en">Record ownership safety</span><span class="lang-ru" style="display:none">Защита прав владельца</span><span class="lang-uz" style="display:none">Egalik huquqi himoyasi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Users should manage their own albums and artists without editing or deleting records created by other accounts.</span><span class="lang-ru" lang="ru" style="display:none">Пользователи должны управлять своими альбомами и артистами без доступа к изменению чужих записей.</span><span class="lang-uz" lang="uz" style="display:none">Foydalanuvchilar faqat o‘z albom va ijrochilarini tahrirlashi, boshqalarning ma’lumotiga tegmasligi kerak.</span></p>
+                        </div>
+                        <div class="cs-problem-row">
+                            <div class="cs-problem-title">
+                                <span class="cs-problem-idx">03</span>
+                                <h3><span class="lang-en">Catalog consistency</span><span class="lang-ru" style="display:none">Целостность каталога</span><span class="lang-uz" style="display:none">Katalog yaxlitligi</span></h3>
+                            </div>
+                            <p><span class="lang-en" lang="en">Rich metadata requires consistent relational models for genres, artists, albums, tracks and fetched artwork.</span><span class="lang-ru" lang="ru" style="display:none">Для удобной навигации нужны согласованные связи между жанрами, артистами, альбомами, треками и обложками.</span><span class="lang-uz" lang="uz" style="display:none">Qulay katalog uchun janr, ijrochi, albom, qo‘shiq va rasmlar o‘rtasida aniq bog‘lanish kerak.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="architecture">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">02</span>
+                        <h2><span class="lang-en">Architecture &amp; Request Flow</span><span class="lang-ru" style="display:none">Архитектура и поток запросов</span><span class="lang-uz" style="display:none">Arxitektura va so‘rov oqimi</span></h2>
+                    </div>
+                    <div class="cs-diagram">
+                        <svg viewBox="0 0 860 270" role="img" aria-label="Albomlar Django music catalog architecture with provider selector, Deezer/Spotify importers and relational database">
+            <defs><pattern id="albomlar-dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1f1f1f"/></pattern>
+        <marker id="ab-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7733"/>
+        </marker>
+        <marker id="ab-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6d6d"/>
+        </marker>
+    </defs>
+            <rect width="860" height="270" fill="#080808"/><rect width="860" height="270" fill="url(#albomlar-dot)"/>
+            <rect x="16" y="28" width="150" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="91" y="63" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Browser</text><text x="91" y="83" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Django templates</text>
+            <rect x="212" y="20" width="200" height="94" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="312" y="50" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">Auth &amp; Middleware</text><text x="312" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">middleware.py</text><text x="312" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">email login · ownership</text>
+            <rect x="458" y="20" width="190" height="94" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="553" y="50" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">music/views.py</text><text x="553" y="72" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">Genre · Artist</text><text x="553" y="90" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">Album · Song CRUD</text>
+            <rect x="694" y="28" width="150" height="78" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="769" y="63" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">PostgreSQL</text><text x="769" y="83" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">or SQLite (local)</text>
+            <line x1="166" y1="67" x2="209" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ab-a)"/>
+            <line x1="412" y1="67" x2="455" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ab-a)"/>
+            <line x1="648" y1="67" x2="691" y2="67" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ab-a)"/>
+            <line x1="16" y1="138" x2="844" y2="138" stroke="#222" stroke-dasharray="4 4"/>
+            <text x="20" y="156" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="10" letter-spacing="1.5">EXTERNAL IMPORT SERVICES</text>
+            <rect x="16" y="168" width="232" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="132" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">providers.py</text><text x="132" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">keyless Deezer primary</text><text x="132" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">Spotify fallback</text>
+            <rect x="296" y="168" width="240" height="82" rx="8" fill="#0c0c0c" stroke="#ff7733"/>
+    <text x="416" y="198" text-anchor="middle" fill="#ff7733" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">importers.py</text><text x="416" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">API dict → ORM models</text><text x="416" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">deduplicated writes</text>
+            <rect x="584" y="168" width="260" height="82" rx="8" fill="#0c0c0c" stroke="#3a3a3a"/>
+    <text x="714" y="198" text-anchor="middle" fill="#fff" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600">artwork.py + Commands</text><text x="714" y="220" text-anchor="middle" fill="#c4c4c4" font-family="Outfit, sans-serif" font-size="11">TheAudioDB artist art</text><text x="714" y="238" text-anchor="middle" fill="#a6a6a6" font-family="Outfit, sans-serif" font-size="11">seed_albums · import_album</text>
+            <line x1="248" y1="209" x2="293" y2="209" stroke="#6d6d6d" stroke-width="1.5" marker-end="url(#ab-d)"/>
+            <line x1="536" y1="209" x2="581" y2="209" stroke="#ff7733" stroke-width="1.5" marker-end="url(#ab-a)"/>
+        </svg>
+                    </div>
+                    <p class="cs-diagram-caption"><span class="lang-en">A thin provider abstraction isolates external API payloads from Django models and views, while ownership checks protect every mutating route.</span><span class="lang-ru" style="display:none">Абстракция провайдера отделяет внешние API от моделей Django, а проверки владельца защищают все изменяющие маршруты.</span><span class="lang-uz" style="display:none">Provider qatlami tashqi API formatlarini Django modellaridan ajratadi, egalik tekshiruvlari esa o‘zgartiruvchi yo‘llarni himoyalaydi.</span></p>
+                    <div class="cs-flow-heading"><span class="lang-en">EXECUTION FLOW</span><span class="lang-ru" style="display:none">ПОШАГОВЫЙ ПОТОК</span><span class="lang-uz" style="display:none">BOSQICHMA-BOSQICH OQIM</span></div>
+                    <div class="cs-flow">
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 01</div>
+                            <h3><span class="lang-en">Auth middleware</span><span class="lang-ru" style="display:none">Middleware входа</span><span class="lang-uz" style="display:none">Login middleware</span></h3>
+                            <span class="cs-flow-mod">middleware.py</span>
+                            <p><span class="lang-en" lang="en">Gates catalog pages behind session auth with email login support.</span><span class="lang-ru" lang="ru" style="display:none">Требует авторизацию для каталога с поддержкой входа по email.</span><span class="lang-uz" lang="uz" style="display:none">Katalog sahifalarini email login bilan himoyalaydi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 02</div>
+                            <h3><span class="lang-en">Provider select</span><span class="lang-ru" style="display:none">Выбор источника</span><span class="lang-uz" style="display:none">Manba tanlash</span></h3>
+                            <span class="cs-flow-mod">providers.py</span>
+                            <p><span class="lang-en" lang="en">Routes search/import to keyless Deezer with Spotify as fallback.</span><span class="lang-ru" lang="ru" style="display:none">Выбирает Deezer без ключей, либо резервный Spotify.</span><span class="lang-uz" lang="uz" style="display:none">Kalitsiz Deezer ni asosiy, Spotify ni zaxira qilib tanlaydi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 03</div>
+                            <h3><span class="lang-en">ORM translation</span><span class="lang-ru" style="display:none">Маппинг в ORM</span><span class="lang-uz" style="display:none">ORM ga o‘girish</span></h3>
+                            <span class="cs-flow-mod">importers.py</span>
+                            <p><span class="lang-en" lang="en">Converts external JSON payloads into Genre, Artist, Album and Song rows.</span><span class="lang-ru" lang="ru" style="display:none">Превращает ответы API в записи Genre, Artist, Album и Song.</span><span class="lang-uz" lang="uz" style="display:none">API javoblarini Genre, Artist, Album va Song modellariga saqlaydi.</span></p>
+                        </div>
+                        <div class="cs-flow-step">
+                            <div class="cs-flow-num">STEP 04</div>
+                            <h3><span class="lang-en">Artwork enrich</span><span class="lang-ru" style="display:none">Обложки артистов</span><span class="lang-uz" style="display:none">Rasm boyitish</span></h3>
+                            <span class="cs-flow-mod">artwork.py</span>
+                            <p><span class="lang-en" lang="en">Fetches artist photography from TheAudioDB via management commands.</span><span class="lang-ru" lang="ru" style="display:none">Загружает фото артистов через TheAudioDB командой управления.</span><span class="lang-uz" lang="uz" style="display:none">CLI buyruq orqali TheAudioDB dan ijrochi rasmlarini yuklaydi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="decisions">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">03</span>
+                        <h2><span class="lang-en">Engineering Decisions &amp; Trade-offs</span><span class="lang-ru" style="display:none">Решения и компромиссы</span><span class="lang-uz" style="display:none">Texnik qarorlar va trade-off’lar</span></h2>
+                    </div>
+                    <div class="cs-decisions">
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Dual-provider adapter & translator</span><span class="lang-ru" style="display:none">Адаптер двух источников</span><span class="lang-uz" style="display:none">Ikki manbali provider adapter</span></h3>
+                                <span class="cs-code">services/providers.py · importers.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en"><code>providers.py</code> picks keyless Deezer as the primary catalog source with Spotify as a matching-interface fallback. <code>importers.py</code> maps raw API dicts into Django models cleanly.</span><span class="lang-ru" lang="ru" style="display:none"><code>providers.py</code> выбирает Deezer без ключей как основной источник и Spotify как резервный. <code>importers.py</code> переводит ответы API в модели Django.</span><span class="lang-uz" lang="uz" style="display:none"><code>providers.py</code> kalitsiz Deezer ni asosiy, Spotify ni zaxira manba qiladi. <code>importers.py</code> API javoblarini Django modellariga o‘giradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Using a unified translator dict adds a small abstraction layer, but swapping Deezer and Spotify requires zero changes to Django views.</span><span class="lang-ru" lang="ru" style="display:none">Промежуточный слой словарей добавляет немного кода, зато переключение Deezer/Spotify не трогает view.</span><span class="lang-uz" lang="uz" style="display:none">Oraliq tarjimon qatlami kodni ko‘paytirmaydi va Deezer/Spotify almashtirishda view o‘zgarmaydi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Centralized login & ownership guards</span><span class="lang-ru" style="display:none">Единый login и проверка владельца</span><span class="lang-uz" style="display:none">Markazlashgan login va egalik himoyasi</span></h3>
+                                <span class="cs-code">middleware.py · views.py</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Custom middleware enforces authentication across catalog routes, while email-based auth and view-level ownership checks keep user edits strictly scoped.</span><span class="lang-ru" lang="ru" style="display:none">Middleware защищает маршруты каталога, а вход по email и проверки владельца во view не дают изменять чужие данные.</span><span class="lang-uz" lang="uz" style="display:none">Middleware katalog yo‘llariga login talab qiladi, email auth va view tekshiruvi esa begona tahrirlarni bloklaydi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Supporting SQLite locally and PostgreSQL in production keeps onboarding effortless while preserving production reliability.</span><span class="lang-ru" lang="ru" style="display:none">SQLite локально и PostgreSQL на сервере упрощают запуск без потери надёжности.</span><span class="lang-uz" lang="uz" style="display:none">Lokalda SQLite va serverda PostgreSQL ishlatish ishga tushirishni osonlashtiradi.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cs-decision">
+                            <div class="cs-decision-head">
+                                <h3><span class="lang-en">Repeatable CLI import commands</span><span class="lang-ru" style="display:none">CLI-команды для импорта</span><span class="lang-uz" style="display:none">Takrorlanuvchi CLI buyruqlar</span></h3>
+                                <span class="cs-code">management/commands/</span>
+                            </div>
+                            <div class="cs-decision-body">
+                                <p><span class="lang-en" lang="en">Django management commands (<code>seed_albums</code>, <code>import_album</code>, <code>fetch_artist_art</code>) automate initial database seeding and artwork enrichment via TheAudioDB.</span><span class="lang-ru" lang="ru" style="display:none">Команды Django (<code>seed_albums</code>, <code>import_album</code>, <code>fetch_artist_art</code>) автоматизируют наполнение базы и загрузку обложек.</span><span class="lang-uz" lang="uz" style="display:none"><code>seed_albums</code>, <code>import_album</code> va <code>fetch_artist_art</code> buyruqlari bazani to‘ldirish va rasm olishni avtomatlashtiradi.</span></p>
+                                <div class="cs-tradeoff">
+                                    <span class="cs-tradeoff-lbl"><span class="lang-en">Trade-off &amp; Rationale</span><span class="lang-ru" style="display:none">Компромисс и причина</span><span class="lang-uz" style="display:none">Trade-off va sabab</span></span>
+                                    <span class="lang-en" lang="en">Enforcing authentication via middleware avoids missing @login_required on individual routes at the cost of a small allowlist.</span><span class="lang-ru" lang="ru" style="display:none">Middleware исключает забытый @login_required на отдельных маршрутах.</span><span class="lang-uz" lang="uz" style="display:none">Middleware alohida view’larda ruxsat unutish xavfini yo‘qotadi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="modules">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">04</span>
+                        <h2><span class="lang-en">Module Breakdown</span><span class="lang-ru" style="display:none">Структура модулей</span><span class="lang-uz" style="display:none">Modullar tuzilmasi</span></h2>
+                    </div>
+                    <div class="cs-table-wrap">
+                        <table class="cs-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Module / Path</span><span class="lang-ru" style="display:none">Модуль / Путь</span><span class="lang-uz" style="display:none">Modul / Yo‘l</span></th>
+                                    <th><span class="lang-en">Responsibility</span><span class="lang-ru" style="display:none">Назначение</span><span class="lang-uz" style="display:none">Vazifasi</span></th>
+                                    <th><span class="lang-en">Tech</span><span class="lang-ru" style="display:none">Технология</span><span class="lang-uz" style="display:none">Texnologiya</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>music/models.py</td>
+                                    <td><span class="lang-en" lang="en">Genre, Artist, Album and Song relational schema</span><span class="lang-ru" lang="ru" style="display:none">Схема Genre, Artist, Album и Song</span><span class="lang-uz" lang="uz" style="display:none">Genre, Artist, Album va Song modellari</span></td>
+                                    <td>Django ORM</td>
+                                </tr>
+                                <tr>
+                                    <td>music/services/providers.py</td>
+                                    <td><span class="lang-en" lang="en">Selects primary Deezer or fallback Spotify provider</span><span class="lang-ru" lang="ru" style="display:none">Выбор Deezer или резервного Spotify</span><span class="lang-uz" lang="uz" style="display:none">Deezer yoki Spotify manbasini tanlaydi</span></td>
+                                    <td>Python · API</td>
+                                </tr>
+                                <tr>
+                                    <td>music/services/importers.py</td>
+                                    <td><span class="lang-en" lang="en">Translates API dictionaries into relational Django rows</span><span class="lang-ru" lang="ru" style="display:none">Перевод ответов API в модели Django</span><span class="lang-uz" lang="uz" style="display:none">API ma’lumotlarini Django modellariga o‘giradi</span></td>
+                                    <td>Django · Requests</td>
+                                </tr>
+                                <tr>
+                                    <td>music/middleware.py</td>
+                                    <td><span class="lang-en" lang="en">Site-wide login protection across catalog endpoints</span><span class="lang-ru" lang="ru" style="display:none">Глобальная защита авторизацией</span><span class="lang-uz" lang="uz" style="display:none">Sayt bo‘ylab login tekshiruvi</span></td>
+                                    <td>Middleware</td>
+                                </tr>
+                                <tr>
+                                    <td>music/views.py</td>
+                                    <td><span class="lang-en" lang="en">Catalog CRUD views with strict owner validation</span><span class="lang-ru" lang="ru" style="display:none">CRUD каталога с проверкой владельца</span><span class="lang-uz" lang="uz" style="display:none">Egalik tekshiruvli katalog CRUD</span></td>
+                                    <td>Django Views</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="edge-cases">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">05</span>
+                        <h2><span class="lang-en">Security &amp; Edge Cases</span><span class="lang-ru" style="display:none">Безопасность и граничные случаи</span><span class="lang-uz" style="display:none">Xavfsizlik va chekka holatlar</span></h2>
+                    </div>
+                    <div class="cs-edges">
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Spotify credentials absent</span><span class="lang-ru" style="display:none">Нет ключей Spotify</span><span class="lang-uz" style="display:none">Spotify kaliti yo‘q</span></h3>
+                            <p><span class="lang-en" lang="en"><code>providers.py</code> automatically defaults to keyless Deezer API.</span><span class="lang-ru" lang="ru" style="display:none"><code>providers.py</code> автоматически использует Deezer без ключей.</span><span class="lang-uz" lang="uz" style="display:none"><code>providers.py</code> avtomatik kalitsiz Deezer API ga o‘tadi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Editing another user's album</span><span class="lang-ru" style="display:none">Правка чужого альбома</span><span class="lang-uz" style="display:none">Begona albomni tahrirlash</span></h3>
+                            <p><span class="lang-en" lang="en">Ownership guards inside <code>views.py</code> reject cross-account mutations.</span><span class="lang-ru" lang="ru" style="display:none">Проверки владельца в <code>views.py</code> отклоняют чужие изменения.</span><span class="lang-uz" lang="uz" style="display:none"><code>views.py</code> dagi egalik tekshiruvi ruxsatsiz o‘zgarishni bloklaydi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Missing artist image</span><span class="lang-ru" style="display:none">Нет фото артиста</span><span class="lang-uz" style="display:none">Ijrochi rasmi yo‘q</span></h3>
+                            <p><span class="lang-en" lang="en"><code>fetch_artist_art</code> queries TheAudioDB safely without crashing catalog pages.</span><span class="lang-ru" lang="ru" style="display:none"><code>fetch_artist_art</code> безопасно запрашивает TheAudioDB.</span><span class="lang-uz" lang="uz" style="display:none"><code>fetch_artist_art</code> xatosiz TheAudioDB dan rasm qidiradi.</span></p>
+                        </div>
+                        <div class="cs-edge">
+                            <h3><span class="lang-en">Local vs production DB</span><span class="lang-ru" style="display:none">Локальная и боевая БД</span><span class="lang-uz" style="display:none">Lokal va server bazasi</span></h3>
+                            <p><span class="lang-en" lang="en"><code>settings.py</code> switches cleanly between SQLite and PostgreSQL via <code>.env</code>.</span><span class="lang-ru" lang="ru" style="display:none"><code>settings.py</code> переключает SQLite и PostgreSQL через <code>.env</code>.</span><span class="lang-uz" lang="uz" style="display:none"><code>settings.py</code> <code>.env</code> orqali SQLite va PostgreSQL ni almashtiradi.</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cs-section" id="outcome">
+                    <div class="cs-sec-head">
+                        <span class="cs-sec-num">06</span>
+                        <h2><span class="lang-en">Outcome</span><span class="lang-ru" style="display:none">Результат</span><span class="lang-uz" style="display:none">Natija</span></h2>
+                    </div>
+                    <p><span class="lang-en" lang="en">Albomlar keeps external API logic cleanly separated from Django CRUD, supports both SQLite locally and PostgreSQL in production, and allows adding full albums in seconds via Deezer or Spotify.</span><span class="lang-ru" lang="ru" style="display:none">Albomlar отделяет интеграции от Django CRUD, работает на SQLite локально и PostgreSQL на сервере и позволяет добавлять целые альбомы через Deezer или Spotify.</span><span class="lang-uz" lang="uz" style="display:none">Albomlar tashqi API mantiqini Django CRUD dan ajratib saqlaydi, lokalda SQLite va serverda PostgreSQL bilan ishlaydi hamda albomlarni soniyalar ichida import qiladi.</span></p>
+                    <div class="cs-deploy">
+                        <span class="cs-deploy-lbl"><span class="lang-en">Deployment</span><span class="lang-ru" style="display:none">Развёртывание</span><span class="lang-uz" style="display:none">Ishga tushirish</span></span>
+                        <span class="cs-deploy-val"><span class="lang-en">Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB integrations.</span><span class="lang-ru" style="display:none">Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB.</span><span class="lang-uz" style="display:none">Django 6.1 + PostgreSQL (psycopg 3) / SQLite + Pillow + Deezer/Spotify/TheAudioDB.</span></span>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="cs-pager" aria-label="Previous and next case studies">
+            <a href="/projects/radioglobe.html">
+                <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
+                <span class="cs-pager-title">RadioGlobe</span>
+                <span class="cs-pager-stack">Python · Async API · Async SQLAlchemy · PostgreSQL · Redis</span>
+            </a>
+            <a href="/projects/subtitr-desktop.html">
+                <span class="cs-pager-dir"><span class="lang-en">Next</span><span class="lang-ru" style="display:none">Следующий</span><span class="lang-uz" style="display:none">Keyingi</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                <span class="cs-pager-title">Subtitr Desktop</span>
+                <span class="cs-pager-stack">Python · Flutter GUI · FFmpeg (NVENC/QSV/AMF) · faster-whisper · Chrome Ext</span>
+            </a>
+        </nav>
+
+        <footer class="cs-footer">
+            <span>Shamsiddin Shamsiyev · Backend Developer</span>
+            <div class="cs-footer-links">
+                <a href="/#projects"><span class="lang-en">All projects</span><span class="lang-ru" style="display:none">Все проекты</span><span class="lang-uz" style="display:none">Barcha loyihalar</span></a>
+                <a href="/resume.html"><span class="lang-en">Resume</span><span class="lang-ru" style="display:none">Резюме</span><span class="lang-uz" style="display:none">Rezyume</span></a>
+                <a href="mailto:shamsiyevshamsiddin19@gmail.com"><i class="ri-mail-line" aria-hidden="true"></i> shamsiyevshamsiddin19@gmail.com</a>
+            </div>
+        </footer>
+    </main>
+
+    <script src="/assets/js/i18n.min.js?v=18" defer></script>
+    <script src="/assets/js/cursor.min.js?v=3" defer></script>
+    <script src="/assets/js/commands.min.js?v=5" defer></script>
+    <script src="/assets/js/case-study.min.js?v=1" defer></script>
+</body>
+</html>
