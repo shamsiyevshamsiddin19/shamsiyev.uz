@@ -544,9 +544,9 @@ const EXTRAS = {
     radioglobe: {
         coverSvg: RADIOGLOBE_COVER_SVG,
         coverCaption: {
-            en: "Streaming proxy schematic · FastAPI, SSRF guard & Redis",
-            ru: "Схема аудиопрокси · FastAPI, SSRF-защита и Redis",
-            uz: "Audio proksi sxemasi · FastAPI, SSRF himoya va Redis",
+            en: "Streaming proxy schematic · Async Python, SSRF guard & Redis",
+            ru: "Схема аудиопрокси · Async Python, SSRF-защита и Redis",
+            uz: "Audio proksi sxemasi · Async Python, SSRF himoya va Redis",
         },
         metrics: [
             { value: "30×", label: { en: "Parallel health checks", ru: "Параллельных проверок", uz: "Parallel tekshiruv" } },
@@ -571,7 +571,7 @@ const EXTRAS = {
             { en: "Archiving removed stations instead of deleting rows keeps historical references and stats consistent across mirror syncs.", ru: "Архивация исчезнувших станций вместо удаления сохраняет целостность ссылок и статистики.", uz: "Yo‘qolgan stansiyalarni o‘chirmasdan arxivlash havolalar va tarixni buzmaydi." },
         ],
         modules: [
-            { path: "apps/api/app/routers/stream_proxy.py", role: { en: "HMAC-gated async proxy with Origin/Referer and Redis limits", ru: "HMAC-прокси с проверкой Origin/Referer и лимитами Redis", uz: "HMAC tokenli, Origin/Referer va Redis limitli proksi" }, tech: "FastAPI · httpx" },
+            { path: "apps/api/app/routers/stream_proxy.py", role: { en: "HMAC-gated async proxy with Origin/Referer and Redis limits", ru: "HMAC-прокси с проверкой Origin/Referer и лимитами Redis", uz: "HMAC tokenli, Origin/Referer va Redis limitli proksi" }, tech: "Async Python · httpx" },
             { path: "apps/api/app/utils/ssrf_guard.py", role: { en: "IPv4/IPv6 DNS resolution and private-range blocklist", ru: "DNS-резолв и блокировка локальных IPv4/IPv6", uz: "IPv4/IPv6 DNS tekshiruv va bloklash ro‘yxati" }, tech: "Security · async" },
             { path: "apps/worker/health_checker.py", role: { en: "30-way parallel byte-level stream checker with backoff", ru: "30-поточная проверка байтов потока с backoff", uz: "Backoff va audio bayt tekshiruvli 30x worker" }, tech: "asyncio" },
             { path: "apps/worker/ingest.py", role: { en: "Multi-mirror UUID station sync and archival logic", ru: "Синхронизация станций по UUID и архивация", uz: "UUID bo‘yicha ko‘p manbali sinxron va arxivlash" }, tech: "SQLAlchemy async" },
@@ -584,9 +584,9 @@ const EXTRAS = {
             { scenario: { en: "Mirror temporarily down", ru: "Сбой одного зеркала", uz: "Manbadagi vaqtinchalik uzilish" }, handling: { en: "Multi-mirror ingestion keeps metadata stable by matching stations on UUID.", ru: "Синхронизация по нескольким зеркалам опирается на стабильный UUID.", uz: "Ko‘p manbali sinxron stansiyalarni barqaror UUID bilan ushlab qoladi." } },
         ],
         deployment: {
-            en: "FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + background worker (infra/radioglobe-worker.service).",
-            ru: "FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + фоновый worker (infra/radioglobe-worker.service).",
-            uz: "FastAPI + async SQLAlchemy + PostgreSQL 16 + Redis 7 + fon worker (infra/radioglobe-worker.service).",
+            en: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + background worker (infra/radioglobe-worker.service).",
+            ru: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + фоновый worker (infra/radioglobe-worker.service).",
+            uz: "Async Python API + async SQLAlchemy + PostgreSQL 16 + Redis 7 + fon worker (infra/radioglobe-worker.service).",
         },
     },
 };

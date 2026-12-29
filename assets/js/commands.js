@@ -71,7 +71,7 @@
             { label: dict.case_study + ': Kino Bot', href: '/projects/kino-bot.html', keywords: 'case study kino bot movie tmdb inline tahlil кейс' },
             { label: dict.case_study + ': Session Prep Bot', href: '/projects/session-prep-bot.html', keywords: 'case study session prep sessiya hwid referral tahlil кейс' },
             { label: dict.case_study + ': WHost', href: '/projects/whost.html', keywords: 'case study architecture whost ssh ed25519 tahlil кейс' },
-            { label: dict.case_study + ': RadioGlobe', href: '/projects/radioglobe.html', keywords: 'case study architecture radioglobe fastapi ssrf redis tahlil кейс' },
+            { label: dict.case_study + ': RadioGlobe', href: '/projects/radioglobe.html', keywords: 'case study architecture radioglobe async python ssrf redis tahlil кейс' },
             ...[['en', 'English'], ['ru', 'Русский'], ['uz', 'O‘zbekcha']].map(([lang, label]) => ({
                 label, keywords: dict.language + ' ' + lang,
                 run: () => document.querySelector('[data-lang="' + lang + '"]').click()

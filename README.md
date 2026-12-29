@@ -1,6 +1,6 @@
 # shamsiyev.uz
 
-Personal portfolio website of **Shamsiddin Shamsiyev** — Backend Developer (Python / Django / FastAPI / PostgreSQL / Docker).
+Personal portfolio website of **Shamsiddin Shamsiyev** — Backend Developer (Python / Django / PostgreSQL / Docker).
 
 Live: https://shamsiyev.uz
 

@@ -50,7 +50,7 @@ const PROJECTS = [
             ru: "Telegram-бот для студентов, который с помощью ИИ создаёт самостоятельные работы, обрабатывает платежи и интегрируется с веб-мостом. Backend написан на Python с базой данных PostgreSQL.",
             uz: "Talabalar uchun Telegram bot bo'lib, AI yordamida mustaqil ishlarni yaratadi, to'lovlarni qayta ishlaydi va veb-ko'prik bilan integratsiyalashadi. Backend Python'da, PostgreSQL bazasi bilan qurilgan.",
         },
-        tags: ["Python", "FastAPI", "PostgreSQL", "AI"],
+        tags: ["Python", "aiogram", "PostgreSQL", "AI"],
         link: "https://github.com/shamsiyevshamsiddin19/all-projects/tree/main/05-scholar-ai-assistant",
         caseStudy: "/projects/student-services-bot.html",
         image: "assets/images/projects/mustaqilbot.jpg?v=2",

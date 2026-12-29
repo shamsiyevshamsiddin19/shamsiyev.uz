@@ -149,7 +149,7 @@ const CASE_STUDIES = [
             ru: "AI-backend и Telegram-бот, создающий 8 типов академических документов с таблицами Word, формулами OMML, графиками, оплатой Click и веб-мостом.",
             uz: "8 xil akademik hujjatni haqiqiy Word jadvallari, OMML formulalar, grafiklar, Click to‘lovi va veb-ko‘prik bilan yaratadigan Telegram bot va backend.",
         },
-        stack: "Python · aiogram 3 · FastAPI · PostgreSQL · Claude / OpenAI · python-docx",
+        stack: "Python · aiogram 3 · PostgreSQL · Claude / OpenAI · python-docx",
         year: "2026",
         metricLabel: { en: "Output Formats", ru: "Типы документов", uz: "Hujjat turlari" },
         metricValue: { en: "8 document builders", ru: "8 типов документов", uz: "8 xil hujjat" },
@@ -1088,13 +1088,13 @@ const CASE_STUDIES = [
             uz: "RadioGlobe — Onlayn radio",
         },
         seoTitle: "RadioGlobe Case Study — Shamsiddin Shamsiyev",
-        seoDesc: "Backend architecture case study for RadioGlobe: async FastAPI audio proxy with HMAC tokens, IPv4/IPv6 SSRF checks, Redis concurrency limits and 30-way health worker.",
+        seoDesc: "Backend architecture case study for RadioGlobe: async Python audio proxy with HMAC tokens, IPv4/IPv6 SSRF checks, Redis concurrency limits and 30-way health worker.",
         lead: {
-            en: "Async FastAPI backend and background worker pipeline that safely proxies live audio streams, guards every redirect against SSRF and filters out dead stations automatically.",
-            ru: "Асинхронный backend на FastAPI и фоновый worker, который безопасно проксирует аудиопотоки, проверяет каждый redirect на SSRF и автоматически отключает неработающие станции.",
-            uz: "FastAPI va fon worker asosidagi backend: jonli audio oqimlarni xavfsiz proksilaydi, har bir redirectda SSRF ni tekshiradi va ishlamaydigan stansiyalarni avtomatik o‘chiradi.",
+            en: "Async Python backend and background worker pipeline that safely proxies live audio streams, guards every redirect against SSRF and filters out dead stations automatically.",
+            ru: "Асинхронный backend на Python и фоновый worker, который безопасно проксирует аудиопотоки, проверяет каждый redirect на SSRF и автоматически отключает неработающие станции.",
+            uz: "Asinxron Python va fon worker asosidagi backend: jonli audio oqimlarni xavfsiz proksilaydi, har bir redirectda SSRF ni tekshiradi va ishlamaydigan stansiyalarni avtomatik o‘chiradi.",
         },
-        stack: "Python · FastAPI · Async SQLAlchemy · PostgreSQL · Redis",
+        stack: "Python · Async API · Async SQLAlchemy · PostgreSQL · Redis",
         year: "2026",
         metricLabel: { en: "Health Worker", ru: "Проверка потоков", uz: "Oqim tekshiruvi" },
         metricValue: { en: "30-way parallel", ru: "30 потоков параллельно", uz: "30 ta parallel oqim" },
@@ -1123,12 +1123,12 @@ const CASE_STUDIES = [
                 uz: "Tashqi oqimlar tez-tez uziladi yoki HTTP 200 qaytarib bo‘sh javob beradi.",
             },
         ],
-        diagramLabel: "RadioGlobe FastAPI SSRF-safe audio proxy and background ingest plus health checker worker architecture",
-        diagram: `<svg viewBox="0 0 860 270" role="img" aria-label="RadioGlobe FastAPI SSRF-safe audio proxy and background ingest plus health checker worker architecture">
+        diagramLabel: "RadioGlobe async Python SSRF-safe audio proxy and background ingest plus health checker worker architecture",
+        diagram: `<svg viewBox="0 0 860 270" role="img" aria-label="RadioGlobe async Python SSRF-safe audio proxy and background ingest plus health checker worker architecture">
             ${arrowDefs("rg")}
             <rect width="860" height="270" fill="#000"/>
             ${box(16, 28, 132, 78, "Client", "HTTPS audio player")}
-            ${box(190, 20, 212, 94, "FastAPI /stream/{id}", "expiring HMAC token", "Redis per-IP limit", true)}
+            ${box(190, 20, 212, 94, "Async API /stream/{id}", "expiring HMAC token", "Redis per-IP limit", true)}
             ${box(444, 20, 194, 94, "ssrf_guard.py", "IPv4/IPv6 blocklist", "re-checked on redirect")}
             ${box(680, 28, 164, 78, "Upstream Stream", "HTTP / HTTPS audio")}
             ${line("rg", 148, 67, 187, 67)}
@@ -1178,9 +1178,9 @@ const CASE_STUDIES = [
         ],
         outcomeTitle: { en: "04 · Outcome", ru: "04 · Результат", uz: "04 · Natija" },
         outcomeIntro: {
-            en: "The FastAPI proxy eliminates browser mixed-content errors without turning the server into an open relay. Combined with the 30-way health checker and UUID sync pipeline, the station catalog stays clean and responsive under continuous background updates.",
-            ru: "Прокси на FastAPI убирает ошибки mixed-content без риска открытого ретранслятора. В связке с параллельной проверкой 30 потоков и синхронизацией по UUID каталог остаётся чистым и актуальным.",
-            uz: "FastAPI proksi serverni ochiq relay’ga aylantirmasdan mixed-content muammosini yechadi. 30 ta parallel tekshiruv va UUID sinxronizatsiyasi bilan katalog doim toza va dolzarb qoladi.",
+            en: "The async audio proxy eliminates browser mixed-content errors without turning the server into an open relay. Combined with the 30-way health checker and UUID sync pipeline, the station catalog stays clean and responsive under continuous background updates.",
+            ru: "Асинхронный аудиопрокси убирает ошибки mixed-content без риска открытого ретранслятора. В связке с параллельной проверкой 30 потоков и синхронизацией по UUID каталог остаётся чистым и актуальным.",
+            uz: "Asinxron audio proksi serverni ochiq relay’ga aylantirmasdan mixed-content muammosini yechadi. 30 ta parallel tekshiruv va UUID sinxronizatsiyasi bilan katalog doim toza va dolzarb qoladi.",
         },
         outcomeItems: [],
     },
