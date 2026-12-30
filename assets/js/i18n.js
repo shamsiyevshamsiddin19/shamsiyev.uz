@@ -202,6 +202,11 @@ const I18N = {
 // One preference for the portfolio, CV and resume, including older visitors.
 (function () {
     const supported = Object.keys(I18N);
+    function linkedLanguage() {
+        if (!document.querySelector('[data-language-url]')) return null;
+        const lang = new URLSearchParams(location.search).get("lang");
+        return supported.includes(lang) ? lang : null;
+    }
     function preference() {
         try {
             return [localStorage.getItem("siteLang"), localStorage.getItem("preferredLang")]
@@ -242,14 +247,19 @@ const I18N = {
         document.querySelectorAll("[data-lang]").forEach(btn => {
             btn.addEventListener("click", () => {
                 try { localStorage.setItem("siteLang", btn.dataset.lang); } catch { /* private browsing */ }
+                if (btn.closest("[data-language-url]")) {
+                    const url = new URL(location.href);
+                    url.searchParams.set("lang", btn.dataset.lang);
+                    history.replaceState(history.state, "", url);
+                }
                 apply(btn.dataset.lang);
             });
         });
         document.querySelector(".print-btn")?.addEventListener("click", () => window.print());
-        apply(preference() || "en");
+        apply(linkedLanguage() || preference() || "en");
     });
     window.addEventListener("pageshow", e => {
-        const lang = preference();
+        const lang = linkedLanguage() || preference();
         if (e.persisted && lang && lang !== document.documentElement.lang) apply(lang);
     });
 })();
