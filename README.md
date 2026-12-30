@@ -49,3 +49,12 @@ Only successful page events for home, CV and resume are counted. The dedicated
 visit log records the timestamp, page label and a random key that changes each
 UTC day. Browsers without storage count only toward views. Counts are estimates
 and exclude blocked scripts or requests. Regular server access logs are separate.
+
+## Résumé
+
+The six approved files are in `assets/docs/resume/`. Replace both files for a
+language together, then run `python3 scripts/build-resume.py` and commit the
+updated files and `resume.html`. The script reads the current Word template
+using the Python standard library and versions the PDF and DOCX links by content.
+The page accepts `?lang=en`, `?lang=ru` and `?lang=uz`. Without a parameter
+it uses the visitor's saved language.
