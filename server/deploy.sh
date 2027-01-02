@@ -27,7 +27,7 @@ rsync -rt \
     --exclude='/assets/js/script.js' --exclude='/assets/js/showcase.js' \
     --exclude='/assets/js/i18n.js' --exclude='/assets/js/cursor.js' --exclude='/assets/js/commands.js' --exclude='/assets/js/case-study.js' \
     -e 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' \
-    index.html cv.html resume.html 404.html robots.txt sitemap.xml favicon.svg favicon.ico favicon-48x48.png favicon-96x96.png favicon-192x192.png favicon-512x512.png apple-touch-icon.png site.webmanifest profile.json projects assets "$host:$stage/"
+    index.html cv.html resume.html 404.html robots.txt llms.txt sitemap.xml favicon.svg favicon.ico favicon-48x48.png favicon-96x96.png favicon-192x192.png favicon-512x512.png apple-touch-icon.png site.webmanifest profile.json projects assets "$host:$stage/"
 
 remote "sudo -n bash -s -- '$stage'" <<'REMOTE'
 set -euo pipefail
@@ -52,7 +52,7 @@ trap rollback EXIT
 mv "$live" "$backup/site"
 mv "$next" "$live"
 restorecon -R "$live"
-for path in assets/docs/resume/shamsiddin-shamsiyev-{en,ru,uz}.{pdf,docx} assets/css/resume.css index.html cv.html resume.html projects/wstore.html projects/profur.html projects/radioglobe.html projects/albomlar.html projects/subtitr-desktop.html projects/document-convertor-bot.html projects/kino-bot.html projects/study-timer.html projects/whost.html projects/subtitr-bot.html projects/student-services-bot.html projects/tatu-lms-bots.html projects/quiz-bot.html projects/session-prep-bot.html assets/css/main.min.css assets/css/case-study.css assets/css/colors.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js assets/js/commands.min.js assets/js/case-study.min.js favicon.svg favicon.ico favicon-48x48.png favicon-96x96.png favicon-192x192.png favicon-512x512.png apple-touch-icon.png site.webmanifest assets/images/social-preview-v1.png sitemap.xml; do
+for path in assets/docs/resume/shamsiddin-shamsiyev-{en,ru,uz}.{pdf,docx} assets/css/resume.css index.html cv.html resume.html projects/wstore.html projects/profur.html projects/radioglobe.html projects/albomlar.html projects/subtitr-desktop.html projects/document-convertor-bot.html projects/kino-bot.html projects/study-timer.html projects/whost.html projects/subtitr-bot.html projects/student-services-bot.html projects/tatu-lms-bots.html projects/quiz-bot.html projects/session-prep-bot.html assets/css/main.min.css assets/css/case-study.css assets/css/colors.css assets/js/i18n.min.js assets/js/script.min.js assets/js/showcase.min.js assets/js/commands.min.js assets/js/case-study.min.js favicon.svg favicon.ico favicon-48x48.png favicon-96x96.png favicon-192x192.png favicon-512x512.png apple-touch-icon.png site.webmanifest assets/images/social-preview-v1.png robots.txt llms.txt sitemap.xml; do
     curl -fsS --max-time 10 --resolve shamsiyev.uz:443:127.0.0.1 "https://shamsiyev.uz/$path" | cmp - "$live/$path"
 done
 trap - EXIT
