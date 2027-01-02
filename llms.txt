@@ -1,0 +1,51 @@
+# Shamsiddin Shamsiyev (shamsiyev.uz)
+
+> Official portfolio, resume, CV and architecture case studies of Shamsiddin Shamsiyev (Shamsiyev Shamsiddin), a Python Backend Developer based in Tashkent, Uzbekistan.
+
+## Identity
+- **Full name:** Shamsiddin Shamsiyev (Shamsiyev Shamsiddin / Шамсиддин Шамсиев)
+- **Role:** Python Backend Developer
+- **Location:** Tashkent, Uzbekistan (UTC+5)
+- **Website:** https://shamsiyev.uz/
+- **Email:** shamsiyevshamsiddin19@gmail.com
+- **Phone:** +998 95 099 36 19
+- **Languages:** Uzbek (native), Russian (B1), English (A2)
+- **Backend mentor:** Ne’matulloh Uktamov
+
+## Education
+- **Tashkent University of Information Technologies (TUIT / TATU)** — BSc in Software Engineering, third year (2024–2028, state grant, entrance score 147.60)
+- **Najot Ta’lim** — Python Backend Development (1 Jun – 18 Nov 2026)
+- **PDP Academy** — Frontend Development: HTML, CSS, TypeScript (20 Feb – 20 May 2026)
+
+## Core Stack
+Python, Django, Django REST Framework (DRF), PostgreSQL, Redis, Celery, Docker, Linux, Git, HTML, CSS, TypeScript
+
+## Documents & Machine-Readable Endpoints
+- [Portfolio](https://shamsiyev.uz/): Main landing page, skills, featured projects, certificates and contact.
+- [Resume](https://shamsiyev.uz/resume.html): Multilingual resume (EN, RU, UZ) with PDF and DOCX downloads.
+- [CV](https://shamsiyev.uz/cv.html): Multilingual Curriculum Vitae (EN, RU, UZ) with education and achievements.
+- [Profile API (JSON)](https://shamsiyev.uz/api/profile): Machine-readable JSON profile endpoint.
+- [Sitemap](https://shamsiyev.uz/sitemap.xml): Full XML sitemap of indexed pages.
+
+## Featured Projects (8)
+1. [WStore](https://shamsiyev.uz/projects/wstore.html) — Digital marketplace for code, bots and websites built with Python, Django and PostgreSQL.
+2. [PROFUR](https://shamsiyev.uz/projects/profur.html) — Mobile-first warehouse management system for a furniture workshop built with Django 5.2, DRF and PostgreSQL. Live: https://profur.shamsiyev.uz/
+3. [RadioGlobe](https://shamsiyev.uz/projects/radioglobe.html) — World radio streaming backend with async Python audio proxy, expiring HMAC tokens, SSRF protection and Redis rate limits.
+4. [Albomlar — Music Platform](https://shamsiyev.uz/projects/albomlar.html) — Django music album catalog backed by PostgreSQL with Deezer and Spotify import services and ownership checks.
+5. [Subtitr Desktop](https://shamsiyev.uz/projects/subtitr-desktop.html) — Offline desktop application producing dual subtitles, paired with a Chrome extension and packaged Windows installer.
+6. [Document Convertor Bot](https://shamsiyev.uz/projects/document-convertor-bot.html) — Document conversion service (image/file to PDF/ZIP, Office to PDF, PDF/DOCX, OCR, merge, split, watermark) with web admin panel.
+7. [Kino Bot](https://shamsiyev.uz/projects/kino-bot.html) — Movie and series search and download service with inline search, PostgreSQL and web admin panel.
+8. [Zenith Study Timer](https://shamsiyev.uz/projects/study-timer.html) — Offline-first OLED focus and Pomodoro PWA with drift-free timestamp engine, procedural Web Audio and Python test suite.
+
+## Additional Architecture Case Studies (6)
+9. [WHost](https://shamsiyev.uz/projects/whost.html) — Hosting backend architecture built with Django, DRF and django-allauth.
+10. [Subtitr Bot](https://shamsiyev.uz/projects/subtitr-bot.html) — Dual-layer subtitle generation service with Celery, PostgreSQL, FFmpeg and Groq Whisper.
+11. [Student Services Bot](https://shamsiyev.uz/projects/student-services-bot.html) — Student independent-study assistant with PostgreSQL and document generation.
+12. [TATU LMS Bots](https://shamsiyev.uz/projects/tatu-lms-bots.html) — University LMS integration bots using httpx, lxml, Fernet encryption, APScheduler and aiosqlite.
+13. [Quiz Bot](https://shamsiyev.uz/projects/quiz-bot.html) — Question bank quiz service with PostgreSQL and aiohttp web admin.
+14. [Session Prep Bot](https://shamsiyev.uz/projects/session-prep-bot.html) — Session preparation service with PostgreSQL (asyncpg) and HWID verification.
+
+## Social Profiles
+- GitHub: https://github.com/shamsiyevshamsiddin19
+- LinkedIn: https://linkedin.com/in/shamsiyev-shamsiddin
+- Telegram: https://t.me/shamsiyev_shamsiddin

@@ -143,17 +143,58 @@ CASE_STUDIES.forEach((cs, idx) => {
     const jsonLd = JSON.stringify(
         {
             "@context": "https://schema.org",
-            "@type": "TechArticle",
-            headline: `${cs.title.en} — Backend Case Study`,
-            description: cs.seoDesc,
-            url,
-            datePublished: "2026-12-28",
-            dateModified: "2026-12-28",
-            author: {
-                "@type": "Person",
-                name: "Shamsiddin Shamsiyev",
-                url: "https://shamsiyev.uz/",
-            },
+            "@graph": [
+                {
+                    "@type": "TechArticle",
+                    "@id": `${url}#article`,
+                    headline: `${cs.title.en} — Backend Case Study`,
+                    description: cs.seoDesc,
+                    url,
+                    mainEntityOfPage: {
+                        "@type": "WebPage",
+                        "@id": url,
+                    },
+                    image: "https://shamsiyev.uz/assets/images/social-preview-v1.png",
+                    datePublished: "2026-12-28",
+                    dateModified: "2027-01-02",
+                    author: {
+                        "@type": "Person",
+                        "@id": "https://shamsiyev.uz/#person",
+                        name: "Shamsiddin Shamsiyev",
+                        url: "https://shamsiyev.uz/",
+                    },
+                    publisher: {
+                        "@type": "Person",
+                        "@id": "https://shamsiyev.uz/#person",
+                        name: "Shamsiddin Shamsiyev",
+                        url: "https://shamsiyev.uz/",
+                    },
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": `${url}#breadcrumb`,
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shamsiyev.uz/",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "Projects",
+                            item: "https://shamsiyev.uz/#projects",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 3,
+                            name: cs.shortName,
+                            item: url,
+                        },
+                    ],
+                },
+            ],
         },
         null,
         2
@@ -166,6 +207,11 @@ CASE_STUDIES.forEach((cs, idx) => {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escAttr(cs.seoTitle)}</title>
     <meta name="description" content="${escAttr(cs.seoDesc)}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta property="og:site_name" content="Shamsiddin Shamsiyev">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="uz_UZ">
+    <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:title" content="${escAttr(cs.seoTitle)}">
     <meta property="og:description" content="${escAttr(cs.seoDesc)}">
     <meta property="og:url" content="${escAttr(url)}">
@@ -199,7 +245,7 @@ ${jsonLd}
 <body>
     <div class="cs-progress" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
-    <header class="header doc-toolbar">
+    <header class="header doc-toolbar" data-nosnippet>
         <a href="/#projects" class="back-btn"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">PROJECTS</span><span class="lang-ru" style="display:none">ПРОЕКТЫ</span><span class="lang-uz" style="display:none">LOYIHALAR</span></a>
         <div class="doc-actions">
             <div class="lang-switcher" id="langSwitcher" role="group" data-i18n-label="language" data-active="en">
@@ -237,7 +283,7 @@ ${metricsHtml}
         </dl>
 
         <div class="cs-body">
-            <aside class="cs-aside" aria-label="Case study navigation">
+            <aside class="cs-aside" aria-label="Case study navigation" data-nosnippet>
                 <div>
                     <div class="cs-aside-label"><span class="lang-en">ON THIS PAGE</span><span class="lang-ru" style="display:none">СОДЕРЖАНИЕ</span><span class="lang-uz" style="display:none">MUNDARIJA</span></div>
                     <nav class="cs-toc">
@@ -348,7 +394,7 @@ ${edgesHtml}
             </article>
         </div>
 
-        <nav class="cs-pager" aria-label="Previous and next case studies">
+        <nav class="cs-pager" aria-label="Previous and next case studies" data-nosnippet>
             <a href="/projects/${prev.slug}.html">
                 <span class="cs-pager-dir"><i class="ri-arrow-left-line" aria-hidden="true"></i> <span class="lang-en">Previous</span><span class="lang-ru" style="display:none">Предыдущий</span><span class="lang-uz" style="display:none">Oldingi</span></span>
                 <span class="cs-pager-title">${prev.shortName}</span>
